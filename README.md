@@ -18,6 +18,6 @@ cd convnext_hls
 .\run_hls.ps1 -Mode synth
 ```
 
-Các script mặc định dùng GCC tại `C:\Strawberry\c\bin\g++.exe` và Vitis HLS 2021.2 tại `C:\Xilinx\Vitis_HLS\2021.2`. Có thể đổi đường dẫn qua tham số; xem tài liệu chi tiết trong thư mục dự án.
+Các script mặc định dùng `g++` trong PATH, Vitis HLS 2021.2 tại `C:\Xilinx\Vitis_HLS\2021.2` và thư mục build `C:\convnext_hls_build` (đổi bằng biến môi trường `CONVNEXT_BUILD_ROOT` hoặc tham số `-BuildRoot`). Xem tài liệu chi tiết trong thư mục dự án.
 
-C simulation đủ kích thước đã PASS; C/RTL co-simulation cấu hình nhỏ đã PASS. Chưa kiểm chứng trên bo Zynq thật. Bản song song chưa đạt mục tiêu 40 MHz theo ước lượng HLS; xem báo cáo kết quả trước khi tích hợp phần cứng.
+Mã hiện tại đã sửa các vi phạm II và timing tìm thấy trong báo cáo HLS trước (GELU II=14 làm trượt clock 40 MHz, các vòng tích lũy II=3, bảng GELU tốn gấp đôi BRAM, đánh địa chỉ bank pointwise tốn LUT). Bản sửa đã PASS toàn bộ test CPU nhưng **chưa được tổng hợp lại bằng Vitis HLS**; các báo cáo trong `reports/` là của phiên bản trước. Chưa kiểm chứng trên bo Zynq thật. Xem báo cáo kết quả trước khi tích hợp phần cứng.

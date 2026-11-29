@@ -27,7 +27,7 @@ static void reference(const float *input, const float *p, double *out) {
                         int yy = y + ky - CN_PAD, xx = x + kx - CN_PAD;
                         if (yy >= 0 && yy < CN_H && xx >= 0 && xx < CN_W)
                             v += (double)input[CN_INDEX(yy, xx, c)]
-                               * p[CN_DW_W + c * 49 + ky * 7 + kx];
+                               * p[CN_DW_W + c * CN_TAPS + ky * CN_K + kx];
                     }
                 }
                 d[c] = v;
@@ -68,7 +68,7 @@ static void initialize(float *input, float *p) {
     for (int i = 0; i < CN_SIZE; ++i) input[i] = random_signed();
     for (int i = 0; i < CN_PARAMS; ++i) p[i] = 0.0f;
     for (int c = 0; c < CN_C; ++c) {
-        for (int t = 0; t < 49; ++t) p[CN_DW_W + c * 49 + t] = 0.1f * random_signed();
+        for (int t = 0; t < CN_TAPS; ++t) p[CN_DW_W + c * CN_TAPS + t] = 0.1f * random_signed();
         p[CN_DW_B + c] = 0.05f * random_signed();
         p[CN_LN_G + c] = 1.0f + 0.1f * random_signed();
         p[CN_LN_B + c] = 0.1f * random_signed();
@@ -86,6 +86,10 @@ static void initialize(float *input, float *p) {
             p[CN_PW2_W + o * CN_E + i] = 0.04f * random_signed();
 }
 
+/* Observed float-vs-double error is about 1.5e-6 at the default shape; the
+ * bound keeps roughly 10x margin so real indexing or ordering bugs still fail. */
+static const double kAbsTol = 2e-5, kRelTol = 2e-5;
+
 static int compare(const char *name, const float *actual, const double *expected) {
     int bad = 0;
     double max_abs = 0.0, squared = 0.0;
@@ -94,7 +98,7 @@ static int compare(const char *name, const float *actual, const double *expected
         if (err > max_abs) max_abs = err;
         squared += err * err;
         if (!std::isfinite(actual[i]) || !std::isfinite(expected[i]) ||
-            err > 2e-4 + 2e-4 * std::fabs(expected[i])) {
+            err > kAbsTol + kRelTol * std::fabs(expected[i])) {
             if (bad < 3) std::printf("  mismatch[%d]: actual=%.9g expected=%.12g\n",
                                      i, actual[i], expected[i]);
             ++bad;
@@ -117,6 +121,18 @@ static int module_tests() {
     layernorm_pixel(in, gamma, beta, out);
     for (int c = 0; c < CN_C; ++c)
         if (!std::isfinite(out[c]) || std::fabs(out[c] - beta[c]) > 1e-6f) ++bad;
+    /* Alternating +a/-a: mean 0, variance a*a, so
+     * out = +/-gamma * a / sqrt(a*a + eps) + beta exactly. */
+    if (CN_C % 2 == 0) {
+        const double a = 0.75;
+        for (int c = 0; c < CN_C; ++c) in[c] = (c % 2 ? -1.0f : 1.0f) * (float)a;
+        layernorm_pixel(in, gamma, beta, out);
+        const double norm = a / std::sqrt(a * a + (double)CN_EPS);
+        for (int c = 0; c < CN_C; ++c) {
+            const double want = (c % 2 ? -1.0 : 1.0) * gamma[c] * norm + beta[c];
+            if (!std::isfinite(out[c]) || std::fabs(out[c] - want) > 2e-6) ++bad;
+        }
+    }
     double max_gelu_error = 0.0;
     for (int k = -20000; k <= 20000; ++k) {
         float x = (float)k / 2000.0f;

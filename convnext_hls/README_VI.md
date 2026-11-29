@@ -79,7 +79,7 @@ var = Σ_c (D[c] - mu)^2 / 96
 N[c] = gamma[c] * (D[c] - mu) / sqrt(var + 1e-6) + beta[c]
 ```
 
-Hàm nhận vector 96 kênh của **một pixel**, không lấy mean/variance chung trên toàn ảnh. Dùng phương sai chia cho C, không chia C−1. `epsilon` tránh chia cho 0 khi các kênh giống nhau. Code tính mean trước, sau đó phương sai từ độ lệch, giúp hạn chế mất chính xác do trừ hai số lớn gần nhau.
+Hàm nhận vector 96 kênh của **một pixel**, không lấy mean/variance chung trên toàn ảnh. Dùng phương sai chia cho C, không chia C−1. `epsilon` tránh chia cho 0 khi các kênh giống nhau. Code tính mean trước, sau đó phương sai từ độ lệch, giúp hạn chế mất chính xác do trừ hai số lớn gần nhau. Ở bản tối ưu, hai tổng này dùng 8 tổng con xen kẽ (`mean_part`, `var_part`) để vòng lặp pipeline được với II=1.
 
 Trong lúc C simulation, dùng `sqrtf`; khi tổng hợp, dùng `hls::sqrtf`. Vitis chọn nhánh `__SYNTHESIS__` để tạo phần cứng toán học.
 
@@ -89,7 +89,7 @@ Trong lúc C simulation, dùng `sqrtf`; khi tổng hợp, dùng `hls::sqrtf`. Vi
 P[o] = b1[o] + Σ_i W1[o,i] * N[i],  i=0..95, o=0..383
 ```
 
-Đây là một lớp linear tại mỗi pixel, tương đương convolution 1×1. `ob` chọn nhóm kênh đầu ra; mỗi lượt `i` đọc một kênh đầu vào và nhân với trọng số của các kênh đầu ra đang xử lý. Không trộn các pixel lân cận. Ma trận trọng số lưu theo `[output_channel][input_channel]`.
+Đây là một lớp linear tại mỗi pixel, tương đương convolution 1×1. `g` chọn nhóm `CN_LANES` kênh đầu ra (`ob = g*CN_LANES`); mỗi lượt `i` đọc một kênh đầu vào và nhân với trọng số của các kênh đầu ra đang xử lý. Không trộn các pixel lân cận. Trong DDR, ma trận trọng số lưu theo `[output_channel][input_channel]`; cách sắp xếp trong chip xem mục 7.
 
 ### `gelu_scalar` và `gelu_vector` — phi tuyến
 
@@ -97,7 +97,7 @@ P[o] = b1[o] + Σ_i W1[o,i] * N[i],  i=0..95, o=0..383
 GELU(x) = 0.5*x*(1 + erf(x/sqrt(2)))
 ```
 
-`gelu_vector` áp dụng GELU cho 384 phần tử. Mô hình chuẩn tính công thức `erf` bằng `double`. Phần cứng mặc định dùng **bảng tra 4.097 điểm trên [−8,8], cách nhau 1/256, nội suy tuyến tính** giữa hai điểm gần nhất. Khi x≤−8 trả 0; x≥8 trả x. Đây là xấp xỉ GELU được kiểm tra sai số, không phải ReLU. Bảng do `generate_gelu_lut.py` tạo ngoại tuyến và lưu trong `gelu_lut.inc`; không tính `erf` để tạo bảng lúc chạy FPGA.
+`gelu_vector(in, out)` áp dụng GELU cho 384 phần tử, đọc và ghi hai mảng riêng. Bản cũ ghi đè tại chỗ làm HLS thấy phụ thuộc giả giữa các lần lặp (II=14) và kéo dài đường găng. Mô hình chuẩn tính công thức `erf` bằng `double`. Phần cứng mặc định dùng **bảng tra 4.096 điểm GELU(−8 + i/256), i=0..4095, nội suy tuyến tính** giữa hai điểm gần nhất. Khi x≤−8 trả 0; khi x thuộc đoạn cuối [8−1/256, ∞) trả x, vì tại đó GELU(x) và x lệch nhau dưới 1e-14. Đúng 4.096 từ vừa 8 BRAM18; bảng 4.097 từ cũ bị làm tròn lên 16 BRAM18. Đây là xấp xỉ GELU được kiểm tra sai số, không phải ReLU. Bảng do `generate_gelu_lut.py` tạo ngoại tuyến bằng `0.5*x*erfc(-x/sqrt(2))` (tránh triệt tiêu số khi x âm lớn) và lưu trong `gelu_lut.inc`; không tính `erf` để tạo bảng lúc chạy FPGA.
 
 `position=(x+8)*256`, phần nguyên là chỉ số bảng, phần lẻ là hệ số nội suy. Hàm trả `table[index] + fraction*(table[index+1]-table[index])`. Test quét 40.001 điểm trên [−10,10] so sánh với `erf`, và test end-to-end vẫn so với mô hình chuẩn GELU gốc. Kết quả quét là bằng chứng trên các mẫu, không phải chứng minh sai số cho mọi số thực.
 
@@ -153,15 +153,15 @@ Input và output mỗi tensor cần 393.216 byte. Bộ đệm 7 hàng cần `7*3
 
 Mô hình chuẩn `reference` dùng `double`, đọc trực tiếp theo tọa độ ảnh, cộng tuần tự và không gọi các hàm tính toán của DUT. Vì vậy có thể phát hiện lỗi bộ đệm vòng, indexing, chia kênh và thứ tự lớp.
 
-Các kiểm thử gồm: LayerNorm khi phương sai bằng 0; GELU trên đoạn −10 đến 10; frame ngẫu nhiên; đầu vào bằng 0 với bias khác 0; xung ở hai góc để kiểm tra padding; frame thứ hai thay cả đầu vào và trọng số; đặt Layer Scale bằng 0 để kiểm tra identity. Mọi phần tử đầu ra được so sánh và kiểm tra NaN/Inf.
+Các kiểm thử gồm: LayerNorm khi phương sai bằng 0 và với đầu vào ±a xen kẽ có đáp án giải tích; GELU trên đoạn −10 đến 10; frame ngẫu nhiên; đầu vào bằng 0 với bias khác 0; xung ở hai góc để kiểm tra padding; frame thứ hai thay cả đầu vào và trọng số; đặt Layer Scale bằng 0 để kiểm tra identity. Mọi phần tử đầu ra được so sánh và kiểm tra NaN/Inf.
 
 Điều kiện chấp nhận cho một phần tử là:
 
 ```text
-abs(actual - expected) <= 2e-4 + 2e-4 * abs(expected)
+abs(actual - expected) <= 2e-5 + 2e-5 * abs(expected)
 ```
 
-Testbench in `max_abs`, RMSE và số phần tử sai, trả mã lỗi khác 0 nếu không đạt. Đây là kiểm tra chức năng số học với dữ liệu giả lập, chưa đánh giá accuracy của một mô hình đã huấn luyện. Sai số khi đổi thứ tự cộng `float` là bình thường và phải nằm trong ngưỡng kiểm chứng.
+Sai số thực tế khoảng 1,5e-6, nên ngưỡng còn dư khoảng 10 lần mà vẫn đủ chặt để lộ lỗi đánh chỉ số. Testbench in `max_abs`, RMSE và số phần tử sai, trả mã lỗi khác 0 nếu không đạt. Đây là kiểm tra chức năng số học với dữ liệu giả lập, chưa đánh giá accuracy của một mô hình đã huấn luyện. Sai số khi đổi thứ tự cộng `float` là bình thường và phải nằm trong ngưỡng kiểm chứng.
 
 Chạy trên CPU bằng PowerShell tại thư mục này:
 
@@ -169,11 +169,11 @@ Chạy trên CPU bằng PowerShell tại thư mục này:
 .\run_cpu.ps1
 ```
 
-Script chạy cả `CN_OPT=0` và `CN_OPT=1`, dùng GCC đã có trên máy. Nguồn và file chạy được chép vào đường dẫn ASCII `D:\Shung\Vitis\convnext_y2627_build\cpu`, vì bộ công cụ cũ trên Windows có thể lỗi với tên thư mục có dấu. Có thể đổi `-Compiler` và `-BuildRoot`.
+Script chạy năm cấu hình: `CN_OPT=0` và `CN_OPT=1` ở kích thước đề, hai bản ở kích thước smoke C=8, H=5, W=6, và bản `CN_GELU_LUT=0`. Trình biên dịch là `g++` tìm thấy trong PATH (nếu không có thì thử `C:\Strawberry\c\bin\g++.exe`). Nguồn và file chạy được chép vào `<thư mục build>\cpu`; thư mục build mặc định là biến môi trường `CONVNEXT_BUILD_ROOT`, nếu không đặt thì là `C:\convnext_hls_build`. Dùng đường dẫn ngắn, ASCII vì bộ công cụ cũ trên Windows có thể lỗi với tên thư mục có dấu. Có thể đổi `-Compiler` và `-BuildRoot`.
 
 ## 6. Chạy Vitis HLS 2021.2
 
-Chip mặc định là **xc7z020clg400-1**, ràng buộc HLS **25 ns tương ứng mục tiêu 40 MHz**. Đây là lựa chọn cấu hình để thử tổng hợp, không phải thông tin bo được đề xác định. Đổi `-Part` theo chip thật trên bo của bạn. Kết quả hiện tại: bản cơ sở đạt mục tiêu này ở mức ước lượng HLS; bản song song có chu kỳ ước lượng 40,928 ns, **chưa đạt mục tiêu 40 MHz**. Cả hai nằm trong giới hạn tài nguyên ước lượng của chip. Khi tích hợp bản song song, có thể bắt đầu kiểm tra ở clock 20 MHz, rồi dùng kết quả implementation để quyết định tần số thực tế.
+Chip mặc định là **xc7z020clg400-1**, ràng buộc HLS **25 ns tương ứng mục tiêu 40 MHz**. Đây là lựa chọn cấu hình để thử tổng hợp, không phải thông tin bo được đề xác định. Đổi `-Part` theo chip thật trên bo của bạn. Kết quả của phiên bản trước: bản cơ sở đạt mục tiêu này ở mức ước lượng HLS; bản song song có chu kỳ ước lượng 40,928 ns, **chưa đạt mục tiêu 40 MHz**, do vòng GELU ghi đè tại chỗ. Mã hiện tại đã sửa nguyên nhân đó nhưng **chưa được tổng hợp lại**; xem `KET_QUA_KIEM_CHUNG.md`. Cho tới khi có báo cáo mới, khi tích hợp bản song song nên bắt đầu ở clock 20 MHz, rồi dùng kết quả implementation để quyết định tần số thực tế.
 
 Tham số `-ClockNs` đổi chu kỳ yêu cầu. Ví dụ `-ClockNs 20` tổng hợp cho mục tiêu 50 MHz; sau đó cần cấu hình clock phần cứng tương ứng và kiểm tra timing implementation. Clock yêu cầu là ràng buộc đầu vào, không phải kết quả bảo đảm đạt được.
 
@@ -196,12 +196,14 @@ Tham số `-ClockNs` đổi chu kỳ yêu cầu. Ví dụ `-ClockNs 20` tổng h
 .\run_hls.ps1 -Mode impl
 ```
 
-`run_hls.ps1` chép source vào thư mục ASCII rồi chạy `run_hls.tcl`. Script kiểm tra marker thành công vì launcher `.bat` của một số phiên bản không truyền đúng mã thoát khi Tcl có lỗi. Các chế độ đều chạy lại C simulation; từ `synth` trở đi chạy tổng hợp. `smoke` có project riêng để không ghi đè cấu hình 96 kênh.
+`run_hls.ps1` chép source vào thư mục ASCII rồi chạy `run_hls.tcl`. Script kiểm tra marker thành công vì launcher `.bat` của một số phiên bản không truyền đúng mã thoát khi Tcl có lỗi. `csim`, `synth`, `cosim` và `smoke` chạy C simulation trước; `export` và `impl` bỏ qua bước này. Thêm `-SkipCsim` để bỏ C simulation khi chỉ cần tổng hợp nhanh, nhưng khi đó `collect_reports.py` sẽ không nhận kết quả tổng hợp. `smoke` dùng thư mục staging `optimized_smoke` và project riêng để không ghi đè log và cấu hình 96 kênh.
+
+Sau khi tổng hợp baseline, optimized và chạy smoke, `python collect_reports.py` chép báo cáo vào `reports/`, kiểm tra SHA-256 của source và sinh lại `KET_QUA_KIEM_CHUNG.md` hoàn toàn từ số liệu của công cụ.
 
 Vị trí mặc định:
 
 ```text
-D:/Shung/Vitis/convnext_y2627_build/optimized/project_optimized/solution1/
+C:/convnext_hls_build/optimized/project_optimized/solution1/
   csim/report/                  C simulation
   syn/report/convnext_top_csynth.rpt
   syn/report/convnext_top_csynth.xml
@@ -220,15 +222,18 @@ D:/Shung/Vitis/convnext_y2627_build/optimized/project_optimized/solution1/
 | Bộ đệm vòng 7 hàng | Mỗi phần tử input được đọc DDR một lần; tốn bộ nhớ trong chip |
 | Cache trọng số | Tái sử dụng trọng số cho 1.024 pixel, giảm lưu lượng DDR; tốn BRAM |
 | `UNROLL` 4 lane | Tính bốn kênh đầu ra song song; tăng phép nhân/cộng và cổng bộ nhớ |
-| `ARRAY_PARTITION` | Depthwise/bộ đệm chia 4 bank; ma trận pointwise phẳng chia 9 bank để vừa kích thước BRAM |
-| 8 tổng con xen kẽ | Giảm tác động phụ thuộc của bộ cộng float; tăng thanh ghi và phép cộng cuối |
+| `ARRAY_PARTITION` | Depthwise/bộ đệm chia 4 bank; trọng số pointwise chia theo lane, mỗi lane gồm phần lo 2^k và phần hi nhỏ để vừa kích thước BRAM |
+| 8 tổng con xen kẽ + `DEPENDENCE distance=8` | Cho phép II=1 dù bộ cộng float có độ trễ nhiều chu kỳ; tăng thanh ghi và phép cộng cuối |
 | `PIPELINE II=1` | Yêu cầu khởi động vòng lặp mỗi chu kỳ; II thực tế phụ thuộc lịch của HLS |
 | Xử lý từng pixel | Giảm bộ nhớ tensor trung gian; các lớp vẫn được gọi tuần tự |
-| GELU LUT có nội suy | Tránh khối `erf` lớn, thêm ROM khoảng 16 KiB và sai số xấp xỉ nhỏ được đo |
+| GELU LUT có nội suy | Tránh khối `erf` lớn, thêm ROM 16 KiB (8 BRAM18) và sai số xấp xỉ nhỏ được đo |
+| Nạp tham số theo vùng liên tục | Mỗi vector tham số là một vòng đọc tuần tự, burst AXI không bị cắt |
 
-`baseline` dùng một lane, một tổng tích lũy và bỏ các pragma tối ưu có điều kiện. Hai bản đều dùng GELU LUT, cache trọng số, bộ đệm hàng và cách chia 9 bank cho trọng số pointwise; đây là so sánh tác dụng của unroll, các chia bank bổ sung và pipeline trên cùng nền tảng bộ nhớ. Mỗi ma trận có 36.864 số float; phân bố thành 9 bank được đúng 4.096 số/bank, tránh lãng phí do HLS làm tròn độ sâu 9.216 số lên lũy thừa hai khi chia 4 bank.
+`baseline` dùng một lane, một tổng tích lũy và bỏ các pragma tối ưu có điều kiện. Hai bản đều dùng GELU LUT, cache trọng số, bộ đệm hàng và cùng cách lưu trọng số pointwise; đây là so sánh tác dụng của unroll, các chia bank bổ sung và pipeline trên cùng nền tảng bộ nhớ.
 
-Trong DDR, ma trận vẫn lưu liên tiếp `[output][input]`. Trong chip dùng `weight[9][4096]`: phần tử tuyến tính i nằm ở bank `i%9`, địa chỉ `i/9`. Code tính chỉ số bằng số nguyên không dấu trước khi đánh địa chỉ mảng và dùng `ARRAY_PARTITION complete` trên trục bank. Cách viết tường minh này tránh tạo phép chia/modulo 64 bit lớn khi HLS tự chia bank trên địa chỉ con trỏ phẳng. Khi đổi kích thước, `CN_BANK_DEPTH` tự làm tròn lên; những ô đệm cuối không được dùng.
+Trong DDR, ma trận vẫn lưu liên tiếp `[output][input]`. Trong chip, kênh đầu ra `o` thuộc lane `l = o % CN_LANES`, địa chỉ trong lane là `(o / CN_LANES) * số_kênh_vào + i`. Nhờ vậy mỗi lane đã unroll đọc bộ nhớ của chính nó với chỉ số bank cố định: không có phép chia/modulo và không có mux chọn bank lớn. Mỗi ma trận có 36.864 số float, tức 9.216 số mỗi lane. Báo cáo HLS cho thấy Vitis làm tròn độ sâu BRAM lên lũy thừa hai (ví dụ `dw_w` 1.176 từ chiếm 4 BRAM18), nên mỗi lane được tách thành `w_lo` 8.192 từ và `w_hi` 1.024 từ: 16 + 2 = 18 BRAM18 mỗi lane, 72 BRAM18 mỗi lớp, bằng cách chia 9 bank trước đây. `CN_LO_WORDS`, `CN_HI_WORDS` tự tính khi đổi kích thước; nếu không cần phần hi, mảng hi chỉ còn 1 ô không dùng.
+
+Các tổng con `partial[i % 8]` có phụ thuộc thật với khoảng cách 8 lần lặp, nhưng vì chỉ số là động nên HLS mặc định coi khoảng cách là 1 và chỉ đạt II=3. Pragma `DEPENDENCE ... distance=8 dependent=true` khai báo đúng khoảng cách này; `static_assert` bảo đảm `CN_ACC` vẫn bằng 8.
 
 `INLINE off` giữ mô-đun để dễ xem báo cáo. Script tắt tự pipeline vòng lặp nhằm làm rõ phép so sánh.
 

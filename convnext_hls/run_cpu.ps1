@@ -1,16 +1,38 @@
-param([string]$Compiler = 'C:\Strawberry\c\bin\g++.exe',
-      [string]$BuildRoot = 'D:\Shung\Vitis\convnext_y2627_build\cpu')
+# CPU regression: both variants at the assignment shape, the small smoke shape
+# used by co-simulation, and the erf (non-LUT) GELU path.
+param([string]$Compiler = '',
+      [string]$BuildRoot = '')
 $ErrorActionPreference = 'Stop'
-$build = $BuildRoot
-New-Item -ItemType Directory -Path $build -Force | Out-Null
+if (-not $BuildRoot) {
+    $root = if ($env:CONVNEXT_BUILD_ROOT) { $env:CONVNEXT_BUILD_ROOT } else { Join-Path $env:SystemDrive 'convnext_hls_build' }
+    $BuildRoot = Join-Path $root 'cpu'
+}
+if (-not $Compiler) {
+    $found = Get-Command g++ -ErrorAction SilentlyContinue
+    $Compiler = if ($found) { $found.Source } else { 'C:\Strawberry\c\bin\g++.exe' }
+}
+if (-not (Get-Command $Compiler -ErrorAction SilentlyContinue)) {
+    throw "Cannot find C++ compiler: $Compiler (pass -Compiler)"
+}
+New-Item -ItemType Directory -Path $BuildRoot -Force | Out-Null
 foreach ($name in @('convnext.h','convnext.cpp','test_convnext.cpp','gelu_lut.inc')) {
-    Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination $build -Force
+    Copy-Item -LiteralPath (Join-Path $PSScriptRoot $name) -Destination $BuildRoot -Force
 }
-foreach ($opt in @(0,1)) {
-    $exe = Join-Path $build "test_opt$opt.exe"
-    & $Compiler -std=c++11 -O2 -Wall -Wextra -Wno-unknown-pragmas -Wno-unused-label "-DCN_OPT=$opt" `
-        (Join-Path $build 'convnext.cpp') (Join-Path $build 'test_convnext.cpp') -o $exe
-    if ($LASTEXITCODE -ne 0) { throw 'C++ compilation failed' }
+$small = @('-DCN_C=8','-DCN_H=5','-DCN_W=6','-DCN_TB_QUICK')
+$configs = [ordered]@{
+    'baseline'        = @('-DCN_OPT=0')
+    'optimized'       = @('-DCN_OPT=1')
+    'smoke_baseline'  = @('-DCN_OPT=0') + $small
+    'smoke_optimized' = @('-DCN_OPT=1') + $small
+    'optimized_erf'   = @('-DCN_OPT=1','-DCN_GELU_LUT=0','-DCN_TB_QUICK')
+}
+foreach ($name in $configs.Keys) {
+    Write-Host "=== $name ==="
+    $exe = Join-Path $BuildRoot "test_$name.exe"
+    & $Compiler -std=c++11 -O2 -Wall -Wextra -Wno-unknown-pragmas -Wno-unused-label @($configs[$name]) `
+        (Join-Path $BuildRoot 'convnext.cpp') (Join-Path $BuildRoot 'test_convnext.cpp') -o $exe
+    if ($LASTEXITCODE -ne 0) { throw "C++ compilation failed for $name" }
     & $exe
-    if ($LASTEXITCODE -ne 0) { throw "CPU tests failed for CN_OPT=$opt" }
+    if ($LASTEXITCODE -ne 0) { throw "CPU tests failed for $name" }
 }
+Write-Host "All CPU configurations passed."

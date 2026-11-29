@@ -30,7 +30,7 @@ static int run_dut(const float *input, const float *p, float *out) {
     Xil_DCacheFlushRange((INTPTR)p, CN_PARAMS * sizeof(float));
     Xil_DCacheFlushRange((INTPTR)out, CN_SIZE * sizeof(float));
     XConvnext_top_Set_input_r(&ip, (u64)(uintptr_t)input);
-    XConvnext_top_Set_params(&ip, (u32)(uintptr_t)p);
+    XConvnext_top_Set_params(&ip, (u64)(uintptr_t)p);
     XConvnext_top_Set_output_r(&ip, (u64)(uintptr_t)out);
     XTime start, now;
     XTime_GetTime(&start);

@@ -1,37 +1,47 @@
-# Kết quả kiểm chứng ngày 27 tháng 11 năm 2026
+# Kết quả kiểm chứng
 
-Mã nguồn được kiểm tra trên Windows bằng GCC và Vitis HLS 2021.2. Hai bản đều dùng C=96, H=W=32, float, GELU LUT và chip xc7z020clg400-1. Clock yêu cầu được ghi riêng trong bảng. Các số dưới đây lấy từ báo cáo tổng hợp, chưa phải số đo trên bo.
+> **Trạng thái ngày 29 tháng 11 năm 2026:** mã nguồn đã được sửa để khắc phục các vi phạm II và timing tìm thấy trong báo cáo HLS (xem mục "Thay đổi chưa tổng hợp lại"). Bản sửa **mới chỉ được kiểm chứng trên CPU bằng GCC**. Các file trong `reports/` và bảng HLS dưới đây vẫn là kết quả của **phiên bản trước**; `reports/source_sha256.txt` vì thế không còn khớp với source hiện tại. Sau khi chạy lại Vitis HLS, chạy `python collect_reports.py` để sinh lại toàn bộ tệp này từ báo cáo mới.
 
-## C simulation
+## Kiểm chứng CPU của phiên bản hiện tại
 
-Cả baseline và optimized đạt toàn bộ kiểm thử trên GCC và C simulator của Vitis HLS: LN/GELU, random frame 1, zero input với bias, corner impulses, random frame 2 thay trọng số và zero Layer Scale. Không có phần tử sai theo ngưỡng testbench.
+`run_cpu.ps1` với MinGW GCC, ngưỡng testbench mới `2e-5 + 2e-5·|expected|`. Tất cả cấu hình PASS, không có phần tử sai:
 
-- Baseline: max_abs lớn nhất của đầu ra toàn khối 1,415e-6.
-- Optimized: max_abs lớn nhất của đầu ra toàn khối 1,535e-6.
-- GELU LUT: max_abs 1,753e-6 so với erf tại 40.001 điểm lấy mẫu trên [−10,10].
-- Zero Layer Scale: đầu ra bằng đầu vào với sai số 0 trong các test này.
+| Cấu hình | Kích thước | max_abs lớn nhất toàn khối |
+|---|---|---:|
+| baseline (`CN_OPT=0`) | 96×32×32, 5 test | 1,355e-6 |
+| optimized (`CN_OPT=1`) | 96×32×32, 5 test | 1,355e-6 |
+| smoke baseline | C=8, H=5, W=6 | 3,307e-7 |
+| smoke optimized | C=8, H=5, W=6 | 3,307e-7 |
+| optimized, `CN_GELU_LUT=0` | 96×32×32, quick | 1,129e-7 |
 
-## HLS synthesis
+- GELU LUT 4096 điểm: max_abs 1,521e-6 so với erf tại 40.001 điểm trên [−10,10].
+- LayerNorm: thêm test giải tích với đầu vào ±a xen kẽ, ngoài test phương sai bằng 0.
+- Thử đột biến: cố ý đọc sai một ô của phần trọng số "hi" thì test random frame FAIL với 97.967 phần tử sai, nên cách đánh địa chỉ bank mới thực sự được kiểm tra.
+
+## Thay đổi chưa tổng hợp lại
+
+| Vấn đề trong báo cáo cũ | Sửa trong code | Kỳ vọng, cần Vitis HLS xác nhận |
+|---|---|---|
+| `GELU_LOOP` II=14, đường găng `fmul` 40,9 ns | `gelu_vector(in, out)` dùng hai mảng riêng thay vì ghi đè tại chỗ | II=1, chu kỳ ước lượng về dưới 25 ns |
+| `DW_TAPS`, `PW1_INPUT`, `PW2_INPUT` II=3 | `#pragma HLS DEPENDENCE ... distance=8 dependent=true` cho `partial` | II=1; latency mỗi pixel giảm khoảng 3 lần |
+| Bảng GELU 4097 phần tử chiếm 16 BRAM18 | Bảng đúng 4096 phần tử | 8 BRAM18 |
+| Chia/mod cho 9 và mux 9:1 trên mỗi lane PW (LUT 85%) | Mỗi lane có bank riêng, chia thành phần lo 2^k và phần hi nhỏ | Giảm LUT, số BRAM trọng số giữ 72/lớp |
+| `LN_MEAN`, `LN_VARIANCE` không pipeline | Pipeline với 8 tổng con | Giảm khoảng 1.000 chu kỳ/pixel |
+| `LOAD_DW` II=6 do đọc xen kẽ 5 vùng `params` | Mỗi vector tham số đọc bằng một vòng liên tục | II=1 khi nạp trọng số |
+
+Không thêm `DATAFLOW` giữa các tầng: cần thiết kế lại bằng stream/FIFO và chỉ kiểm chứng được bằng Vitis HLS và co-simulation.
+
+## Kết quả HLS của phiên bản trước (27/11/2026)
+
+C simulation của Vitis HLS: baseline max_abs 1,415e-6; optimized 1,535e-6; GELU LUT 4097 điểm 1,753e-6.
 
 | Bản | Chu kỳ yêu cầu ns | Chu kỳ ước lượng ns | Latency max chu kỳ | BRAM 18K | DSP | FF | LUT |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | baseline | 25.00 | 18.250 | 3,271,943,836 | 260 | 19 | 7480 | 11218 |
 | optimized | 25.00 | 40.928 | 103,665,151 | 261 | 41 | 48127 | 45584 |
 
-- baseline: chu kỳ ước lượng 18.250 ns nằm trong mục tiêu 25.00 ns ở mức HLS; vẫn cần kiểm tra implementation.
-- optimized: chu kỳ ước lượng 40.928 ns lớn hơn mục tiêu 25.00 ns; chưa đạt clock yêu cầu. Fmax ước lượng khoảng 24.43 MHz, chưa được xác nhận bằng implementation.
+Chip xc7z020-clg400-1 có 280 BRAM 18K, 220 DSP, 106.400 FF và 53.200 LUT. Bản optimized cũ chưa đạt clock 25 ns. Co-simulation cấu hình nhỏ (C=8, H=5, W=6, clock 10 ns) đã PASS với max_abs 3,248e-7; xem `reports/smoke_cosim.rpt`.
 
-Chip có 280 BRAM 18K, 220 DSP, 106.400 FF và 53.200 LUT theo báo cáo công cụ. So sánh từng tài nguyên với giới hạn; tổng hợp thành RTL không đồng nghĩa đã place-and-route thành công. Clock ước lượng cũng chưa xác nhận timing thực tế. Các vòng có yêu cầu II=1 có thể đạt II lớn hơn; xem log và báo cáo từng mô-đun.
+## Những bước chưa thực hiện
 
-VHDL và Verilog đã được công cụ sinh tại thư mục build. Bản chụp báo cáo nằm trong `reports/`. File `reports/source_sha256.txt` xác nhận các source được tổng hợp trùng với bộ mã giao kèm.
-
-## Những bước cần ghi nhận riêng
-
-C/RTL co-simulation được ghi ở phần bổ sung bên dưới nếu đã hoàn tất. Chưa chạy co-simulation đầy đủ kích thước 96×32×32. Chưa xác nhận Vivado implementation của toàn hệ thống, bitstream hay demo trên bo Zynq. `zynq_driver.h` là mã chuẩn bị tích hợp, chưa được xác minh trên BSP và bo thật.
-
-
-## C/RTL co-simulation cấu hình nhỏ đã PASS
-
-Chạy XSim với cùng mã tính toán, C=8, H=5, W=6 và CN_TB_QUICK; clock mô phỏng yêu cầu 10 ns. Hai giao dịch top-level hoàn tất: random frame và zero Layer Scale. C post-check đạt, max_abs của frame ngẫu nhiên 3,248e-7, identity sai số 0. Xem `reports/smoke_cosim.rpt` và `reports/smoke_postcheck.txt`.
-
-Đây là kiểm chứng cấu hình nhỏ với ràng buộc clock khác lần tổng hợp 96 kênh; không chứng minh co-simulation của RTL 96×32×32, không xác nhận timing vật lý. XSim phát nhiều cảnh báo DSP48E1 OPMODE khi mô phỏng; không có lỗi đối chiếu đầu ra và công cụ kết luận PASS. Chưa xác minh nguyên nhân đầy đủ của các cảnh báo này.
+Chưa tổng hợp lại bản sửa. Chưa chạy co-simulation đầy đủ kích thước 96×32×32. Chưa xác nhận Vivado implementation của toàn hệ thống, bitstream hay demo trên bo Zynq. `zynq_driver.h` là mã chuẩn bị tích hợp, chưa được xác minh trên BSP và bo thật.
