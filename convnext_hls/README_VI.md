@@ -79,7 +79,7 @@ var = Σ_c (D[c] - mu)^2 / 96
 N[c] = gamma[c] * (D[c] - mu) / sqrt(var + 1e-6) + beta[c]
 ```
 
-Hàm nhận vector 96 kênh của **một pixel**, không lấy mean/variance chung trên toàn ảnh. Dùng phương sai chia cho C, không chia C−1. `epsilon` tránh chia cho 0 khi các kênh giống nhau. Code tính mean trước, sau đó phương sai từ độ lệch, giúp hạn chế mất chính xác do trừ hai số lớn gần nhau. Ở bản tối ưu, hai tổng này dùng 8 tổng con xen kẽ (`mean_part`, `var_part`) để vòng lặp pipeline được với II=1.
+Hàm nhận vector 96 kênh của **một pixel**, không lấy mean/variance chung trên toàn ảnh. Dùng phương sai chia cho C, không chia C−1. `epsilon` tránh chia cho 0 khi các kênh giống nhau. Code tính mean trước, sau đó phương sai từ độ lệch, giúp hạn chế mất chính xác do trừ hai số lớn gần nhau. Ở bản tối ưu, hai tổng này dùng 8 tổng con xen kẽ (`mean_part`, `var_part`) và đặt mục tiêu II=1. Báo cáo HLS ngày 30/11/2026 cho thấy cả hai vòng đạt II=3 vì pragma `DEPENDENCE` bị bỏ qua.
 
 Trong lúc C simulation, dùng `sqrtf`; khi tổng hợp, dùng `hls::sqrtf`. Vitis chọn nhánh `__SYNTHESIS__` để tạo phần cứng toán học.
 
@@ -173,7 +173,7 @@ Script chạy năm cấu hình: `CN_OPT=0` và `CN_OPT=1` ở kích thước đ�
 
 ## 6. Chạy Vitis HLS 2021.2
 
-Chip mặc định là **xc7z020clg400-1**, ràng buộc HLS **25 ns tương ứng mục tiêu 40 MHz**. Đây là lựa chọn cấu hình để thử tổng hợp, không phải thông tin bo được đề xác định. Đổi `-Part` theo chip thật trên bo của bạn. Kết quả của phiên bản trước: bản cơ sở đạt mục tiêu này ở mức ước lượng HLS; bản song song có chu kỳ ước lượng 40,928 ns, **chưa đạt mục tiêu 40 MHz**, do vòng GELU ghi đè tại chỗ. Mã hiện tại đã sửa nguyên nhân đó nhưng **chưa được tổng hợp lại**; xem `KET_QUA_KIEM_CHUNG.md`. Cho tới khi có báo cáo mới, khi tích hợp bản song song nên bắt đầu ở clock 20 MHz, rồi dùng kết quả implementation để quyết định tần số thực tế.
+Chip mặc định là **xc7z020clg400-1**, ràng buộc HLS **25 ns tương ứng mục tiêu 40 MHz**. Đây là lựa chọn cấu hình để thử tổng hợp, không phải thông tin bo được đề xác định. Đổi `-Part` theo chip thật trên bo của bạn. Kết quả tổng hợp mới nhất ước lượng bản optimized đạt chu kỳ 18,25 ns, nhưng đây chưa phải kết quả timing sau implementation. Xem `KET_QUA_KIEM_CHUNG.md` và `PHAN_TICH_HLS_20261130.md`.
 
 Tham số `-ClockNs` đổi chu kỳ yêu cầu. Ví dụ `-ClockNs 20` tổng hợp cho mục tiêu 50 MHz; sau đó cần cấu hình clock phần cứng tương ứng và kiểm tra timing implementation. Clock yêu cầu là ràng buộc đầu vào, không phải kết quả bảo đảm đạt được.
 
@@ -223,7 +223,7 @@ C:/convnext_hls_build/optimized/project_optimized/solution1/
 | Cache trọng số | Tái sử dụng trọng số cho 1.024 pixel, giảm lưu lượng DDR; tốn BRAM |
 | `UNROLL` 4 lane | Tính bốn kênh đầu ra song song; tăng phép nhân/cộng và cổng bộ nhớ |
 | `ARRAY_PARTITION` | Depthwise/bộ đệm chia 4 bank; trọng số pointwise chia theo lane, mỗi lane gồm phần lo 2^k và phần hi nhỏ để vừa kích thước BRAM |
-| 8 tổng con xen kẽ + `DEPENDENCE distance=8` | Cho phép II=1 dù bộ cộng float có độ trễ nhiều chu kỳ; tăng thanh ghi và phép cộng cuối |
+| 8 tổng con xen kẽ + `DEPENDENCE distance=8` | Nhằm đạt II=1 dù bộ cộng float có độ trễ nhiều chu kỳ; lần tổng hợp này bỏ qua pragma và các vòng đạt II=3 |
 | `PIPELINE II=1` | Yêu cầu khởi động vòng lặp mỗi chu kỳ; II thực tế phụ thuộc lịch của HLS |
 | Xử lý từng pixel | Giảm bộ nhớ tensor trung gian; các lớp vẫn được gọi tuần tự |
 | GELU LUT có nội suy | Tránh khối `erf` lớn, thêm ROM 16 KiB (8 BRAM18) và sai số xấp xỉ nhỏ được đo |
@@ -249,7 +249,7 @@ Sau khi `export` thành công:
 
 1. Trong Vivado, tạo project đúng part/board, thêm thư mục IP vào IP repository. Tạo block design với ZYNQ7 Processing System, chạy cấu hình DDR theo bo.
 2. Thêm `convnext_top`. Nối `s_axi_control` vào cổng PS `M_AXI_GP0` qua AXI interconnect. Bật hai cổng `S_AXI_HP` trên PS, nối `m_axi_gmem0` và `m_axi_gmem1` của IP tới các cổng đó qua interconnect/SmartConnect phù hợp.
-3. Nối clock và reset hợp lệ cho toàn miền AXI/IP và Processor System Reset. Với bản song song hiện tại, dùng ví dụ FCLK_CLK0 **20 MHz** để bắt đầu implementation; ràng buộc HLS 40 MHz chưa đạt theo báo cáo nên không mặc định chạy bo ở 40 MHz. Cấp address map cho thanh ghi điều khiển và bảo đảm hai master IP truy cập được vùng DDR. Chạy Validate Design.
+3. Nối clock và reset hợp lệ cho toàn miền AXI/IP và Processor System Reset. Có thể đặt mục tiêu FCLK_CLK0 **40 MHz** để bắt đầu implementation; kết quả HLS 18,25 ns chỉ là ước lượng và cần kiểm tra timing sau implementation trước khi chạy trên bo. Cấp address map cho thanh ghi điều khiển và bảo đảm hai master IP truy cập được vùng DDR. Chạy Validate Design.
 4. Generate Output Products, tạo HDL wrapper, chạy synthesis, implementation và bitstream. Kiểm tra tài nguyên và timing của **toàn hệ thống**, không chỉ riêng IP. Export hardware XSA có bitstream.
 5. Trong Vitis, tạo platform/BSP bare-metal cho Cortex-A9 từ XSA và ứng dụng C++. Thêm `convnext.h`, `convnext.cpp`, `test_convnext.cpp`, `zynq_driver.h` và `gelu_lut.inc` cùng thư mục. Bật C++11, macro `CN_ON_ZYNQ`, và liên kết thư viện toán `m` nếu BSP yêu cầu. Không đưa `run_hls.tcl` vào ứng dụng.
 6. Bảo đảm `.bss`, `.data`, heap/stack nằm trong DDR đủ lớn; đặt stack ít nhất 64 KiB vì mô hình chuẩn dùng các vector `double` cục bộ. Có thể đặt heap 1 MiB cho ứng dụng/BSP. Sửa `CN_DEVICE_ID` nếu tên instance không sinh macro `XPAR_CONVNEXT_TOP_0_DEVICE_ID`. Driver HLS đã sinh tên setter `Set_input_r`, `Set_params`, `Set_output_r`; kiểm tra lại nếu đổi tên cổng hoặc phiên bản công cụ.

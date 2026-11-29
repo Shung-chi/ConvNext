@@ -9,8 +9,8 @@
 <ProductFamily>zynq</ProductFamily>
 <Part>xc7z020-clg400-1</Part>
 <TopModelName>convnext_top</TopModelName>
-<TargetClockPeriod>10.00</TargetClockPeriod>
-<ClockUncertainty>2.70</ClockUncertainty>
+<TargetClockPeriod>25.00</TargetClockPeriod>
+<ClockUncertainty>6.75</ClockUncertainty>
 <FlowTarget>vivado</FlowTarget>
 </UserAssignments>
 
@@ -18,21 +18,21 @@
 <PipelineType>no</PipelineType>
 <SummaryOfTimingAnalysis>
 <unit>ns</unit>
-<EstimatedClockPeriod>22.668</EstimatedClockPeriod>
+<EstimatedClockPeriod>18.250</EstimatedClockPeriod>
 </SummaryOfTimingAnalysis>
 <SummaryOfOverallLatency>
 <unit>clock cycles</unit>
-<Best-caseLatency>168144</Best-caseLatency>
-<Average-caseLatency>168468</Average-caseLatency>
-<Worst-caseLatency>168864</Worst-caseLatency>
-<Best-caseRealTimeLatency>3.811 ms</Best-caseRealTimeLatency>
-<Average-caseRealTimeLatency>3.819 ms</Average-caseRealTimeLatency>
-<Worst-caseRealTimeLatency>3.828 ms</Worst-caseRealTimeLatency>
-<Interval-min>168145</Interval-min>
-<Interval-max>168865</Interval-max>
+<Best-caseLatency>107229</Best-caseLatency>
+<Average-caseLatency>107553</Average-caseLatency>
+<Worst-caseLatency>107949</Worst-caseLatency>
+<Best-caseRealTimeLatency>2.681 ms</Best-caseRealTimeLatency>
+<Average-caseRealTimeLatency>2.689 ms</Average-caseRealTimeLatency>
+<Worst-caseRealTimeLatency>2.699 ms</Worst-caseRealTimeLatency>
+<Interval-min>107230</Interval-min>
+<Interval-max>107950</Interval-max>
 </SummaryOfOverallLatency>
 <SummaryOfLoopLatency>
-<PRELOAD_ROWS_VITIS_LOOP_272_4>
+<PRELOAD_ROWS_VITIS_LOOP_347_4>
 <TripCount>18</TripCount>
 <Latency>
 <range>
@@ -42,8 +42,8 @@
 </Latency>
 <AbsoluteTimeLatency>
 <range>
-<min>6528</min>
-<max>8568</max>
+<min>7200</min>
+<max>9450</max>
 </range>
 </AbsoluteTimeLatency>
 <IterationLatency>
@@ -54,30 +54,30 @@
 </IterationLatency>
 <InstanceList>
 </InstanceList>
-</PRELOAD_ROWS_VITIS_LOOP_272_4>
+</PRELOAD_ROWS_VITIS_LOOP_347_4>
 <OUTPUT_ROWS>
 <TripCount>5</TripCount>
 <Latency>
 <range>
-<min>164685</min>
-<max>165315</max>
+<min>105855</min>
+<max>106485</max>
 </range>
 </Latency>
 <AbsoluteTimeLatency>
 <range>
-<min>3732997</min>
-<max>3747277</max>
+<min>2646375</min>
+<max>2662125</max>
 </range>
 </AbsoluteTimeLatency>
 <IterationLatency>
 <range>
-<min>32937</min>
-<max>33063</max>
+<min>21171</min>
+<max>21297</max>
 </range>
 </IterationLatency>
 <InstanceList>
 </InstanceList>
-<VITIS_LOOP_283_6>
+<VITIS_LOOP_358_6>
 <TripCount>6</TripCount>
 <Latency>
 <range>
@@ -87,8 +87,8 @@
 </Latency>
 <AbsoluteTimeLatency>
 <range>
-<min>2040</min>
-<max>2856</max>
+<min>2250</min>
+<max>3150</max>
 </range>
 </AbsoluteTimeLatency>
 <IterationLatency>
@@ -99,22 +99,14 @@
 </IterationLatency>
 <InstanceList>
 </InstanceList>
-</VITIS_LOOP_283_6>
+</VITIS_LOOP_358_6>
 <OUTPUT_COLS>
 <TripCount>6</TripCount>
-<Latency>32934</Latency>
-<AbsoluteTimeLatency>746531</AbsoluteTimeLatency>
-<IterationLatency>5489</IterationLatency>
+<Latency>21168</Latency>
+<AbsoluteTimeLatency>529200</AbsoluteTimeLatency>
+<IterationLatency>3528</IterationLatency>
 <InstanceList>
 </InstanceList>
-<VITIS_LOOP_292_8>
-<TripCount>8</TripCount>
-<Latency>24</Latency>
-<AbsoluteTimeLatency>544</AbsoluteTimeLatency>
-<IterationLatency>3</IterationLatency>
-<InstanceList>
-</InstanceList>
-</VITIS_LOOP_292_8>
 </OUTPUT_COLS>
 </OUTPUT_ROWS>
 </SummaryOfLoopLatency>
@@ -122,10 +114,10 @@
 
 <AreaEstimates>
 <Resources>
-<BRAM_18K>51</BRAM_18K>
-<DSP>10</DSP>
-<FF>28662</FF>
-<LUT>27205</LUT>
+<BRAM_18K>34</BRAM_18K>
+<DSP>14</DSP>
+<FF>24922</FF>
+<LUT>26724</LUT>
 <URAM>0</URAM>
 </Resources>
 <AvailableResources>

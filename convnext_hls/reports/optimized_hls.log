@@ -6,11 +6,11 @@
 
 source C:/Xilinx/Vitis_HLS/2021.2/scripts/vitis_hls/hls.tcl -notrace
 INFO: [HLS 200-10] Running 'C:/Xilinx/Vitis_HLS/2021.2/bin/unwrapped/win64.o/vitis_hls.exe'
-INFO: [HLS 200-10] For user 'Hung' on host 'desktop-164od0m' (Windows NT_amd64 version 6.2) on Fri Nov 27 13:52:27 +0700 2026
-INFO: [HLS 200-10] In directory 'D:/Shung/Vitis/convnext_y2627_build/optimized'
+INFO: [HLS 200-10] For user 'Hung' on host 'desktop-164od0m' (Windows NT_amd64 version 6.2) on Mon Nov 30 00:17:11 +0700 2026
+INFO: [HLS 200-10] In directory 'D:/Shung/Vitis/convnext_20261130/optimized'
 Sourcing Tcl script 'run_hls.tcl'
 INFO: [HLS 200-1510] Running: open_project project_optimized 
-INFO: [HLS 200-10] Opening project 'D:/Shung/Vitis/convnext_y2627_build/optimized/project_optimized'.
+INFO: [HLS 200-10] Creating and opening project 'D:/Shung/Vitis/convnext_20261130/optimized/project_optimized'.
 INFO: [HLS 200-1510] Running: set_top convnext_top 
 INFO: [HLS 200-1510] Running: add_files convnext.cpp -cflags -std=c++11 -DCN_OPT=1 
 INFO: [HLS 200-10] Adding design file 'convnext.cpp' to the project
@@ -19,16 +19,11 @@ INFO: [HLS 200-10] Adding design file 'convnext.h' to the project
 INFO: [HLS 200-1510] Running: add_files -tb test_convnext.cpp -cflags -std=c++11 -DCN_OPT=1 
 INFO: [HLS 200-10] Adding test bench file 'test_convnext.cpp' to the project
 INFO: [HLS 200-1510] Running: open_solution solution1 -flow_target vivado 
-INFO: [HLS 200-10] Opening solution 'D:/Shung/Vitis/convnext_y2627_build/optimized/project_optimized/solution1'.
-INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
-INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
+INFO: [HLS 200-10] Creating and opening solution 'D:/Shung/Vitis/convnext_20261130/optimized/project_optimized/solution1'.
 INFO: [HLS 200-1505] Using flow_target 'vivado'
 Resolution: For help on HLS 200-1505 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-1505.html
-INFO: [HLS 200-1464] Running solution command: config_compile -complex-mul-dsp=0
-INFO: [HLS 200-1464] Running solution command: config_compile -pipeline_loops=0
-INFO: [XFORM 203-1171] Pipeline the innermost loop with trip count more than 0 or its parent loop when its trip count is less than or equal 0.
 INFO: [HLS 200-1510] Running: set_part xc7z020clg400-1 
-INFO: [XFORM 203-1171] Pipeline the innermost loop with trip count more than 0 or its parent loop when its trip count is less than or equal 0.
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
 INFO: [HLS 200-1510] Running: create_clock -period 25 -name default 
 INFO: [SYN 201-201] Setting up clock 'default' with a period of 25ns.
 INFO: [HLS 200-1510] Running: config_compile -pipeline_loops 0 
@@ -42,21 +37,27 @@ INFO: [SIM 211-4] CSIM will launch GCC as the compiler.
 module LN and GELU       PASS
 GELU versus erf: max_abs=1.753e-006 (40001 sample points)
 Shape H=32 W=32 C=96, params=79296, optimized=1
-random frame 1           PASS  max_abs=1.225e-006  RMSE=2.150e-007  mismatches=0
-zero input with biases   PASS  max_abs=1.034e-006  RMSE=2.403e-007  mismatches=0
+random frame 1           PASS  max_abs=1.218e-006  RMSE=2.147e-007  mismatches=0
+zero input with biases   PASS  max_abs=1.019e-006  RMSE=2.404e-007  mismatches=0
 corner impulses          PASS  max_abs=1.081e-006  RMSE=2.632e-007  mismatches=0
-random frame 2           PASS  max_abs=1.535e-006  RMSE=2.096e-007  mismatches=0
+random frame 2           PASS  max_abs=1.535e-006  RMSE=2.098e-007  mismatches=0
 zero scale => identity   PASS  max_abs=0.000e+000  RMSE=0.000e+000  mismatches=0
 ALL TESTS PASSED
 INFO: [SIM 211-1] CSim done with 0 errors.
 INFO: [SIM 211-3] *************** CSIM finish ***************
-INFO: [HLS 200-111] Finished Command csim_design CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 6.641 seconds; current allocated memory: 0.000 MB.
+INFO: [HLS 200-111] Finished Command csim_design CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 14.023 seconds; current allocated memory: 0.000 MB.
 INFO: [HLS 200-1510] Running: csynth_design 
-INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.092 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.034 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] Analyzing design file 'convnext.cpp' ... 
-INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 39.91 seconds; current allocated memory: 1.253 GB.
+WARNING: [HLS 207-5551] unexpected pragma argument 'true', expects identifier (convnext.cpp:49:87)
+WARNING: [HLS 207-5551] unexpected pragma argument 'true', expects identifier (convnext.cpp:87:89)
+WARNING: [HLS 207-5551] unexpected pragma argument 'true', expects identifier (convnext.cpp:104:88)
+WARNING: [HLS 207-5551] unexpected pragma argument 'true', expects identifier (convnext.cpp:145:87)
+WARNING: [HLS 207-5551] unexpected pragma argument 'true', expects identifier (convnext.cpp:228:87)
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 2 seconds. CPU system time: 0 seconds. Elapsed time: 55.863 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
 INFO: [HLS 214-284] Auto array partition mode is set into default.
+INFO: [HLS 214-131] Inlining function 'pw_read(float const (*) [8192], float const (*) [1024], int, int)' into 'pointwise_expand' (convnext.cpp:152:31)
 INFO: [HLS 214-131] Inlining function 'ap_bit_ref<32, false>::ap_bit_ref(ap_int_base<32, false>*, int)' into 'ap_int_base<32, false>::operator[](int)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/include/header_files\ap_int_base.h:1128:30)
 INFO: [HLS 214-131] Inlining function 'ap_bit_ref<1, false>::ap_bit_ref(ap_int_base<1, false>*, int)' into 'ap_int_base<1, false>::operator[](int)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/include/header_files\ap_int_base.h:1128:30)
 INFO: [HLS 214-131] Inlining function 'ap_bit_ref<32, false>::operator bool() const' into 'ap_bit_ref<1, false>& ap_bit_ref<1, false>::operator=<32, false>(ap_bit_ref<32, false> const&)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/include/header_files\ap_int_ref.h:839:38)
@@ -178,202 +179,338 @@ INFO: [HLS 214-131] Inlining function 'ap_int<32>::ap_int(int)' into 'int generi
 INFO: [HLS 214-131] Inlining function 'bool operator!=<1, 32, false, (ap_q_mode)5, (ap_o_mode)0, 0>(ap_fixed_base<1, 32, false, (ap_q_mode)5, (ap_o_mode)0, 0> const&, int)' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:32:96)
 INFO: [HLS 214-131] Inlining function 'ap_ufixed<1, 32, (ap_q_mode)5, (ap_o_mode)0, 0>::ap_ufixed<79, 55, false, (ap_q_mode)5, (ap_o_mode)3, 0>(ap_fixed_base<79, 55, false, (ap_q_mode)5, (ap_o_mode)3, 0> const&)' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:20:63)
 INFO: [HLS 214-131] Inlining function 'ap_ufixed<32, 32, (ap_q_mode)6, (ap_o_mode)3, 0>::ap_ufixed<79, 55, false, (ap_q_mode)5, (ap_o_mode)3, 0>(ap_fixed_base<79, 55, false, (ap_q_mode)5, (ap_o_mode)3, 0> const&)' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:21:58)
-INFO: [HLS 214-131] Inlining function 'gelu_scalar' into 'gelu_vector' (convnext.cpp:148:12)
-INFO: [HLS 214-291] Loop 'PW2_LANES' is marked as complete unroll implied by the pipeline pragma (convnext.cpp:168:13)
-INFO: [HLS 214-291] Loop 'PW1_LANES' is marked as complete unroll implied by the pipeline pragma (convnext.cpp:94:13)
-INFO: [HLS 214-291] Loop 'DW_LANES' is marked as complete unroll implied by the pipeline pragma (convnext.cpp:29:13)
-INFO: [HLS 214-186] Unrolling loop 'PW2_LANES' (convnext.cpp:168:13) in function 'pointwise_project' completely with a factor of 4 (convnext.cpp:153:0)
-INFO: [HLS 214-186] Unrolling loop 'PW2_REDUCE_LANES' (convnext.cpp:178:9) in function 'pointwise_project' completely with a factor of 4 (convnext.cpp:153:0)
-INFO: [HLS 214-186] Unrolling loop 'PW1_LANES' (convnext.cpp:94:13) in function 'pointwise_expand' completely with a factor of 4 (convnext.cpp:79:0)
-INFO: [HLS 214-186] Unrolling loop 'PW1_REDUCE_LANES' (convnext.cpp:104:9) in function 'pointwise_expand' completely with a factor of 4 (convnext.cpp:79:0)
-INFO: [HLS 214-186] Unrolling loop 'DW_LANES' (convnext.cpp:29:13) in function 'depthwise_pixel' completely with a factor of 4 (convnext.cpp:12:0)
-INFO: [HLS 214-186] Unrolling loop 'DW_REDUCE_LANES' (convnext.cpp:39:9) in function 'depthwise_pixel' completely with a factor of 4 (convnext.cpp:12:0)
-INFO: [HLS 214-178] Inlining function 'hls::sqrtf(float)' into 'layernorm_pixel' (convnext.cpp:51:0)
+INFO: [HLS 214-131] Inlining function 'gelu_scalar' into 'gelu_vector' (convnext.cpp:204:11)
+INFO: [HLS 214-131] Inlining function 'pw_read(float const (*) [8192], float const (*) [1024], int, int)' into 'pointwise_project' (convnext.cpp:235:31)
+INFO: [HLS 214-131] Inlining function 'load_vector(float const*, int, int, float*)' into 'convnext_top' (convnext.cpp:318:5)
+INFO: [HLS 214-131] Inlining function 'load_vector(float const*, int, int, float*)' into 'convnext_top' (convnext.cpp:319:5)
+INFO: [HLS 214-131] Inlining function 'load_vector(float const*, int, int, float*)' into 'convnext_top' (convnext.cpp:320:5)
+INFO: [HLS 214-131] Inlining function 'pw_write(float (*) [8192], float (*) [1024], int, int, float)' into 'convnext_top' (convnext.cpp:327:2)
+INFO: [HLS 214-131] Inlining function 'load_vector(float const*, int, int, float*)' into 'convnext_top' (convnext.cpp:330:5)
+INFO: [HLS 214-131] Inlining function 'pw_write(float (*) [8192], float (*) [1024], int, int, float)' into 'convnext_top' (convnext.cpp:337:2)
+INFO: [HLS 214-131] Inlining function 'load_vector(float const*, int, int, float*)' into 'convnext_top' (convnext.cpp:340:5)
+INFO: [HLS 214-131] Inlining function 'load_vector(float const*, int, int, float*)' into 'convnext_top' (convnext.cpp:341:5)
+INFO: [HLS 214-291] Loop 'PW2_LANES' is marked as complete unroll implied by the pipeline pragma (convnext.cpp:231:13)
+INFO: [HLS 214-291] Loop 'PW1_LANES' is marked as complete unroll implied by the pipeline pragma (convnext.cpp:148:13)
+INFO: [HLS 214-291] Loop 'DW_LANES' is marked as complete unroll implied by the pipeline pragma (convnext.cpp:55:13)
+INFO: [HLS 214-186] Unrolling loop 'PW2_LANES' (convnext.cpp:231:13) in function 'pointwise_project' completely with a factor of 4 (convnext.cpp:212:0)
+INFO: [HLS 214-186] Unrolling loop 'PW2_REDUCE_LANES' (convnext.cpp:239:9) in function 'pointwise_project' completely with a factor of 4 (convnext.cpp:212:0)
+INFO: [HLS 214-186] Unrolling loop 'PW1_LANES' (convnext.cpp:148:13) in function 'pointwise_expand' completely with a factor of 4 (convnext.cpp:129:0)
+INFO: [HLS 214-186] Unrolling loop 'PW1_REDUCE_LANES' (convnext.cpp:156:9) in function 'pointwise_expand' completely with a factor of 4 (convnext.cpp:129:0)
+INFO: [HLS 214-186] Unrolling loop 'DW_LANES' (convnext.cpp:55:13) in function 'depthwise_pixel' completely with a factor of 4 (convnext.cpp:37:0)
+INFO: [HLS 214-186] Unrolling loop 'DW_REDUCE_LANES' (convnext.cpp:65:9) in function 'depthwise_pixel' completely with a factor of 4 (convnext.cpp:37:0)
+INFO: [HLS 214-178] Inlining function 'hls::sqrtf(float)' into 'layernorm_pixel' (convnext.cpp:77:0)
 INFO: [HLS 214-178] Inlining function 'fp_struct<float>::fp_struct(float)' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:12:0)
 INFO: [HLS 214-178] Inlining function 'fp_struct<float>::mantissa() const' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:12:0)
 INFO: [HLS 214-178] Inlining function 'fp_struct<float>::expv() const' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:12:0)
 INFO: [HLS 214-178] Inlining function 'fp_struct<float>::__signbit() const' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:12:0)
 INFO: [HLS 214-178] Inlining function 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' into 'int generic_cast_IEEE754<int, float>(float, bool)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:116:0)
 INFO: [HLS 214-178] Inlining function 'int generic_cast_IEEE754<int, float>(float, bool)' into '__hls_fptosi_float_i32' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/src/lib_floatconversion.cpp:51:0)
-INFO: [HLS 214-178] Inlining function '__hls_fptosi_float_i32' into 'gelu_vector' (convnext.cpp:141:0)
-INFO: [HLS 214-248] Applying array_partition to '_ZZ12convnext_topE5pw2_w': Complete partitioning on dimension 1. (convnext.cpp:214:0)
-INFO: [HLS 214-248] Applying array_partition to '_ZZ12convnext_topE5pw1_w': Complete partitioning on dimension 1. (convnext.cpp:213:0)
-INFO: [HLS 214-248] Applying array_partition to '_ZZ12convnext_topE4rows': Cyclic partitioning with factor 4 on dimension 3. (convnext.cpp:215:0)
-INFO: [HLS 214-248] Applying array_partition to '_ZZ12convnext_topE4dw_w': Cyclic partitioning with factor 4 on dimension 1. (convnext.cpp:211:0)
-INFO: [HLS 214-248] Applying array_partition to 'partial': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (convnext.cpp:16:15)
-INFO: [HLS 214-248] Applying array_partition to 'partial': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (convnext.cpp:84:15)
-INFO: [HLS 214-248] Applying array_partition to 'partial': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (convnext.cpp:158:15)
-INFO: [HLS 214-248] Applying array_partition to 'dw': Cyclic partitioning with factor 4 on dimension 1. (convnext.cpp:216:11)
-INFO: [HLS 214-248] Applying array_partition to 'expanded': Cyclic partitioning with factor 4 on dimension 1. (convnext.cpp:216:29)
-INFO: [HLS 214-248] Applying array_partition to 'projected': Cyclic partitioning with factor 4 on dimension 1. (convnext.cpp:216:45)
+INFO: [HLS 214-178] Inlining function '__hls_fptosi_float_i32' into 'gelu_vector' (convnext.cpp:197:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ12convnext_topE6pw2_hi': Complete partitioning on dimension 1. (convnext.cpp:287:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ12convnext_topE6pw2_lo': Complete partitioning on dimension 1. (convnext.cpp:287:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ12convnext_topE6pw1_hi': Complete partitioning on dimension 1. (convnext.cpp:286:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ12convnext_topE6pw1_lo': Complete partitioning on dimension 1. (convnext.cpp:286:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ12convnext_topE4rows': Cyclic partitioning with factor 4 on dimension 3. (convnext.cpp:289:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ12convnext_topE4dw_w': Cyclic partitioning with factor 4 on dimension 1. (convnext.cpp:284:0)
+INFO: [HLS 214-248] Applying array_partition to 'partial': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (convnext.cpp:41:15)
+INFO: [HLS 214-248] Applying array_partition to 'mean_part': Complete partitioning on dimension 1. (convnext.cpp:79:8)
+INFO: [HLS 214-248] Applying array_partition to 'var_part': Complete partitioning on dimension 1. (convnext.cpp:96:11)
+INFO: [HLS 214-248] Applying array_partition to 'partial': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (convnext.cpp:137:15)
+INFO: [HLS 214-248] Applying array_partition to 'partial': Complete partitioning on dimension 1. Complete partitioning on dimension 2. (convnext.cpp:220:15)
+INFO: [HLS 214-248] Applying array_partition to 'dw': Cyclic partitioning with factor 4 on dimension 1. (convnext.cpp:290:11)
+INFO: [HLS 214-248] Applying array_partition to 'expanded': Cyclic partitioning with factor 4 on dimension 1. (convnext.cpp:290:29)
+INFO: [HLS 214-248] Applying array_partition to 'projected': Cyclic partitioning with factor 4 on dimension 1. (convnext.cpp:290:62)
 INFO: [HLS 214-270] Starting automatic array partition analysis...
-INFO: [HLS 214-115] Multiple burst reads of length 36864 and bit width 32 in loop 'LOAD_PW2'(convnext.cpp:259:5) has been inferred on bundle 'gmem1'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:259:5)
-INFO: [HLS 214-115] Multiple burst reads of length 3072 and bit width 32 in loop 'VITIS_LOOP_272_4'(convnext.cpp:272:27) has been inferred on bundle 'gmem0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:272:27)
-INFO: [HLS 214-115] Multiple burst reads of length 3072 and bit width 32 in loop 'VITIS_LOOP_283_6'(convnext.cpp:283:31) has been inferred on bundle 'gmem0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:283:31)
-INFO: [HLS 214-115] Multiple burst writes of length 96 and bit width 32 in loop 'VITIS_LOOP_299_9'(convnext.cpp:299:31) has been inferred on bundle 'gmem0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:299:31)
-INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 4 seconds. CPU system time: 0 seconds. Elapsed time: 11.96 seconds; current allocated memory: 1.253 GB.
-INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.005 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 214-115] Multiple burst reads of length 4704 and bit width 32 in loop 'LOAD_DW_W'(convnext.cpp:311:5) has been inferred on bundle 'gmem1'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:311:5)
+INFO: [HLS 214-115] Multiple burst reads of length 96 and bit width 32 in loop 'LOAD_VECTOR'(convnext.cpp:266:5) has been inferred on bundle 'gmem1'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:266:5)
+INFO: [HLS 214-115] Multiple burst reads of length 36864 and bit width 32 in loop 'LOAD_PW1_W'(convnext.cpp:322:5) has been inferred on bundle 'gmem1'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:322:5)
+INFO: [HLS 214-115] Multiple burst reads of length 384 and bit width 32 in loop 'LOAD_VECTOR'(convnext.cpp:266:5) has been inferred on bundle 'gmem1'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:266:5)
+INFO: [HLS 214-115] Multiple burst reads of length 36864 and bit width 32 in loop 'LOAD_PW2_W'(convnext.cpp:332:5) has been inferred on bundle 'gmem1'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:332:5)
+INFO: [HLS 214-115] Multiple burst reads of length 3072 and bit width 32 in loop 'VITIS_LOOP_347_4'(convnext.cpp:347:27) has been inferred on bundle 'gmem0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:347:27)
+INFO: [HLS 214-115] Multiple burst reads of length 3072 and bit width 32 in loop 'VITIS_LOOP_358_6'(convnext.cpp:358:31) has been inferred on bundle 'gmem0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:358:31)
+INFO: [HLS 214-115] Multiple burst writes of length 96 and bit width 32 in loop 'STORE_PIXEL'(convnext.cpp:381:13) has been inferred on bundle 'gmem0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:381:13)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 3 seconds. CPU system time: 0 seconds. Elapsed time: 16.993 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.005 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] Starting code transformations ...
-INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 14 seconds. CPU system time: 0 seconds. Elapsed time: 14.006 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 14 seconds. CPU system time: 1 seconds. Elapsed time: 14.338 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] Checking synthesizability ...
-INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 15 seconds. CPU system time: 0 seconds. Elapsed time: 15.399 seconds; current allocated memory: 1.253 GB.
-INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:13:17) to (convnext.cpp:148:10) in function 'gelu_vector'... converting 5 basic blocks.
-INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (convnext.cpp:21:18) in function 'depthwise_pixel'... converting 10 basic blocks.
-INFO: [XFORM 203-11] Balancing expressions in function 'depthwise_pixel' (convnext.cpp:15:53)...3 expression(s) balanced.
-INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 15 seconds. CPU system time: 0 seconds. Elapsed time: 15.601 seconds; current allocated memory: 1.253 GB.
-WARNING: [HLS 200-960] Cannot flatten loop 'PW2_GROUP' (convnext.cpp:157:14) in function 'pointwise_project' more than one sub loop.
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 13 seconds. CPU system time: 0 seconds. Elapsed time: 14.027 seconds; current allocated memory: 1.167 GB.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (convnext.cpp:225:18) in function 'pointwise_project'... converting 45 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (convnext.cpp:142:18) in function 'pointwise_expand'... converting 45 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:13:17) in function 'gelu_vector'... converting 5 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (convnext.cpp:46:18) in function 'depthwise_pixel'... converting 10 basic blocks.
+INFO: [XFORM 203-11] Balancing expressions in function 'depthwise_pixel' (convnext.cpp:40:53)...3 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 15 seconds. CPU system time: 1 seconds. Elapsed time: 15.801 seconds; current allocated memory: 1.167 GB.
+WARNING: [HLS 200-960] Cannot flatten loop 'PW2_GROUP' (convnext.cpp:217:14) in function 'pointwise_project' more than one sub loop.
 Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-960.html
-WARNING: [HLS 200-960] Cannot flatten loop 'PW1_GROUP' (convnext.cpp:83:14) in function 'pointwise_expand' more than one sub loop.
+WARNING: [HLS 200-960] Cannot flatten loop 'PW1_GROUP' (convnext.cpp:134:14) in function 'pointwise_expand' more than one sub loop.
 Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-960.html
-WARNING: [HLS 200-960] Cannot flatten loop 'DW_GROUP' (convnext.cpp:15:14) in function 'depthwise_pixel' more than one sub loop.
+WARNING: [HLS 200-960] Cannot flatten loop 'DW_GROUP' (convnext.cpp:40:14) in function 'depthwise_pixel' more than one sub loop.
 Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-960.html
-INFO: [XFORM 203-541] Flattening a loop nest 'LOAD_DW' (convnext.cpp:234:14) in function 'convnext_top'.
-INFO: [XFORM 203-541] Flattening a loop nest 'LOAD_PW1' (convnext.cpp:248:14) in function 'convnext_top'.
-INFO: [XFORM 203-541] Flattening a loop nest 'LOAD_PW2' (convnext.cpp:259:14) in function 'convnext_top'.
-WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_272_4' (convnext.cpp:272:36) in function 'convnext_top' the outer loop is not a perfect loop because there is nontrivial logic before entering the inner loop.
+INFO: [XFORM 203-541] Flattening a loop nest 'LOAD_DW_W' (convnext.cpp:311:14) in function 'convnext_top'.
+INFO: [XFORM 203-541] Flattening a loop nest 'LOAD_PW1_W' (convnext.cpp:322:14) in function 'convnext_top'.
+INFO: [XFORM 203-541] Flattening a loop nest 'LOAD_PW2_W' (convnext.cpp:332:14) in function 'convnext_top'.
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_347_4' (convnext.cpp:347:36) in function 'convnext_top' the outer loop is not a perfect loop because there is nontrivial logic before entering the inner loop.
 Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-960.html
-INFO: [XFORM 203-541] Flattening a loop nest 'PRELOAD_ROWS' (convnext.cpp:272:36) in function 'convnext_top'.
-WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_283_6' (convnext.cpp:283:40) in function 'convnext_top' the outer loop is not a perfect loop because there is nontrivial logic before entering the inner loop.
+INFO: [XFORM 203-541] Flattening a loop nest 'PRELOAD_ROWS' (convnext.cpp:347:36) in function 'convnext_top'.
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_358_6' (convnext.cpp:358:40) in function 'convnext_top' the outer loop is not a perfect loop because there is nontrivial logic before entering the inner loop.
 Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-960.html
-WARNING: [HLS 200-960] Cannot flatten loop 'OUTPUT_COLS' (convnext.cpp:291:18) in function 'convnext_top' more than one sub loop.
+WARNING: [HLS 200-960] Cannot flatten loop 'OUTPUT_COLS' (convnext.cpp:366:18) in function 'convnext_top' more than one sub loop.
 Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-960.html
-WARNING: [HLS 200-960] Cannot flatten loop 'OUTPUT_ROWS' (convnext.cpp:280:14) in function 'convnext_top' more than one sub loop.
+WARNING: [HLS 200-960] Cannot flatten loop 'OUTPUT_ROWS' (convnext.cpp:355:14) in function 'convnext_top' more than one sub loop.
 Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-960.html
-INFO: [HLS 200-472] Inferring partial write operation for 'out' (convnext.cpp:197:9)
-INFO: [HLS 200-472] Inferring partial write operation for 'out_0' (convnext.cpp:184:25)
-INFO: [HLS 200-472] Inferring partial write operation for 'out_0' (convnext.cpp:110:25)
-INFO: [HLS 200-472] Inferring partial write operation for 'data_0' (convnext.cpp:148:10)
-INFO: [HLS 200-472] Inferring partial write operation for 'out_0' (convnext.cpp:45:25)
-INFO: [HLS 200-472] Inferring partial write operation for 'skip' (convnext.cpp:292:68)
-INFO: [HLS 200-472] Inferring partial write operation for 'out' (convnext.cpp:74:9)
-INFO: [HLS 200-472] Inferring partial write operation for 'rows' (convnext.cpp:288:30)
-INFO: [HLS 200-472] Inferring partial write operation for 'rows' (convnext.cpp:277:16)
-INFO: [HLS 200-472] Inferring partial write operation for 'pw2_w' (convnext.cpp:265:55)
-INFO: [HLS 200-472] Inferring partial write operation for 'pw1_w' (convnext.cpp:254:55)
-INFO: [HLS 200-472] Inferring partial write operation for 'pw1_b' (convnext.cpp:256:18)
-INFO: [HLS 200-472] Inferring partial write operation for 'dw_w' (convnext.cpp:239:13)
-INFO: [HLS 200-472] Inferring partial write operation for 'dw_b' (convnext.cpp:241:17)
-INFO: [HLS 200-472] Inferring partial write operation for 'ln_g' (convnext.cpp:242:17)
-INFO: [HLS 200-472] Inferring partial write operation for 'ln_b' (convnext.cpp:243:17)
-INFO: [HLS 200-472] Inferring partial write operation for 'pw2_b' (convnext.cpp:244:18)
-INFO: [HLS 200-472] Inferring partial write operation for 'scale' (convnext.cpp:245:18)
-INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 10 seconds. CPU system time: 0 seconds. Elapsed time: 10.203 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-472] Inferring partial write operation for 'out' (convnext.cpp:258:9)
+INFO: [HLS 200-472] Inferring partial write operation for 'out_0' (convnext.cpp:245:25)
+INFO: [HLS 200-472] Inferring partial write operation for 'out_0' (convnext.cpp:162:25)
+INFO: [HLS 200-472] Inferring partial write operation for 'out' (convnext.cpp:204:9)
+INFO: [HLS 200-472] Inferring partial write operation for 'out_0' (convnext.cpp:71:25)
+INFO: [HLS 200-472] Inferring partial write operation for 'out' (convnext.cpp:121:9)
+INFO: [HLS 200-472] Inferring partial write operation for 'rows' (convnext.cpp:363:30)
+INFO: [HLS 200-472] Inferring partial write operation for 'rows' (convnext.cpp:352:16)
+INFO: [HLS 200-472] Inferring partial write operation for 'skip' (convnext.cpp:372:10)
+INFO: [HLS 200-472] Inferring partial write operation for 'scale' (convnext.cpp:270:9)
+INFO: [HLS 200-472] Inferring partial write operation for 'pw2_lo' (convnext.cpp:30:60)
+INFO: [HLS 200-472] Inferring partial write operation for 'pw2_hi' (convnext.cpp:31:39)
+INFO: [HLS 200-472] Inferring partial write operation for 'dw_w' (convnext.cpp:316:13)
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 6 seconds. CPU system time: 0 seconds. Elapsed time: 7.684 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] Starting hardware synthesis ...
 INFO: [HLS 200-10] Synthesizing 'convnext_top' ...
 WARNING: [SYN 201-107] Renaming port name 'convnext_top/table' to 'convnext_top/table_r' to avoid the conflict with HDL keywords or other object names.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'convnext_top_Pipeline_LOAD_DW_VITIS_LOOP_235_1' 
+INFO: [HLS 200-42] -- Implementing module 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_312_1' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [HLS 200-486] Changing DSP latency (root=mul_ln239) to 3 in order to utilize available DSP registers.
-INFO: [SCHED 204-61] Pipelining loop 'LOAD_DW_VITIS_LOOP_235_1'.
-WARNING: [HLS 200-885] The II Violation in module 'convnext_top_Pipeline_LOAD_DW_VITIS_LOOP_235_1' (loop 'LOAD_DW_VITIS_LOOP_235_1'): Unable to schedule bus request operation ('gmem1_load_req', convnext.cpp:241) on port 'gmem1' (convnext.cpp:241) due to limited memory ports (II = 1). Please consider using a memory core with more ports or partitioning the array.
-Resolution: For help on HLS 200-885 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-885.html
-WARNING: [HLS 200-885] The II Violation in module 'convnext_top_Pipeline_LOAD_DW_VITIS_LOOP_235_1' (loop 'LOAD_DW_VITIS_LOOP_235_1'): Unable to schedule bus request operation ('gmem1_load_1_req', convnext.cpp:242) on port 'gmem1' (convnext.cpp:242) due to limited memory ports (II = 2). Please consider using a memory core with more ports or partitioning the array.
-Resolution: For help on HLS 200-885 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-885.html
-WARNING: [HLS 200-885] The II Violation in module 'convnext_top_Pipeline_LOAD_DW_VITIS_LOOP_235_1' (loop 'LOAD_DW_VITIS_LOOP_235_1'): Unable to schedule bus request operation ('gmem1_load_2_req', convnext.cpp:243) on port 'gmem1' (convnext.cpp:243) due to limited memory ports (II = 3). Please consider using a memory core with more ports or partitioning the array.
-Resolution: For help on HLS 200-885 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-885.html
-WARNING: [HLS 200-885] The II Violation in module 'convnext_top_Pipeline_LOAD_DW_VITIS_LOOP_235_1' (loop 'LOAD_DW_VITIS_LOOP_235_1'): Unable to schedule bus request operation ('gmem1_load_3_req', convnext.cpp:244) on port 'gmem1' (convnext.cpp:244) due to limited memory ports (II = 4). Please consider using a memory core with more ports or partitioning the array.
-Resolution: For help on HLS 200-885 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-885.html
-WARNING: [HLS 200-885] The II Violation in module 'convnext_top_Pipeline_LOAD_DW_VITIS_LOOP_235_1' (loop 'LOAD_DW_VITIS_LOOP_235_1'): Unable to schedule bus request operation ('gmem1_load_4_req', convnext.cpp:245) on port 'gmem1' (convnext.cpp:245) due to limited memory ports (II = 5). Please consider using a memory core with more ports or partitioning the array.
-Resolution: For help on HLS 200-885 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-885.html
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 6, Depth = 15, loop 'LOAD_DW_VITIS_LOOP_235_1'
+INFO: [HLS 200-486] Changing DSP latency (root=mul_ln316) to 3 in order to utilize available DSP registers.
+INFO: [SCHED 204-61] Pipelining loop 'LOAD_DW_W_VITIS_LOOP_312_1'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 4, loop 'LOAD_DW_W_VITIS_LOOP_312_1'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 0.754 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.633 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.304 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.183 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'convnext_top_Pipeline_LOAD_PW1_VITIS_LOOP_249_2' 
+INFO: [HLS 200-42] -- Implementing module 'convnext_top_Pipeline_LOAD_VECTOR' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining loop 'LOAD_PW1_VITIS_LOOP_249_2'.
-WARNING: [HLS 200-885] The II Violation in module 'convnext_top_Pipeline_LOAD_PW1_VITIS_LOOP_249_2' (loop 'LOAD_PW1_VITIS_LOOP_249_2'): Unable to schedule bus request operation ('gmem1_load_6_req', convnext.cpp:256) on port 'gmem1' (convnext.cpp:256) due to limited memory ports (II = 1). Please consider using a memory core with more ports or partitioning the array.
-Resolution: For help on HLS 200-885 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-885.html
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 2, Depth = 36, loop 'LOAD_PW1_VITIS_LOOP_249_2'
+INFO: [SCHED 204-61] Pipelining loop 'LOAD_VECTOR'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'LOAD_VECTOR'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.458 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.249 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.435 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.147 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'convnext_top_Pipeline_LOAD_PW2_VITIS_LOOP_260_3' 
+INFO: [HLS 200-42] -- Implementing module 'convnext_top_Pipeline_LOAD_VECTOR2' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining loop 'LOAD_PW2_VITIS_LOOP_260_3'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 36, loop 'LOAD_PW2_VITIS_LOOP_260_3'
+INFO: [SCHED 204-61] Pipelining loop 'LOAD_VECTOR'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'LOAD_VECTOR'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.507 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.18 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.434 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.172 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'convnext_top_Pipeline_VITIS_LOOP_273_5' 
+INFO: [HLS 200-42] -- Implementing module 'convnext_top_Pipeline_LOAD_VECTOR3' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_273_5'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'VITIS_LOOP_273_5'
+INFO: [SCHED 204-61] Pipelining loop 'LOAD_VECTOR'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'LOAD_VECTOR'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.333 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.219 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.133 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.132 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'convnext_top_Pipeline_VITIS_LOOP_284_7' 
+INFO: [HLS 200-42] -- Implementing module 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_323_2' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_284_7'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'VITIS_LOOP_284_7'
+INFO: [SCHED 204-61] Pipelining loop 'LOAD_PW1_W_VITIS_LOOP_323_2'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'LOAD_PW1_W_VITIS_LOOP_323_2'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.226 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.23 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.135 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.195 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'convnext_top_Pipeline_LOAD_VECTOR4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'LOAD_VECTOR'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'LOAD_VECTOR'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.286 seconds; current allocated memory: 1.167 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.158 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_333_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'LOAD_PW2_W_VITIS_LOOP_333_3'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'LOAD_PW2_W_VITIS_LOOP_333_3'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.239 seconds; current allocated memory: 1.167 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.182 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'convnext_top_Pipeline_LOAD_VECTOR5' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'LOAD_VECTOR'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'LOAD_VECTOR'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.307 seconds; current allocated memory: 1.167 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.155 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'convnext_top_Pipeline_LOAD_VECTOR6' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'LOAD_VECTOR'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'LOAD_VECTOR'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.223 seconds; current allocated memory: 1.167 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.157 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'convnext_top_Pipeline_VITIS_LOOP_348_5' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_348_5'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'VITIS_LOOP_348_5'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.216 seconds; current allocated memory: 1.167 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.151 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'convnext_top_Pipeline_VITIS_LOOP_359_7' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_359_7'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 3, loop 'VITIS_LOOP_359_7'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.236 seconds; current allocated memory: 1.167 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.152 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'convnext_top_Pipeline_SKIP_COPY' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'SKIP_COPY'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 2, loop 'SKIP_COPY'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.231 seconds; current allocated memory: 1.167 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.163 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'depthwise_pixel_Pipeline_DW_TAPS' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-61] Pipelining loop 'DW_TAPS'.
-WARNING: [HLS 200-880] The II Violation in module 'depthwise_pixel_Pipeline_DW_TAPS' (loop 'DW_TAPS'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('partial_200_write_ln34', convnext.cpp:34) of variable 'partial', convnext.cpp:34 on local variable 'partial' and 'load' operation ('partial_200_load_1', convnext.cpp:34) on local variable 'partial'.
+WARNING: [HLS 200-880] The II Violation in module 'depthwise_pixel_Pipeline_DW_TAPS' (loop 'DW_TAPS'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('partial_522_write_ln60', convnext.cpp:60) of variable 'partial', convnext.cpp:60 on local variable 'partial' and 'load' operation ('partial_522_load_1', convnext.cpp:60) on local variable 'partial'.
 Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-880.html
-WARNING: [HLS 200-880] The II Violation in module 'depthwise_pixel_Pipeline_DW_TAPS' (loop 'DW_TAPS'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('partial_200_write_ln34', convnext.cpp:34) of variable 'partial', convnext.cpp:34 on local variable 'partial' and 'load' operation ('partial_200_load_1', convnext.cpp:34) on local variable 'partial'.
+WARNING: [HLS 200-880] The II Violation in module 'depthwise_pixel_Pipeline_DW_TAPS' (loop 'DW_TAPS'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('partial_522_write_ln60', convnext.cpp:60) of variable 'partial', convnext.cpp:60 on local variable 'partial' and 'load' operation ('partial_522_load_1', convnext.cpp:60) on local variable 'partial'.
 Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-880.html
 INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 3, Depth = 19, loop 'DW_TAPS'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.748 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.755 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.874 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.776 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'depthwise_pixel' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 2 seconds. CPU system time: 0 seconds. Elapsed time: 1.753 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 1.72 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.807 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.773 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'layernorm_pixel_Pipeline_LN_MEAN' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'LN_MEAN'.
+WARNING: [HLS 200-880] The II Violation in module 'layernorm_pixel_Pipeline_LN_MEAN' (loop 'LN_MEAN'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('mean_part_1_write_ln89', convnext.cpp:89) of variable 'mean_part', convnext.cpp:89 on local variable 'mean_part' and 'load' operation ('mean_part_1_load_1', convnext.cpp:89) on local variable 'mean_part'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'layernorm_pixel_Pipeline_LN_MEAN' (loop 'LN_MEAN'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('mean_part_1_write_ln89', convnext.cpp:89) of variable 'mean_part', convnext.cpp:89 on local variable 'mean_part' and 'load' operation ('mean_part_1_load_1', convnext.cpp:89) on local variable 'mean_part'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 3, Depth = 5, loop 'LN_MEAN'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.39 seconds; current allocated memory: 1.167 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.21 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-42] -- Implementing module 'layernorm_pixel_Pipeline_LN_VARIANCE' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [SCHED 204-11] Starting scheduling ...
+INFO: [SCHED 204-61] Pipelining loop 'LN_VARIANCE'.
+WARNING: [HLS 200-880] The II Violation in module 'layernorm_pixel_Pipeline_LN_VARIANCE' (loop 'LN_VARIANCE'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('var_part_1_write_ln107', convnext.cpp:107) of variable 'var_part', convnext.cpp:107 on local variable 'var_part' and 'load' operation ('var_part_1_load_1', convnext.cpp:107) on local variable 'var_part'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-880.html
+WARNING: [HLS 200-880] The II Violation in module 'layernorm_pixel_Pipeline_LN_VARIANCE' (loop 'LN_VARIANCE'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('var_part_1_write_ln107', convnext.cpp:107) of variable 'var_part', convnext.cpp:107 on local variable 'var_part' and 'load' operation ('var_part_1_load_1', convnext.cpp:107) on local variable 'var_part'.
+Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-880.html
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 3, Depth = 11, loop 'LN_VARIANCE'
+INFO: [SCHED 204-11] Finished scheduling.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.42 seconds; current allocated memory: 1.167 GB.
+INFO: [BIND 205-100] Starting micro-architecture generation ...
+INFO: [BIND 205-101] Performing variable lifetime analysis.
+INFO: [BIND 205-101] Exploring resource sharing.
+INFO: [BIND 205-101] Binding ...
+INFO: [BIND 205-100] Finished micro-architecture generation.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.248 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'layernorm_pixel_Pipeline_LN_AFFINE' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -381,123 +518,99 @@ INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-61] Pipelining loop 'LN_AFFINE'.
 INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 13, loop 'LN_AFFINE'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 2 seconds. CPU system time: 0 seconds. Elapsed time: 1.46 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.355 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.227 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.244 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'layernorm_pixel' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.37 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.391 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.52 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.576 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'pointwise_expand_Pipeline_PW1_INPUT' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-61] Pipelining loop 'PW1_INPUT'.
-WARNING: [HLS 200-880] The II Violation in module 'pointwise_expand_Pipeline_PW1_INPUT' (loop 'PW1_INPUT'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('partial_36_write_ln99', convnext.cpp:99) of variable 'partial', convnext.cpp:99 on local variable 'partial' and 'load' operation ('partial_36_load_1', convnext.cpp:99) on local variable 'partial'.
+WARNING: [HLS 200-880] The II Violation in module 'pointwise_expand_Pipeline_PW1_INPUT' (loop 'PW1_INPUT'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('partial_207_write_ln152', convnext.cpp:152) of variable 'partial', convnext.cpp:152 on local variable 'partial' and 'load' operation ('partial_207_load_1', convnext.cpp:152) on local variable 'partial'.
 Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-880.html
-WARNING: [HLS 200-880] The II Violation in module 'pointwise_expand_Pipeline_PW1_INPUT' (loop 'PW1_INPUT'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('partial_36_write_ln99', convnext.cpp:99) of variable 'partial', convnext.cpp:99 on local variable 'partial' and 'load' operation ('partial_36_load_1', convnext.cpp:99) on local variable 'partial'.
+WARNING: [HLS 200-880] The II Violation in module 'pointwise_expand_Pipeline_PW1_INPUT' (loop 'PW1_INPUT'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('partial_207_write_ln152', convnext.cpp:152) of variable 'partial', convnext.cpp:152 on local variable 'partial' and 'load' operation ('partial_207_load_1', convnext.cpp:152) on local variable 'partial'.
 Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-880.html
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 3, Depth = 44, loop 'PW1_INPUT'
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 3, Depth = 9, loop 'PW1_INPUT'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.901 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.885 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.774 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.609 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'pointwise_expand' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.069 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.315 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.556 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.709 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'gelu_vector' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-61] Pipelining loop 'GELU_LOOP'.
-WARNING: [HLS 200-880] The II Violation in module 'gelu_vector' (loop 'GELU_LOOP'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 1) between 'store' operation ('data_0_addr_write_ln148', convnext.cpp:148) of variable 'select_ln129', convnext.cpp:129 on array 'data_0' and 'load' operation ('data_0_load', convnext.cpp:148) on array 'data_0'.
-Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-880.html
-WARNING: [HLS 200-880] The II Violation in module 'gelu_vector' (loop 'GELU_LOOP'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 1) between 'store' operation ('data_0_addr_write_ln148', convnext.cpp:148) of variable 'select_ln129', convnext.cpp:129 on array 'data_0' and 'load' operation ('data_0_load', convnext.cpp:148) on array 'data_0'.
-Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-880.html
-WARNING: [HLS 200-880] The II Violation in module 'gelu_vector' (loop 'GELU_LOOP'): Unable to enforce a carried dependence constraint (II = 3, distance = 1, offset = 1) between 'store' operation ('data_0_addr_write_ln148', convnext.cpp:148) of variable 'select_ln129', convnext.cpp:129 on array 'data_0' and 'load' operation ('data_0_load', convnext.cpp:148) on array 'data_0'.
-Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-880.html
-WARNING: [HLS 200-880] The II Violation in module 'gelu_vector' (loop 'GELU_LOOP'): Unable to enforce a carried dependence constraint (II = 4, distance = 1, offset = 1) between 'store' operation ('data_0_addr_write_ln148', convnext.cpp:148) of variable 'select_ln129', convnext.cpp:129 on array 'data_0' and 'load' operation ('data_0_load', convnext.cpp:148) on array 'data_0'.
-Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-880.html
-WARNING: [HLS 200-880] The II Violation in module 'gelu_vector' (loop 'GELU_LOOP'): Unable to enforce a carried dependence constraint (II = 11, distance = 1, offset = 1) between 'store' operation ('data_0_addr_write_ln148', convnext.cpp:148) of variable 'select_ln129', convnext.cpp:129 on array 'data_0' and 'load' operation ('data_0_load', convnext.cpp:148) on array 'data_0'.
-Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-880.html
-WARNING: [HLS 200-880] The II Violation in module 'gelu_vector' (loop 'GELU_LOOP'): Unable to enforce a carried dependence constraint (II = 13, distance = 1, offset = 1) between 'store' operation ('data_0_addr_write_ln148', convnext.cpp:148) of variable 'select_ln129', convnext.cpp:129 on array 'data_0' and 'load' operation ('data_0_load', convnext.cpp:148) on array 'data_0'.
-Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-880.html
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 14, Depth = 14, loop 'GELU_LOOP'
-WARNING: [HLS 200-871] Estimated clock period (40.9285ns) exceeds the target (target clock period: 25ns, clock uncertainty: 6.75ns, effective delay budget: 18.25ns).
-Resolution: For help on HLS 200-871 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-871.html
-WARNING: [HLS 200-1016] The critical path in module 'gelu_vector' consists of the following:	'fmul' operation ('position', convnext.cpp:126) [44]  (12.4 ns)
-	'add' operation ('sh', r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/src/hls\utils/x_hls_utils.h:344) [52]  (1.92 ns)
-	'select' operation ('ush') [56]  (0.968 ns)
-	'shl' operation ('r.V') [60]  (0 ns)
-	'select' operation ('val') [64]  (4.42 ns)
-	'sub' operation ('result.V') [65]  (2.55 ns)
-	'select' operation ('result.V', r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:59) [66]  (0.698 ns)
-	'sitofp' operation ('conv3_i', convnext.cpp:130) [70]  (18 ns)
-
-Resolution: For help on HLS 200-1016 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-1016.html
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 20, loop 'GELU_LOOP'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.213 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.233 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.361 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.372 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'pointwise_project_Pipeline_PW2_INPUT' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-61] Pipelining loop 'PW2_INPUT'.
-WARNING: [HLS 200-880] The II Violation in module 'pointwise_project_Pipeline_PW2_INPUT' (loop 'PW2_INPUT'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('partial_4_write_ln173', convnext.cpp:173) of variable 'partial', convnext.cpp:173 on local variable 'partial' and 'load' operation ('partial_4_load_1', convnext.cpp:173) on local variable 'partial'.
+WARNING: [HLS 200-880] The II Violation in module 'pointwise_project_Pipeline_PW2_INPUT' (loop 'PW2_INPUT'): Unable to enforce a carried dependence constraint (II = 1, distance = 1, offset = 0) between 'store' operation ('partial_43_write_ln235', convnext.cpp:235) of variable 'partial', convnext.cpp:235 on local variable 'partial' and 'load' operation ('partial_43_load_1', convnext.cpp:235) on local variable 'partial'.
 Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-880.html
-WARNING: [HLS 200-880] The II Violation in module 'pointwise_project_Pipeline_PW2_INPUT' (loop 'PW2_INPUT'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('partial_4_write_ln173', convnext.cpp:173) of variable 'partial', convnext.cpp:173 on local variable 'partial' and 'load' operation ('partial_4_load_1', convnext.cpp:173) on local variable 'partial'.
+WARNING: [HLS 200-880] The II Violation in module 'pointwise_project_Pipeline_PW2_INPUT' (loop 'PW2_INPUT'): Unable to enforce a carried dependence constraint (II = 2, distance = 1, offset = 0) between 'store' operation ('partial_43_write_ln235', convnext.cpp:235) of variable 'partial', convnext.cpp:235 on local variable 'partial' and 'load' operation ('partial_43_load_1', convnext.cpp:235) on local variable 'partial'.
 Resolution: For help on HLS 200-880 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-880.html
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 3, Depth = 44, loop 'PW2_INPUT'
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 3, Depth = 9, loop 'PW2_INPUT'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.98 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.884 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.804 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.622 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'pointwise_project' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.105 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.429 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.592 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.715 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'residual_pixel' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -505,208 +618,361 @@ INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-61] Pipelining loop 'RESIDUAL_LOOP'.
 INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 7, loop 'RESIDUAL_LOOP'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.749 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 2 seconds. CPU system time: 0 seconds. Elapsed time: 1.307 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.189 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.19 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-42] -- Implementing module 'convnext_top_Pipeline_VITIS_LOOP_299_9' 
+INFO: [HLS 200-42] -- Implementing module 'convnext_top_Pipeline_STORE_PIXEL' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
-INFO: [SCHED 204-61] Pipelining loop 'VITIS_LOOP_299_9'.
-INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 8, loop 'VITIS_LOOP_299_9'
+INFO: [SCHED 204-61] Pipelining loop 'STORE_PIXEL'.
+INFO: [HLS 200-1470] Pipelining result : Target II = 1, Final II = 1, Depth = 8, loop 'STORE_PIXEL'
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.251 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.287 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.176 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.199 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'convnext_top' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.5 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.635 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.45 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 2 seconds. CPU system time: 1 seconds. Elapsed time: 2.478 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top_Pipeline_LOAD_DW_VITIS_LOOP_235_1' 
+INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_312_1' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'convnext_top_Pipeline_LOAD_DW_VITIS_LOOP_235_1' pipeline 'LOAD_DW_VITIS_LOOP_235_1' pipeline type 'loop pipeline'
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_312_1' pipeline 'LOAD_DW_W_VITIS_LOOP_312_1' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_312_1/m_axi_gmem1_ARVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_312_1/m_axi_gmem1_ARADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_312_1/m_axi_gmem1_ARID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_312_1/m_axi_gmem1_ARLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_312_1/m_axi_gmem1_ARSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_312_1/m_axi_gmem1_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_312_1/m_axi_gmem1_ARLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_312_1/m_axi_gmem1_ARCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_312_1/m_axi_gmem1_ARPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_312_1/m_axi_gmem1_ARQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_312_1/m_axi_gmem1_ARREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_312_1/m_axi_gmem1_ARUSER' to 0.
 INFO: [RTGEN 206-100] Generating core module 'mac_muladd_5ns_6ns_6ns_11_4_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mul_7ns_7ns_13_1_1': 1 instance(s).
-INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top_Pipeline_LOAD_DW_VITIS_LOOP_235_1'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 3 seconds. CPU system time: 0 seconds. Elapsed time: 2.575 seconds; current allocated memory: 1.253 GB.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_312_1'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 3 seconds. CPU system time: 0 seconds. Elapsed time: 3.674 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top_Pipeline_LOAD_PW1_VITIS_LOOP_249_2' 
+INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top_Pipeline_LOAD_VECTOR' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'convnext_top_Pipeline_LOAD_PW1_VITIS_LOOP_249_2' pipeline 'LOAD_PW1_VITIS_LOOP_249_2' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-100] Generating core module 'mul_32ns_34ns_65_1_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'urem_32s_5ns_4_36_1': 1 instance(s).
-INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top_Pipeline_LOAD_PW1_VITIS_LOOP_249_2'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.97 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'convnext_top_Pipeline_LOAD_VECTOR' pipeline 'LOAD_VECTOR' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARUSER' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top_Pipeline_LOAD_VECTOR'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.972 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top_Pipeline_LOAD_PW2_VITIS_LOOP_260_3' 
+INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top_Pipeline_LOAD_VECTOR2' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'convnext_top_Pipeline_LOAD_PW2_VITIS_LOOP_260_3' pipeline 'LOAD_PW2_VITIS_LOOP_260_3' pipeline type 'loop pipeline'
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_VITIS_LOOP_260_3/m_axi_gmem1_ARVALID' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_VITIS_LOOP_260_3/m_axi_gmem1_ARADDR' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_VITIS_LOOP_260_3/m_axi_gmem1_ARID' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_VITIS_LOOP_260_3/m_axi_gmem1_ARLEN' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_VITIS_LOOP_260_3/m_axi_gmem1_ARSIZE' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_VITIS_LOOP_260_3/m_axi_gmem1_ARBURST' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_VITIS_LOOP_260_3/m_axi_gmem1_ARLOCK' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_VITIS_LOOP_260_3/m_axi_gmem1_ARCACHE' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_VITIS_LOOP_260_3/m_axi_gmem1_ARPROT' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_VITIS_LOOP_260_3/m_axi_gmem1_ARQOS' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_VITIS_LOOP_260_3/m_axi_gmem1_ARREGION' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_VITIS_LOOP_260_3/m_axi_gmem1_ARUSER' to 0.
-INFO: [RTGEN 206-100] Generating core module 'mul_32ns_34ns_65_1_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'urem_32s_5ns_4_36_1': 1 instance(s).
-INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top_Pipeline_LOAD_PW2_VITIS_LOOP_260_3'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 1.257 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'convnext_top_Pipeline_LOAD_VECTOR2' pipeline 'LOAD_VECTOR' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARUSER' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top_Pipeline_LOAD_VECTOR2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.666 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top_Pipeline_VITIS_LOOP_273_5' 
+INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top_Pipeline_LOAD_VECTOR3' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'convnext_top_Pipeline_VITIS_LOOP_273_5' pipeline 'VITIS_LOOP_273_5' pipeline type 'loop pipeline'
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_273_5/m_axi_gmem0_ARVALID' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_273_5/m_axi_gmem0_ARADDR' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_273_5/m_axi_gmem0_ARID' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_273_5/m_axi_gmem0_ARLEN' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_273_5/m_axi_gmem0_ARSIZE' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_273_5/m_axi_gmem0_ARBURST' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_273_5/m_axi_gmem0_ARLOCK' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_273_5/m_axi_gmem0_ARCACHE' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_273_5/m_axi_gmem0_ARPROT' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_273_5/m_axi_gmem0_ARQOS' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_273_5/m_axi_gmem0_ARREGION' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_273_5/m_axi_gmem0_ARUSER' to 0.
-INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top_Pipeline_VITIS_LOOP_273_5'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.04 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'convnext_top_Pipeline_LOAD_VECTOR3' pipeline 'LOAD_VECTOR' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARUSER' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top_Pipeline_LOAD_VECTOR3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.778 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top_Pipeline_VITIS_LOOP_284_7' 
+INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_323_2' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'convnext_top_Pipeline_VITIS_LOOP_284_7' pipeline 'VITIS_LOOP_284_7' pipeline type 'loop pipeline'
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_284_7/m_axi_gmem0_ARVALID' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_284_7/m_axi_gmem0_ARADDR' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_284_7/m_axi_gmem0_ARID' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_284_7/m_axi_gmem0_ARLEN' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_284_7/m_axi_gmem0_ARSIZE' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_284_7/m_axi_gmem0_ARBURST' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_284_7/m_axi_gmem0_ARLOCK' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_284_7/m_axi_gmem0_ARCACHE' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_284_7/m_axi_gmem0_ARPROT' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_284_7/m_axi_gmem0_ARQOS' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_284_7/m_axi_gmem0_ARREGION' to 0.
-WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_284_7/m_axi_gmem0_ARUSER' to 0.
-INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top_Pipeline_VITIS_LOOP_284_7'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.658 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_323_2' pipeline 'LOAD_PW1_W_VITIS_LOOP_323_2' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_323_2/m_axi_gmem1_ARVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_323_2/m_axi_gmem1_ARADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_323_2/m_axi_gmem1_ARID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_323_2/m_axi_gmem1_ARLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_323_2/m_axi_gmem1_ARSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_323_2/m_axi_gmem1_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_323_2/m_axi_gmem1_ARLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_323_2/m_axi_gmem1_ARCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_323_2/m_axi_gmem1_ARPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_323_2/m_axi_gmem1_ARQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_323_2/m_axi_gmem1_ARREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_323_2/m_axi_gmem1_ARUSER' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_323_2'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.643 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top_Pipeline_LOAD_VECTOR4' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'convnext_top_Pipeline_LOAD_VECTOR4' pipeline 'LOAD_VECTOR' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARUSER' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top_Pipeline_LOAD_VECTOR4'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.914 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_333_3' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_333_3' pipeline 'LOAD_PW2_W_VITIS_LOOP_333_3' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_333_3/m_axi_gmem1_ARVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_333_3/m_axi_gmem1_ARADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_333_3/m_axi_gmem1_ARID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_333_3/m_axi_gmem1_ARLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_333_3/m_axi_gmem1_ARSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_333_3/m_axi_gmem1_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_333_3/m_axi_gmem1_ARLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_333_3/m_axi_gmem1_ARCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_333_3/m_axi_gmem1_ARPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_333_3/m_axi_gmem1_ARQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_333_3/m_axi_gmem1_ARREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_333_3/m_axi_gmem1_ARUSER' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_333_3'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.712 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top_Pipeline_LOAD_VECTOR5' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'convnext_top_Pipeline_LOAD_VECTOR5' pipeline 'LOAD_VECTOR' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARUSER' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top_Pipeline_LOAD_VECTOR5'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.924 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top_Pipeline_LOAD_VECTOR6' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'convnext_top_Pipeline_LOAD_VECTOR6' pipeline 'LOAD_VECTOR' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARUSER' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top_Pipeline_LOAD_VECTOR6'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.694 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top_Pipeline_VITIS_LOOP_348_5' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'convnext_top_Pipeline_VITIS_LOOP_348_5' pipeline 'VITIS_LOOP_348_5' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_348_5/m_axi_gmem0_ARVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_348_5/m_axi_gmem0_ARADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_348_5/m_axi_gmem0_ARID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_348_5/m_axi_gmem0_ARLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_348_5/m_axi_gmem0_ARSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_348_5/m_axi_gmem0_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_348_5/m_axi_gmem0_ARLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_348_5/m_axi_gmem0_ARCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_348_5/m_axi_gmem0_ARPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_348_5/m_axi_gmem0_ARQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_348_5/m_axi_gmem0_ARREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_348_5/m_axi_gmem0_ARUSER' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top_Pipeline_VITIS_LOOP_348_5'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.703 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top_Pipeline_VITIS_LOOP_359_7' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'convnext_top_Pipeline_VITIS_LOOP_359_7' pipeline 'VITIS_LOOP_359_7' pipeline type 'loop pipeline'
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_359_7/m_axi_gmem0_ARVALID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_359_7/m_axi_gmem0_ARADDR' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_359_7/m_axi_gmem0_ARID' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_359_7/m_axi_gmem0_ARLEN' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_359_7/m_axi_gmem0_ARSIZE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_359_7/m_axi_gmem0_ARBURST' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_359_7/m_axi_gmem0_ARLOCK' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_359_7/m_axi_gmem0_ARCACHE' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_359_7/m_axi_gmem0_ARPROT' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_359_7/m_axi_gmem0_ARQOS' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_359_7/m_axi_gmem0_ARREGION' to 0.
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_359_7/m_axi_gmem0_ARUSER' to 0.
+INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top_Pipeline_VITIS_LOOP_359_7'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.749 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top_Pipeline_SKIP_COPY' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'convnext_top_Pipeline_SKIP_COPY' pipeline 'SKIP_COPY' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'mux_42_32_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top_Pipeline_SKIP_COPY'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.392 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'depthwise_pixel_Pipeline_DW_TAPS' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'depthwise_pixel_Pipeline_DW_TAPS' pipeline 'DW_TAPS' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_4_no_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_full_dsp_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_no_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 2 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'mux_83_32_1_1': 4 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'srem_7ns_4ns_3_11_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'depthwise_pixel_Pipeline_DW_TAPS'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.612 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 0.894 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'depthwise_pixel' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Setting dangling out port 'depthwise_pixel/grp_fu_1877_p_opcode' to 0.
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_4_no_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_full_dsp_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_no_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 2 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'mul_5ns_7ns_11_1_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'mux_84_32_1_1': 4 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'depthwise_pixel'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 3 seconds. CPU system time: 0 seconds. Elapsed time: 3.91 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 3 seconds. CPU system time: 0 seconds. Elapsed time: 3.856 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'layernorm_pixel_Pipeline_LN_MEAN' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'layernorm_pixel_Pipeline_LN_MEAN' pipeline 'LN_MEAN' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_4_no_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mux_42_32_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mux_83_32_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'layernorm_pixel_Pipeline_LN_MEAN'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.911 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-10] -- Generating RTL for module 'layernorm_pixel_Pipeline_LN_VARIANCE' 
+INFO: [HLS 200-10] ----------------------------------------------------------------
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'layernorm_pixel_Pipeline_LN_VARIANCE' pipeline 'LN_VARIANCE' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_4_no_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mux_42_32_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mux_83_32_1_1': 1 instance(s).
+INFO: [RTGEN 206-100] Finished creating RTL model for 'layernorm_pixel_Pipeline_LN_VARIANCE'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.599 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'layernorm_pixel_Pipeline_LN_AFFINE' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'layernorm_pixel_Pipeline_LN_AFFINE' pipeline 'LN_AFFINE' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_4_full_dsp_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_full_dsp_1': 2 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 2 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'mux_42_32_1_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'layernorm_pixel_Pipeline_LN_AFFINE'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 2 seconds. CPU system time: 0 seconds. Elapsed time: 2.009 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.579 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'layernorm_pixel' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_full_dsp_1': 1 instance(s).
+WARNING: [RTGEN 206-101] Setting dangling out port 'layernorm_pixel/grp_fu_1877_p_opcode' to 0.
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_4_no_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_full_dsp_1': 2 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'fdiv_32ns_32ns_32_8_no_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 2 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'fsqrt_32ns_32ns_32_7_no_dsp_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mux_42_32_1_1': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'mux_84_32_1_1': 2 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'layernorm_pixel'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.535 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.763 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'pointwise_expand_Pipeline_PW1_INPUT' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pointwise_expand_Pipeline_PW1_INPUT' pipeline 'PW1_INPUT' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_4_no_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_full_dsp_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_no_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 2 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mul_32ns_34ns_65_1_1': 4 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'mux_83_32_1_1': 4 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mux_932_32_1_1': 4 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'urem_32s_5ns_32_36_1': 4 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'pointwise_expand_Pipeline_PW1_INPUT'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.004 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.983 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'pointwise_expand' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Setting dangling out port 'pointwise_expand/grp_fu_1877_p_opcode' to 0.
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_4_no_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_full_dsp_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_no_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 2 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'mux_84_32_1_1': 4 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'pointwise_expand'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 1.662 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 3 seconds. CPU system time: 1 seconds. Elapsed time: 3.108 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'gelu_vector' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_no_dsp_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'fcmp_32ns_32ns_1_2_no_dsp_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'fsub_32ns_32ns_32_4_no_dsp_1': 1 instance(s).
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'gelu_vector' pipeline 'GELU_LOOP' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_4_full_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_full_dsp_1': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fcmp_32ns_32ns_1_2_no_dsp_1': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 2 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fsub_32ns_32ns_32_4_full_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'mux_42_32_1_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'sitofp_32ns_32_2_no_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'gelu_vector'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.401 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 2 seconds. CPU system time: 0 seconds. Elapsed time: 2.13 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'pointwise_project_Pipeline_PW2_INPUT' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'pointwise_project_Pipeline_PW2_INPUT' pipeline 'PW2_INPUT' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_4_no_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_full_dsp_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_no_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 2 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mul_32ns_34ns_65_1_1': 4 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mux_42_32_1_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'mux_83_32_1_1': 4 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mux_932_32_1_1': 4 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'urem_32s_5ns_32_36_1': 4 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'pointwise_project_Pipeline_PW2_INPUT'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.081 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.339 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'pointwise_project' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
+WARNING: [RTGEN 206-101] Setting dangling out port 'pointwise_project/grp_fu_1877_p_opcode' to 0.
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_4_no_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_full_dsp_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_no_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 2 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'mux_84_32_1_1': 4 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'pointwise_project'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.549 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 2 seconds. CPU system time: 1 seconds. Elapsed time: 3.282 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'residual_pixel' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -715,13 +981,13 @@ INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_full_dsp_1
 INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'mux_42_32_1_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'residual_pixel'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.132 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 2 seconds. CPU system time: 0 seconds. Elapsed time: 1.92 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top_Pipeline_VITIS_LOOP_299_9' 
+INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top_Pipeline_STORE_PIXEL' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
-INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'convnext_top_Pipeline_VITIS_LOOP_299_9' pipeline 'VITIS_LOOP_299_9' pipeline type 'loop pipeline'
-INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top_Pipeline_VITIS_LOOP_299_9'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.29 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-1030] Apply Unified Pipeline Control on module 'convnext_top_Pipeline_STORE_PIXEL' pipeline 'STORE_PIXEL' pipeline type 'loop pipeline'
+INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top_Pipeline_STORE_PIXEL'.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.391 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -733,29 +999,30 @@ INFO: [RTGEN 206-500] Setting interface mode on port 'convnext_top/params' to 's
 INFO: [RTGEN 206-500] Setting interface mode on port 'convnext_top/output_r' to 's_axilite & ap_none'.
 INFO: [RTGEN 206-500] Setting interface mode on function 'convnext_top' to 's_axilite & ap_ctrl_hs'.
 INFO: [RTGEN 206-100] Bundling port 'input_r', 'params', 'output_r', 'return' and 'ap_local_deadlock' to AXI-Lite port control.
-INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_full_dsp_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_no_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'fadd_32ns_32ns_32_4_no_dsp_1': 1 instance(s).
+INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_full_dsp_1': 2 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 2 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mux_42_32_1_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'urem_5ns_4ns_5_9_seq_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'urem_6ns_4ns_6_10_seq_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.966 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.363 seconds; current allocated memory: 1.167 GB.
 INFO: [RTMG 210-279] Implementing memory 'convnext_top_gelu_vector_table_r_ROM_2P_BRAM_1R' using block ROMs.
 INFO: [RTMG 210-278] Implementing memory 'convnext_top_dw_w_RAM_AUTO_1R1W_ram (RAM)' using auto RAMs with power-on initialization.
 INFO: [RTMG 210-278] Implementing memory 'convnext_top_dw_b_RAM_AUTO_1R1W_ram (RAM)' using auto RAMs with power-on initialization.
-INFO: [RTMG 210-278] Implementing memory 'convnext_top_pw1_w_RAM_2P_BRAM_1R1W_ram (RAM_2P_BRAM)' using block RAMs with power-on initialization.
+INFO: [RTMG 210-278] Implementing memory 'convnext_top_pw1_lo_RAM_2P_BRAM_1R1W_ram (RAM_2P_BRAM)' using block RAMs with power-on initialization.
+INFO: [RTMG 210-278] Implementing memory 'convnext_top_pw1_hi_RAM_2P_BRAM_1R1W_ram (RAM_2P_BRAM)' using block RAMs with power-on initialization.
 INFO: [RTMG 210-278] Implementing memory 'convnext_top_pw1_b_RAM_AUTO_1R1W_ram (RAM)' using auto RAMs with power-on initialization.
 INFO: [RTMG 210-278] Implementing memory 'convnext_top_rows_RAM_AUTO_1R1W_ram (RAM)' using auto RAMs with power-on initialization.
 INFO: [RTMG 210-278] Implementing memory 'convnext_top_dw_RAM_AUTO_1R1W_ram (RAM)' using auto RAMs.
 INFO: [RTMG 210-278] Implementing memory 'convnext_top_norm_RAM_AUTO_1R1W_ram (RAM)' using auto RAMs.
-INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 6 seconds. CPU system time: 1 seconds. Elapsed time: 8.064 seconds; current allocated memory: 1.253 GB.
+INFO: [RTMG 210-278] Implementing memory 'convnext_top_activated_RAM_AUTO_1R1W_ram (RAM)' using auto RAMs.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 10 seconds. CPU system time: 1 seconds. Elapsed time: 12.378 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-1603] Design has inferred MAXI bursts and missed bursts, see Vitis HLS GUI synthesis summary report for detailed information.
-INFO: [HLS 200-111] Finished Updating report files: CPU user time: 3 seconds. CPU system time: 1 seconds. Elapsed time: 4.13 seconds; current allocated memory: 1.253 GB.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 5 seconds. CPU system time: 1 seconds. Elapsed time: 7.681 seconds; current allocated memory: 1.167 GB.
 INFO: [VHDL 208-304] Generating VHDL RTL for convnext_top.
 INFO: [VLOG 209-307] Generating Verilog RTL for convnext_top.
 INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were NOT satisfied.
-INFO: [HLS 200-789] **** Estimated Fmax: 24.43 MHz
-INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 105 seconds. CPU system time: 5 seconds. Elapsed time: 165.28 seconds; current allocated memory: 0.000 MB.
-INFO: [HLS 200-112] Total CPU user time: 111 seconds. Total CPU system time: 8 seconds. Total elapsed time: 177.253 seconds; peak allocated memory: 1.253 GB.
-INFO: [Common 17-206] Exiting vitis_hls at Fri Nov 27 13:55:24 2026...
+INFO: [HLS 200-789] **** Estimated Fmax: 54.79 MHz
+INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 116 seconds. CPU system time: 9 seconds. Elapsed time: 208.991 seconds; current allocated memory: 0.000 MB.
+INFO: [HLS 200-112] Total CPU user time: 123 seconds. Total CPU system time: 14 seconds. Total elapsed time: 238.507 seconds; peak allocated memory: 1.167 GB.
+INFO: [Common 17-206] Exiting vitis_hls at Mon Nov 30 00:21:05 2026...

@@ -6,11 +6,11 @@
 
 source C:/Xilinx/Vitis_HLS/2021.2/scripts/vitis_hls/hls.tcl -notrace
 INFO: [HLS 200-10] Running 'C:/Xilinx/Vitis_HLS/2021.2/bin/unwrapped/win64.o/vitis_hls.exe'
-INFO: [HLS 200-10] For user 'Hung' on host 'desktop-164od0m' (Windows NT_amd64 version 6.2) on Fri Nov 27 13:52:29 +0700 2026
-INFO: [HLS 200-10] In directory 'D:/Shung/Vitis/convnext_y2627_build/baseline'
+INFO: [HLS 200-10] For user 'Hung' on host 'desktop-164od0m' (Windows NT_amd64 version 6.2) on Mon Nov 30 00:17:11 +0700 2026
+INFO: [HLS 200-10] In directory 'D:/Shung/Vitis/convnext_20261130/baseline'
 Sourcing Tcl script 'run_hls.tcl'
 INFO: [HLS 200-1510] Running: open_project project_baseline 
-INFO: [HLS 200-10] Opening project 'D:/Shung/Vitis/convnext_y2627_build/baseline/project_baseline'.
+INFO: [HLS 200-10] Creating and opening project 'D:/Shung/Vitis/convnext_20261130/baseline/project_baseline'.
 INFO: [HLS 200-1510] Running: set_top convnext_top 
 INFO: [HLS 200-1510] Running: add_files convnext.cpp -cflags -std=c++11 -DCN_OPT=0 
 INFO: [HLS 200-10] Adding design file 'convnext.cpp' to the project
@@ -19,16 +19,11 @@ INFO: [HLS 200-10] Adding design file 'convnext.h' to the project
 INFO: [HLS 200-1510] Running: add_files -tb test_convnext.cpp -cflags -std=c++11 -DCN_OPT=0 
 INFO: [HLS 200-10] Adding test bench file 'test_convnext.cpp' to the project
 INFO: [HLS 200-1510] Running: open_solution solution1 -flow_target vivado 
-INFO: [HLS 200-10] Opening solution 'D:/Shung/Vitis/convnext_y2627_build/baseline/project_baseline/solution1'.
-INFO: [SYN 201-201] Setting up clock 'default' with a period of 10ns.
-INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
+INFO: [HLS 200-10] Creating and opening solution 'D:/Shung/Vitis/convnext_20261130/baseline/project_baseline/solution1'.
 INFO: [HLS 200-1505] Using flow_target 'vivado'
 Resolution: For help on HLS 200-1505 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-1505.html
-INFO: [HLS 200-1464] Running solution command: config_compile -complex-mul-dsp=0
-INFO: [HLS 200-1464] Running solution command: config_compile -pipeline_loops=0
-INFO: [XFORM 203-1171] Pipeline the innermost loop with trip count more than 0 or its parent loop when its trip count is less than or equal 0.
 INFO: [HLS 200-1510] Running: set_part xc7z020clg400-1 
-INFO: [XFORM 203-1171] Pipeline the innermost loop with trip count more than 0 or its parent loop when its trip count is less than or equal 0.
+INFO: [HLS 200-1611] Setting target device to 'xc7z020-clg400-1'
 INFO: [HLS 200-1510] Running: create_clock -period 25 -name default 
 INFO: [SYN 201-201] Setting up clock 'default' with a period of 25ns.
 INFO: [HLS 200-1510] Running: config_compile -pipeline_loops 0 
@@ -50,13 +45,14 @@ zero scale => identity   PASS  max_abs=0.000e+000  RMSE=0.000e+000  mismatches=0
 ALL TESTS PASSED
 INFO: [SIM 211-1] CSim done with 0 errors.
 INFO: [SIM 211-3] *************** CSIM finish ***************
-INFO: [HLS 200-111] Finished Command csim_design CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 6.257 seconds; current allocated memory: 0.000 MB.
+INFO: [HLS 200-111] Finished Command csim_design CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 13.875 seconds; current allocated memory: 0.000 MB.
 INFO: [HLS 200-1510] Running: csynth_design 
-INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.068 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished File checks and directory preparation: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.028 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] Analyzing design file 'convnext.cpp' ... 
-INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 2 seconds. CPU system time: 1 seconds. Elapsed time: 40.073 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Source Code Analysis and Preprocessing: CPU user time: 2 seconds. CPU system time: 0 seconds. Elapsed time: 55.376 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-777] Using interface defaults for 'Vivado' flow target.
 INFO: [HLS 214-284] Auto array partition mode is set into default.
+INFO: [HLS 214-131] Inlining function 'pw_read(float const (*) [32768], float const (*) [4096], int, int)' into 'pointwise_expand' (convnext.cpp:152:46)
 INFO: [HLS 214-131] Inlining function 'ap_bit_ref<32, false>::ap_bit_ref(ap_int_base<32, false>*, int)' into 'ap_int_base<32, false>::operator[](int)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/include/header_files\ap_int_base.h:1128:30)
 INFO: [HLS 214-131] Inlining function 'ap_bit_ref<1, false>::ap_bit_ref(ap_int_base<1, false>*, int)' into 'ap_int_base<1, false>::operator[](int)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/include/header_files\ap_int_base.h:1128:30)
 INFO: [HLS 214-131] Inlining function 'ap_bit_ref<32, false>::operator bool() const' into 'ap_bit_ref<1, false>& ap_bit_ref<1, false>::operator=<32, false>(ap_bit_ref<32, false> const&)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/include/header_files\ap_int_ref.h:839:38)
@@ -178,54 +174,63 @@ INFO: [HLS 214-131] Inlining function 'ap_int<32>::ap_int(int)' into 'int generi
 INFO: [HLS 214-131] Inlining function 'bool operator!=<1, 32, false, (ap_q_mode)5, (ap_o_mode)0, 0>(ap_fixed_base<1, 32, false, (ap_q_mode)5, (ap_o_mode)0, 0> const&, int)' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:32:96)
 INFO: [HLS 214-131] Inlining function 'ap_ufixed<1, 32, (ap_q_mode)5, (ap_o_mode)0, 0>::ap_ufixed<79, 55, false, (ap_q_mode)5, (ap_o_mode)3, 0>(ap_fixed_base<79, 55, false, (ap_q_mode)5, (ap_o_mode)3, 0> const&)' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:20:63)
 INFO: [HLS 214-131] Inlining function 'ap_ufixed<32, 32, (ap_q_mode)6, (ap_o_mode)3, 0>::ap_ufixed<79, 55, false, (ap_q_mode)5, (ap_o_mode)3, 0>(ap_fixed_base<79, 55, false, (ap_q_mode)5, (ap_o_mode)3, 0> const&)' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:21:58)
-INFO: [HLS 214-131] Inlining function 'gelu_scalar' into 'gelu_vector' (convnext.cpp:148:19)
-INFO: [HLS 214-178] Inlining function 'hls::sqrtf(float)' into 'layernorm_pixel' (convnext.cpp:51:0)
+INFO: [HLS 214-131] Inlining function 'gelu_scalar' into 'gelu_vector' (convnext.cpp:204:18)
+INFO: [HLS 214-131] Inlining function 'pw_read(float const (*) [32768], float const (*) [4096], int, int)' into 'pointwise_project' (convnext.cpp:235:46)
+INFO: [HLS 214-131] Inlining function 'load_vector(float const*, int, int, float*)' into 'convnext_top' (convnext.cpp:318:5)
+INFO: [HLS 214-131] Inlining function 'load_vector(float const*, int, int, float*)' into 'convnext_top' (convnext.cpp:319:5)
+INFO: [HLS 214-131] Inlining function 'load_vector(float const*, int, int, float*)' into 'convnext_top' (convnext.cpp:320:5)
+INFO: [HLS 214-131] Inlining function 'pw_write(float (*) [32768], float (*) [4096], int, int, float)' into 'convnext_top' (convnext.cpp:327:13)
+INFO: [HLS 214-131] Inlining function 'load_vector(float const*, int, int, float*)' into 'convnext_top' (convnext.cpp:330:5)
+INFO: [HLS 214-131] Inlining function 'pw_write(float (*) [32768], float (*) [4096], int, int, float)' into 'convnext_top' (convnext.cpp:337:13)
+INFO: [HLS 214-131] Inlining function 'load_vector(float const*, int, int, float*)' into 'convnext_top' (convnext.cpp:340:5)
+INFO: [HLS 214-131] Inlining function 'load_vector(float const*, int, int, float*)' into 'convnext_top' (convnext.cpp:341:5)
+INFO: [HLS 214-178] Inlining function 'hls::sqrtf(float)' into 'layernorm_pixel' (convnext.cpp:77:0)
 INFO: [HLS 214-178] Inlining function 'fp_struct<float>::fp_struct(float)' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:12:0)
 INFO: [HLS 214-178] Inlining function 'fp_struct<float>::mantissa() const' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:12:0)
 INFO: [HLS 214-178] Inlining function 'fp_struct<float>::expv() const' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:12:0)
 INFO: [HLS 214-178] Inlining function 'fp_struct<float>::__signbit() const' into 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:12:0)
 INFO: [HLS 214-178] Inlining function 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' into 'int generic_cast_IEEE754<int, float>(float, bool)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:116:0)
 INFO: [HLS 214-178] Inlining function 'int generic_cast_IEEE754<int, float>(float, bool)' into '__hls_fptosi_float_i32' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/src/lib_floatconversion.cpp:51:0)
-INFO: [HLS 214-178] Inlining function '__hls_fptosi_float_i32' into 'gelu_vector' (convnext.cpp:141:0)
-INFO: [HLS 214-248] Applying array_partition to '_ZZ12convnext_topE5pw2_w': Complete partitioning on dimension 1. (convnext.cpp:214:0)
-INFO: [HLS 214-248] Applying array_partition to '_ZZ12convnext_topE5pw1_w': Complete partitioning on dimension 1. (convnext.cpp:213:0)
+INFO: [HLS 214-178] Inlining function '__hls_fptosi_float_i32' into 'gelu_vector' (convnext.cpp:197:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ12convnext_topE6pw2_hi': Complete partitioning on dimension 1. (convnext.cpp:287:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ12convnext_topE6pw2_lo': Complete partitioning on dimension 1. (convnext.cpp:287:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ12convnext_topE6pw1_hi': Complete partitioning on dimension 1. (convnext.cpp:286:0)
+INFO: [HLS 214-248] Applying array_partition to '_ZZ12convnext_topE6pw1_lo': Complete partitioning on dimension 1. (convnext.cpp:286:0)
 INFO: [HLS 214-270] Starting automatic array partition analysis...
-INFO: [HLS 214-115] Multiple burst reads of length 36864 and bit width 32 in loop 'LOAD_PW2'(convnext.cpp:259:5) has been inferred on bundle 'gmem1'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:259:5)
-INFO: [HLS 214-115] Multiple burst reads of length 3072 and bit width 32 in loop 'VITIS_LOOP_272_4'(convnext.cpp:272:27) has been inferred on bundle 'gmem0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:272:27)
-INFO: [HLS 214-115] Multiple burst reads of length 3072 and bit width 32 in loop 'VITIS_LOOP_283_6'(convnext.cpp:283:31) has been inferred on bundle 'gmem0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:283:31)
-INFO: [HLS 214-115] Multiple burst writes of length 96 and bit width 32 in loop 'VITIS_LOOP_299_9'(convnext.cpp:299:31) has been inferred on bundle 'gmem0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:299:31)
-INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 2 seconds. CPU system time: 0 seconds. Elapsed time: 11.128 seconds; current allocated memory: 1.251 GB.
-INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.003 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 214-115] Multiple burst reads of length 4704 and bit width 32 in loop 'LOAD_DW_W'(convnext.cpp:311:5) has been inferred on bundle 'gmem1'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:311:5)
+INFO: [HLS 214-115] Multiple burst reads of length 96 and bit width 32 in loop 'LOAD_VECTOR'(convnext.cpp:266:5) has been inferred on bundle 'gmem1'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:266:5)
+INFO: [HLS 214-115] Multiple burst reads of length 36864 and bit width 32 in loop 'LOAD_PW1_W'(convnext.cpp:322:5) has been inferred on bundle 'gmem1'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:322:5)
+INFO: [HLS 214-115] Multiple burst reads of length 384 and bit width 32 in loop 'LOAD_VECTOR'(convnext.cpp:266:5) has been inferred on bundle 'gmem1'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:266:5)
+INFO: [HLS 214-115] Multiple burst reads of length 36864 and bit width 32 in loop 'LOAD_PW2_W'(convnext.cpp:332:5) has been inferred on bundle 'gmem1'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:332:5)
+INFO: [HLS 214-115] Multiple burst reads of length 3072 and bit width 32 in loop 'VITIS_LOOP_347_4'(convnext.cpp:347:27) has been inferred on bundle 'gmem0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:347:27)
+INFO: [HLS 214-115] Multiple burst reads of length 3072 and bit width 32 in loop 'VITIS_LOOP_358_6'(convnext.cpp:358:31) has been inferred on bundle 'gmem0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:358:31)
+INFO: [HLS 214-115] Multiple burst writes of length 96 and bit width 32 in loop 'STORE_PIXEL'(convnext.cpp:381:13) has been inferred on bundle 'gmem0'. These burst requests might be further partitioned into multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings. (convnext.cpp:381:13)
+INFO: [HLS 200-111] Finished Compiling Optimization and Transform: CPU user time: 3 seconds. CPU system time: 1 seconds. Elapsed time: 15.244 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-111] Finished Checking Pragmas: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.005 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] Starting code transformations ...
-INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 7 seconds. CPU system time: 0 seconds. Elapsed time: 7.02 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Standard Transforms: CPU user time: 5 seconds. CPU system time: 0 seconds. Elapsed time: 5.485 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] Checking synthesizability ...
-INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 7 seconds. CPU system time: 0 seconds. Elapsed time: 7.244 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Checking Synthesizability: CPU user time: 5 seconds. CPU system time: 0 seconds. Elapsed time: 6.042 seconds; current allocated memory: 1.167 GB.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (convnext.cpp:225:18) in function 'pointwise_project'... converting 4 basic blocks.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (convnext.cpp:142:18) in function 'pointwise_expand'... converting 4 basic blocks.
 INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:13:17) in function 'gelu_vector'... converting 5 basic blocks.
-INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (convnext.cpp:21:18) in function 'depthwise_pixel'... converting 3 basic blocks.
-INFO: [XFORM 203-11] Balancing expressions in function 'depthwise_pixel' (convnext.cpp:15:42)...3 expression(s) balanced.
-INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 8 seconds. CPU system time: 0 seconds. Elapsed time: 7.441 seconds; current allocated memory: 1.251 GB.
-INFO: [HLS 200-444] Inferring multiple bus burst read of a total cumulative length 384 on port 'gmem1' (convnext.cpp:256:20). These data requests might be further partitioned to multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.
-INFO: [HLS 200-444] Inferring multiple bus burst read of a total cumulative length 49 on port 'gmem1' (convnext.cpp:239:26). These data requests might be further partitioned to multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.
-INFO: [HLS 200-444] Inferring multiple bus burst read of a total cumulative length 96 on port 'gmem1' (convnext.cpp:254:57). These data requests might be further partitioned to multiple requests during RTL generation, based on max_read_burst_length or max_write_burst_length settings.
-INFO: [HLS 200-472] Inferring partial write operation for 'out' (convnext.cpp:197:16)
-INFO: [HLS 200-472] Inferring partial write operation for 'out' (convnext.cpp:184:25)
-INFO: [HLS 200-472] Inferring partial write operation for 'out' (convnext.cpp:110:25)
-INFO: [HLS 200-472] Inferring partial write operation for 'out' (convnext.cpp:74:16)
-INFO: [HLS 200-472] Inferring partial write operation for 'data' (convnext.cpp:148:17)
-INFO: [HLS 200-472] Inferring partial write operation for 'out' (convnext.cpp:45:25)
-INFO: [HLS 200-472] Inferring partial write operation for 'dw_w' (convnext.cpp:239:24)
-INFO: [HLS 200-472] Inferring partial write operation for 'dw_b' (convnext.cpp:241:17)
-INFO: [HLS 200-472] Inferring partial write operation for 'ln_g' (convnext.cpp:242:17)
-INFO: [HLS 200-472] Inferring partial write operation for 'ln_b' (convnext.cpp:243:17)
-INFO: [HLS 200-472] Inferring partial write operation for 'pw2_b' (convnext.cpp:244:18)
-INFO: [HLS 200-472] Inferring partial write operation for 'scale' (convnext.cpp:245:18)
-INFO: [HLS 200-472] Inferring partial write operation for 'pw1_w' (convnext.cpp:254:55)
-INFO: [HLS 200-472] Inferring partial write operation for 'pw1_b' (convnext.cpp:256:18)
-INFO: [HLS 200-472] Inferring partial write operation for 'pw2_w' (convnext.cpp:265:55)
-INFO: [HLS 200-472] Inferring partial write operation for 'rows' (convnext.cpp:277:31)
-INFO: [HLS 200-472] Inferring partial write operation for 'rows' (convnext.cpp:288:49)
-INFO: [HLS 200-472] Inferring partial write operation for 'skip' (convnext.cpp:292:68)
-INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 2 seconds. CPU system time: 0 seconds. Elapsed time: 2.709 seconds; current allocated memory: 1.251 GB.
+INFO: [XFORM 203-401] Performing if-conversion on hyperblock from (convnext.cpp:46:18) in function 'depthwise_pixel'... converting 3 basic blocks.
+INFO: [XFORM 203-11] Balancing expressions in function 'depthwise_pixel' (convnext.cpp:40:38)...3 expression(s) balanced.
+INFO: [HLS 200-111] Finished Loop, function and other optimizations: CPU user time: 6 seconds. CPU system time: 0 seconds. Elapsed time: 6.47 seconds; current allocated memory: 1.167 GB.
+INFO: [HLS 200-472] Inferring partial write operation for 'out' (convnext.cpp:258:16)
+INFO: [HLS 200-472] Inferring partial write operation for 'out' (convnext.cpp:245:25)
+INFO: [HLS 200-472] Inferring partial write operation for 'out' (convnext.cpp:162:25)
+INFO: [HLS 200-472] Inferring partial write operation for 'out' (convnext.cpp:121:16)
+INFO: [HLS 200-472] Inferring partial write operation for 'out' (convnext.cpp:204:16)
+INFO: [HLS 200-472] Inferring partial write operation for 'out' (convnext.cpp:71:25)
+INFO: [HLS 200-472] Inferring partial write operation for 'dw_w' (convnext.cpp:316:24)
+INFO: [HLS 200-472] Inferring partial write operation for 'dw_b' (convnext.cpp:270:16)
+INFO: [HLS 200-472] Inferring partial write operation for 'pw1_lo' (convnext.cpp:30:60)
+INFO: [HLS 200-472] Inferring partial write operation for 'pw1_hi' (convnext.cpp:31:39)
+INFO: [HLS 200-472] Inferring partial write operation for 'rows' (convnext.cpp:352:31)
+INFO: [HLS 200-472] Inferring partial write operation for 'rows' (convnext.cpp:363:49)
+INFO: [HLS 200-472] Inferring partial write operation for 'skip' (convnext.cpp:372:25)
+INFO: [HLS 200-111] Finished Architecture Synthesis: CPU user time: 2 seconds. CPU system time: 0 seconds. Elapsed time: 2.499 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] Starting hardware synthesis ...
 INFO: [HLS 200-10] Synthesizing 'convnext_top' ...
 WARNING: [SYN 201-107] Renaming port name 'convnext_top/table' to 'convnext_top/table_r' to avoid the conflict with HDL keywords or other object names.
@@ -234,85 +239,85 @@ INFO: [HLS 200-42] -- Implementing module 'depthwise_pixel'
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.451 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.489 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.308 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.308 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'layernorm_pixel' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.489 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 1 seconds. Elapsed time: 0.608 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.544 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.665 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'pointwise_expand' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.461 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.415 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.397 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.221 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'gelu_vector' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.395 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.36 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.299 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.372 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'pointwise_project' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.419 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.42 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.4 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.234 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'residual_pixel' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.358 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.257 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.166 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.16 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-42] -- Implementing module 'convnext_top' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [SCHED 204-11] Starting scheduling ...
 INFO: [SCHED 204-11] Finished scheduling.
-INFO: [HLS 200-111] Finished Scheduling: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.757 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Scheduling: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.899 seconds; current allocated memory: 1.167 GB.
 INFO: [BIND 205-100] Starting micro-architecture generation ...
 INFO: [BIND 205-101] Performing variable lifetime analysis.
 INFO: [BIND 205-101] Exploring resource sharing.
 INFO: [BIND 205-101] Binding ...
 INFO: [BIND 205-100] Finished micro-architecture generation.
-INFO: [HLS 200-111] Finished Binding: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.737 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Binding: CPU user time: 2 seconds. CPU system time: 0 seconds. Elapsed time: 1.594 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'depthwise_pixel' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -320,7 +325,7 @@ INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_full_dsp_1
 INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'srem_7ns_4ns_3_11_seq_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'depthwise_pixel'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 2 seconds. CPU system time: 0 seconds. Elapsed time: 1.401 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 1.51 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'layernorm_pixel' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -329,17 +334,14 @@ INFO: [RTGEN 206-100] Generating core module 'fdiv_32ns_32ns_32_8_no_dsp_1': 1 i
 INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'fsqrt_32ns_32ns_32_7_no_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'layernorm_pixel'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.803 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.868 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'pointwise_expand' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_full_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mul_32ns_34ns_65_1_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mux_932_32_1_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'urem_32s_5ns_32_36_seq_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'pointwise_expand'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.548 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.593 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'gelu_vector' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -349,24 +351,21 @@ INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 1 
 INFO: [RTGEN 206-100] Generating core module 'fsub_32ns_32ns_32_4_full_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'sitofp_32ns_32_2_no_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'gelu_vector'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 0 seconds. Elapsed time: 0.648 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.687 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'pointwise_project' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_full_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mul_32ns_34ns_65_1_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mux_932_32_1_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'urem_32s_5ns_32_36_seq_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'pointwise_project'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.764 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 0.735 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'residual_pixel' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_full_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'residual_pixel'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 1 seconds. CPU system time: 1 seconds. Elapsed time: 0.517 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.424 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-10] ----------------------------------------------------------------
 INFO: [HLS 200-10] -- Generating RTL for module 'convnext_top' 
 INFO: [HLS 200-10] ----------------------------------------------------------------
@@ -380,27 +379,26 @@ INFO: [RTGEN 206-500] Setting interface mode on function 'convnext_top' to 's_ax
 INFO: [RTGEN 206-100] Bundling port 'input_r', 'params', 'output_r', 'return' and 'ap_local_deadlock' to AXI-Lite port control.
 INFO: [RTGEN 206-100] Generating core module 'faddfsub_32ns_32ns_32_4_full_dsp_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'fmul_32ns_32ns_32_2_max_dsp_1': 1 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'mul_32ns_34ns_65_1_1': 2 instance(s).
-INFO: [RTGEN 206-100] Generating core module 'urem_32s_5ns_4_36_seq_1': 2 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'urem_5ns_4ns_5_9_seq_1': 1 instance(s).
 INFO: [RTGEN 206-100] Generating core module 'urem_6ns_4ns_6_10_seq_1': 1 instance(s).
 INFO: [RTGEN 206-100] Finished creating RTL model for 'convnext_top'.
-INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 0.929 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Creating RTL model: CPU user time: 0 seconds. CPU system time: 0 seconds. Elapsed time: 1.074 seconds; current allocated memory: 1.167 GB.
 INFO: [RTMG 210-279] Implementing memory 'convnext_top_gelu_vector_table_r_ROM_2P_BRAM_1R' using block ROMs.
 INFO: [RTMG 210-278] Implementing memory 'convnext_top_dw_w_RAM_AUTO_1R1W_ram (RAM)' using auto RAMs with power-on initialization.
 INFO: [RTMG 210-278] Implementing memory 'convnext_top_dw_b_RAM_AUTO_1R1W_ram (RAM)' using auto RAMs with power-on initialization.
-INFO: [RTMG 210-278] Implementing memory 'convnext_top_pw1_w_RAM_2P_BRAM_1R1W_ram (RAM_2P_BRAM)' using block RAMs with power-on initialization.
+INFO: [RTMG 210-278] Implementing memory 'convnext_top_pw1_lo_RAM_2P_BRAM_1R1W_ram (RAM_2P_BRAM)' using block RAMs with power-on initialization.
+INFO: [RTMG 210-278] Implementing memory 'convnext_top_pw1_hi_RAM_2P_BRAM_1R1W_ram (RAM_2P_BRAM)' using block RAMs with power-on initialization.
 INFO: [RTMG 210-278] Implementing memory 'convnext_top_pw1_b_RAM_AUTO_1R1W_ram (RAM)' using auto RAMs with power-on initialization.
 INFO: [RTMG 210-278] Implementing memory 'convnext_top_rows_RAM_AUTO_1R1W_ram (RAM)' using auto RAMs with power-on initialization.
 INFO: [RTMG 210-278] Implementing memory 'convnext_top_dw_RAM_AUTO_1R1W_ram (RAM)' using auto RAMs.
 INFO: [RTMG 210-278] Implementing memory 'convnext_top_expanded_RAM_AUTO_1R1W_ram (RAM)' using auto RAMs.
-INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 5 seconds. CPU system time: 0 seconds. Elapsed time: 6.716 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Generating all RTL models: CPU user time: 6 seconds. CPU system time: 1 seconds. Elapsed time: 7.661 seconds; current allocated memory: 1.167 GB.
 INFO: [HLS 200-1603] Design has inferred MAXI bursts and missed bursts, see Vitis HLS GUI synthesis summary report for detailed information.
-INFO: [HLS 200-111] Finished Updating report files: CPU user time: 3 seconds. CPU system time: 0 seconds. Elapsed time: 3.058 seconds; current allocated memory: 1.251 GB.
+INFO: [HLS 200-111] Finished Updating report files: CPU user time: 3 seconds. CPU system time: 0 seconds. Elapsed time: 5.267 seconds; current allocated memory: 1.167 GB.
 INFO: [VHDL 208-304] Generating VHDL RTL for convnext_top.
 INFO: [VLOG 209-307] Generating Verilog RTL for convnext_top.
 INFO: [HLS 200-790] **** Loop Constraint Status: All loop constraints were satisfied.
 INFO: [HLS 200-789] **** Estimated Fmax: 54.79 MHz
-INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 46 seconds. CPU system time: 3 seconds. Elapsed time: 98.671 seconds; current allocated memory: 0.000 MB.
-INFO: [HLS 200-112] Total CPU user time: 51 seconds. Total CPU system time: 6 seconds. Total elapsed time: 110.243 seconds; peak allocated memory: 1.251 GB.
-INFO: [Common 17-206] Exiting vitis_hls at Fri Nov 27 13:54:18 2026...
+INFO: [HLS 200-111] Finished Command csynth_design CPU user time: 42 seconds. CPU system time: 4 seconds. Elapsed time: 117.461 seconds; current allocated memory: 0.000 MB.
+INFO: [HLS 200-112] Total CPU user time: 50 seconds. Total CPU system time: 8 seconds. Total elapsed time: 146.598 seconds; peak allocated memory: 1.167 GB.
+INFO: [Common 17-206] Exiting vitis_hls at Mon Nov 30 00:19:33 2026...

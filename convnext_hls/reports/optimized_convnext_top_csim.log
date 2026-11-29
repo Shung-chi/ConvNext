@@ -6,10 +6,10 @@ INFO: [SIM 4] CSIM will launch GCC as the compiler.
 module LN and GELU       PASS
 GELU versus erf: max_abs=1.753e-006 (40001 sample points)
 Shape H=32 W=32 C=96, params=79296, optimized=1
-random frame 1           PASS  max_abs=1.225e-006  RMSE=2.150e-007  mismatches=0
-zero input with biases   PASS  max_abs=1.034e-006  RMSE=2.403e-007  mismatches=0
+random frame 1           PASS  max_abs=1.218e-006  RMSE=2.147e-007  mismatches=0
+zero input with biases   PASS  max_abs=1.019e-006  RMSE=2.404e-007  mismatches=0
 corner impulses          PASS  max_abs=1.081e-006  RMSE=2.632e-007  mismatches=0
-random frame 2           PASS  max_abs=1.535e-006  RMSE=2.096e-007  mismatches=0
+random frame 2           PASS  max_abs=1.535e-006  RMSE=2.098e-007  mismatches=0
 zero scale => identity   PASS  max_abs=0.000e+000  RMSE=0.000e+000  mismatches=0
 ALL TESTS PASSED
 INFO: [SIM 1] CSim done with 0 errors.
