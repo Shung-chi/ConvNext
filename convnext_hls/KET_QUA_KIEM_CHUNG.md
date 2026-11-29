@@ -1,5 +1,7 @@
 # Kết quả kiểm chứng ngày 30 tháng 11 năm 2026
 
+> **Lưu ý:** tệp này và `reports/` mô tả lần tổng hợp ngày 30/11/2026. Sau đó `convnext.cpp` và `convnext.h` đã được sửa (vòng tích lũy viết lại với chỉ số tĩnh, bỏ pragma `DEPENDENCE`), nên `reports/source_sha256.txt` không còn khớp với source hiện tại. Bản sửa đã PASS 5 cấu hình test CPU trong `run_cpu.ps1`. Chạy lại Vitis HLS rồi `python collect_reports.py` để sinh lại tệp này.
+
 Tệp này do `collect_reports.py` sinh từ báo cáo và log của công cụ. Mã nguồn được kiểm tra bằng Vitis HLS 2021.2. Hai bản đều dùng C=96, H=W=32, float, GELU LUT và chip xc7z020-clg400-1. Clock yêu cầu được ghi riêng trong bảng. Các số dưới đây lấy từ báo cáo tổng hợp, chưa phải số đo trên bo.
 
 ## C simulation

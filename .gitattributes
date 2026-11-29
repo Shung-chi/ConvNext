@@ -1,2 +1,9 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+# Sources hashed in convnext_hls/reports/source_sha256.txt: keep LF on every
+# checkout so the hashes can be re-checked directly on Windows too.
+*.cpp text eol=lf
+*.h text eol=lf
+*.inc text eol=lf
+*.py text eol=lf
+*.tcl text eol=lf

@@ -69,7 +69,7 @@ D[h,w,c] = b_dw[c] + Σ_ky Σ_kx W_dw[c,ky,kx] * X[h+ky-3,w+kx-3,c]
 
 Chỉ cộng các điểm nằm trong ảnh; phần ngoài ảnh tương đương bằng 0. Mỗi kênh có 49 trọng số và không trộn với kênh khác. Giống Conv2d trong các framework học sâu, phép tính này là cross-correlation, không đảo kernel.
 
-`t/7` và `t%7` biến chỉ số `t=0..48` thành vị trí kernel. `cb` chọn nhóm kênh, `l` chọn kênh trong nhóm. `partial[t % CN_ACC][l]` chia chuỗi cộng thành nhiều tổng con. Cuối cùng cộng các tổng con với bias để tạo đầu ra.
+Vòng `ky` duyệt 7 hàng kernel; vòng `kx` bên trong được unroll. `cb` chọn nhóm kênh, `l` chọn kênh trong nhóm. Ở bản tối ưu, mỗi cột kernel `kx` có tổng con riêng `partial[kx][l]`, nên mỗi tổng con chỉ được cộng một lần trong mỗi lượt `ky` (II=7). `ring` là vị trí của hàng ảnh `y+ky-3` trong bộ đệm vòng, tăng dần thay vì tính `%7` cho mọi tap. Cuối cùng cộng các tổng con theo cây rồi cộng bias để tạo đầu ra.
 
 ### `layernorm_pixel` — chuẩn hóa theo kênh
 
@@ -79,7 +79,7 @@ var = Σ_c (D[c] - mu)^2 / 96
 N[c] = gamma[c] * (D[c] - mu) / sqrt(var + 1e-6) + beta[c]
 ```
 
-Hàm nhận vector 96 kênh của **một pixel**, không lấy mean/variance chung trên toàn ảnh. Dùng phương sai chia cho C, không chia C−1. `epsilon` tránh chia cho 0 khi các kênh giống nhau. Code tính mean trước, sau đó phương sai từ độ lệch, giúp hạn chế mất chính xác do trừ hai số lớn gần nhau. Ở bản tối ưu, hai tổng này dùng 8 tổng con xen kẽ (`mean_part`, `var_part`) và đặt mục tiêu II=1. Báo cáo HLS ngày 30/11/2026 cho thấy cả hai vòng đạt II=3 vì pragma `DEPENDENCE` bị bỏ qua.
+Hàm nhận vector 96 kênh của **một pixel**, không lấy mean/variance chung trên toàn ảnh. Dùng phương sai chia cho C, không chia C−1. `epsilon` tránh chia cho 0 khi các kênh giống nhau. Code tính mean trước, sau đó phương sai từ độ lệch, giúp hạn chế mất chính xác do trừ hai số lớn gần nhau. Ở bản tối ưu, hai tổng này dùng 8 tổng con (`mean_part`, `var_part`): mỗi lượt vòng lặp xử lý 8 kênh với II=8, kênh `c0+s` cộng vào tổng con `s`, rồi 8 tổng con được cộng theo cây. Báo cáo HLS ngày 30/11/2026 (code trước đó dùng pragma `DEPENDENCE` bị bỏ qua) cho thấy hai vòng này đạt II=3; cách viết mới chưa được tổng hợp lại.
 
 Trong lúc C simulation, dùng `sqrtf`; khi tổng hợp, dùng `hls::sqrtf`. Vitis chọn nhánh `__SYNTHESIS__` để tạo phần cứng toán học.
 
@@ -223,7 +223,7 @@ C:/convnext_hls_build/optimized/project_optimized/solution1/
 | Cache trọng số | Tái sử dụng trọng số cho 1.024 pixel, giảm lưu lượng DDR; tốn BRAM |
 | `UNROLL` 4 lane | Tính bốn kênh đầu ra song song; tăng phép nhân/cộng và cổng bộ nhớ |
 | `ARRAY_PARTITION` | Depthwise/bộ đệm chia 4 bank; trọng số pointwise chia theo lane, mỗi lane gồm phần lo 2^k và phần hi nhỏ để vừa kích thước BRAM |
-| 8 tổng con xen kẽ + `DEPENDENCE distance=8` | Nhằm đạt II=1 dù bộ cộng float có độ trễ nhiều chu kỳ; lần tổng hợp này bỏ qua pragma và các vòng đạt II=3 |
+| 8 tổng con với chỉ số tĩnh, II=8 cho mỗi 8 đầu vào | Trung bình một phép nhân-cộng mỗi chu kỳ mỗi lane dù bộ cộng float có độ trễ nhiều chu kỳ; `ALLOCATION` giới hạn số bộ nhân/cộng; cộng tổng con theo cây |
 | `PIPELINE II=1` | Yêu cầu khởi động vòng lặp mỗi chu kỳ; II thực tế phụ thuộc lịch của HLS |
 | Xử lý từng pixel | Giảm bộ nhớ tensor trung gian; các lớp vẫn được gọi tuần tự |
 | GELU LUT có nội suy | Tránh khối `erf` lớn, thêm ROM 16 KiB (8 BRAM18) và sai số xấp xỉ nhỏ được đo |
@@ -233,7 +233,7 @@ C:/convnext_hls_build/optimized/project_optimized/solution1/
 
 Trong DDR, ma trận vẫn lưu liên tiếp `[output][input]`. Trong chip, kênh đầu ra `o` thuộc lane `l = o % CN_LANES`, địa chỉ trong lane là `(o / CN_LANES) * số_kênh_vào + i`. Nhờ vậy mỗi lane đã unroll đọc bộ nhớ của chính nó với chỉ số bank cố định: không có phép chia/modulo và không có mux chọn bank lớn. Mỗi ma trận có 36.864 số float, tức 9.216 số mỗi lane. Báo cáo HLS cho thấy Vitis làm tròn độ sâu BRAM lên lũy thừa hai (ví dụ `dw_w` 1.176 từ chiếm 4 BRAM18), nên mỗi lane được tách thành `w_lo` 8.192 từ và `w_hi` 1.024 từ: 16 + 2 = 18 BRAM18 mỗi lane, 72 BRAM18 mỗi lớp, bằng cách chia 9 bank trước đây. `CN_LO_WORDS`, `CN_HI_WORDS` tự tính khi đổi kích thước; nếu không cần phần hi, mảng hi chỉ còn 1 ô không dùng.
 
-Các tổng con `partial[i % 8]` có phụ thuộc thật với khoảng cách 8 lần lặp, nhưng vì chỉ số là động nên HLS mặc định coi khoảng cách là 1 và chỉ đạt II=3. Pragma `DEPENDENCE ... distance=8 dependent=true` khai báo đúng khoảng cách này; `static_assert` bảo đảm `CN_ACC` vẫn bằng 8.
+Phiên bản trước dùng `partial[i % 8]` với vòng II=1. Chỉ số động khiến HLS coi khoảng cách phụ thuộc là 1 và chỉ đạt II=3. Pragma `DEPENDENCE ... dependent=true` để sửa việc này bị Vitis HLS 2021.2 bỏ qua trong file C++ (cảnh báo HLS 207-5551 tại chữ `true`), còn bỏ `dependent` thì công cụ mặc định là `false`, tức xóa một phụ thuộc có thật. Vì vậy code hiện tại không dùng pragma này nữa: vòng lặp đọc 8 đầu vào mỗi lượt với `PIPELINE II=8`, vòng trong unroll gửi đầu vào `i0+s` vào tổng con `s` cố định. Mỗi tổng con chỉ được cập nhật một lần mỗi 8 chu kỳ, lâu hơn độ trễ bộ cộng, nên HLS tự chứng minh được lịch. Thứ tự cộng của baseline không đổi. `#pragma HLS ALLOCATION operation instances=fmul/fadd limit=4` yêu cầu các slot dùng chung 4 bộ nhân và 4 bộ cộng thay vì tạo 32 bộ; cần xem log để chắc pragma này không bị bỏ qua và số DSP/LUT hợp lý. `static_assert` bảo đảm các hằng số II và `limit` vẫn khớp với `CN_ACC`, `CN_K` và `CN_LANES`.
 
 `INLINE off` giữ mô-đun để dễ xem báo cáo. Script tắt tự pipeline vòng lặp nhằm làm rõ phép so sánh.
 

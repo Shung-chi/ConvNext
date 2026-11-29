@@ -36,7 +36,9 @@ dest.mkdir(exist_ok=True)
 
 
 def sha256(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    """SHA-256 of the file with CRLF normalized to LF, so the manifest does
+    not depend on how git checked the file out (core.autocrlf)."""
+    return hashlib.sha256(path.read_bytes().replace(b'\r\n', b'\n')).hexdigest()
 
 
 def vn_number(value):
@@ -147,7 +149,7 @@ Cả baseline và optimized đạt toàn bộ kiểm thử trên C simulator c�
 
 Chip có {available[0]} BRAM 18K, {available[1]} DSP, {available[2]} FF và {available[3]} LUT theo báo cáo công cụ. Tổng hợp thành RTL không đồng nghĩa đã place-and-route thành công. Clock ước lượng cũng chưa xác nhận timing thực tế. Các vòng có yêu cầu II=1 có thể đạt II lớn hơn; xem dòng `Pipelining result` trong `reports/*_hls.log`.
 
-Bản chụp báo cáo nằm trong `reports/`. File `reports/source_sha256.txt` xác nhận các source được tổng hợp trùng với bộ mã giao kèm.
+Bản chụp báo cáo nằm trong `reports/`. File `reports/source_sha256.txt` xác nhận các source được tổng hợp trùng với bộ mã giao kèm (SHA-256 tính sau khi đổi CRLF thành LF).
 
 ## Những bước cần ghi nhận riêng
 

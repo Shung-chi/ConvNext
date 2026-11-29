@@ -28,6 +28,10 @@
 #if CN_C % CN_LANES != 0
 #error CN_C must be divisible by CN_LANES
 #endif
+/* Accumulation loops consume CN_ACC inputs per iteration (CN_E = 4*CN_C). */
+#if CN_C % CN_ACC != 0
+#error CN_C must be divisible by CN_ACC
+#endif
 
 /* Largest power of two that is <= n (n >= 1). */
 constexpr int cn_pow2_floor(int n, int p = 1) {

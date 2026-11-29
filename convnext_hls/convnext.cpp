@@ -5,14 +5,46 @@
 #include <math.h>
 #endif
 
-/* Accumulations below use CN_ACC interleaved partial sums: iteration i only
- * touches partial[i % CN_ACC], so the true loop-carried distance is CN_ACC.
- * The slot index is dynamic, so HLS cannot prove this by itself and falls
- * back to distance 1 (II=3 in the 2021.2 reports). The DEPENDENCE pragmas
- * state the real distance; it must equal CN_ACC. */
+/* Floating-point accumulation without DEPENDENCE pragmas.
+ *
+ * Vitis HLS 2021.2 rejects `dependent=true` in C++ sources ("unexpected
+ * pragma argument 'true'", HLS 207-5551) and drops the pragma, and leaving
+ * `dependent` out defaults to false, which would remove a real dependence.
+ * So every accumulator index is made a compile-time constant instead:
+ *
+ *   - the pipelined loop advances CN_ACC inputs per iteration with II=CN_ACC;
+ *   - an unrolled inner loop sends input i0+s to accumulator s.
+ *
+ * Each accumulator is then updated once per CN_ACC cycles, longer than the
+ * float adder latency, so HLS can prove the schedule itself. Throughput is
+ * still one multiply-add per lane per cycle. ALLOCATION limits the loop to
+ * CN_LANES multipliers/adders so the unrolled slots share hardware instead of
+ * creating CN_ACC copies. Depthwise uses the 7 kernel columns as its 7
+ * accumulators (II=7) and needs no division by 7.
+ *
+ * The literal II values in the pragmas below must match these constants. */
 #if CN_OPT
-static_assert(CN_ACC == 8, "DEPENDENCE pragmas in this file use distance=8");
+static_assert(CN_ACC == 8, "PIPELINE II=8 below assumes CN_ACC == 8");
+static_assert(CN_K == 7, "PIPELINE II=7 below assumes CN_K == 7");
+static_assert(CN_LANES == 4, "ALLOCATION limit=4 below assumes CN_LANES == 4");
+#define CN_DW_ACC CN_K
+#else
+#define CN_DW_ACC 1
 #endif
+
+/* Balanced adder tree over v[LO .. LO+N-1][l]; fully inlined at compile time. */
+template <int W, int LO, int N> struct TreeSum {
+    static float run(const float v[][W], int l) {
+#pragma HLS INLINE
+        return TreeSum<W, LO, N / 2>::run(v, l) + TreeSum<W, LO + N / 2, N - N / 2>::run(v, l);
+    }
+};
+template <int W, int LO> struct TreeSum<W, LO, 1> {
+    static float run(const float v[][W], int l) {
+#pragma HLS INLINE
+        return v[LO][l];
+    }
+};
 
 /* Pointwise weight storage, see CN_LO_WORDS in convnext.h. The bank (lane)
  * is a compile-time constant in every unrolled caller, so there is no
@@ -38,37 +70,45 @@ void depthwise_pixel(const float rows[CN_K][CN_W][CN_C], int y, int x,
 #pragma HLS INLINE off
 DW_GROUP:
     for (int cb = 0; cb < CN_C; cb += CN_LANES) {
-        float partial[CN_ACC][CN_LANES] = {};
+        float partial[CN_DW_ACC][CN_LANES] = {};
 #if CN_OPT
 #pragma HLS ARRAY_PARTITION variable=partial complete dim=0
 #endif
-DW_TAPS:
-        for (int t = 0; t < CN_TAPS; ++t) {
+        /* Ring slot of input row y+ky-PAD, i.e. (y+ky-PAD) mod K for valid rows. */
+        int ring = (y + CN_K - CN_PAD) % CN_K;
+DW_ROWS:
+        for (int ky = 0; ky < CN_K; ++ky) {
 #if CN_OPT
-#pragma HLS PIPELINE II=1
-#pragma HLS DEPENDENCE variable=partial type=inter direction=RAW distance=8 dependent=true
+#pragma HLS PIPELINE II=7
+#pragma HLS ALLOCATION operation instances=fmul limit=4
+#pragma HLS ALLOCATION operation instances=fadd limit=4
 #endif
-            const int yy = y + t / CN_K - CN_PAD;
-            const int xx = x + t % CN_K - CN_PAD;
-            const int slot = t % CN_ACC;
-DW_LANES:
-            for (int l = 0; l < CN_LANES; ++l) {
+            const int yy = y + ky - CN_PAD;
+            const bool row_ok = yy >= 0 && yy < CN_H;
+DW_COLS:
+            for (int kx = 0; kx < CN_K; ++kx) {
 #if CN_OPT
 #pragma HLS UNROLL
 #endif
-                if (yy >= 0 && yy < CN_H && xx >= 0 && xx < CN_W)
-                    partial[slot][l] += rows[yy % CN_K][xx][cb + l]
-                                             * weight[cb + l][t];
+                const int xx = x + kx - CN_PAD;
+DW_LANES:
+                for (int l = 0; l < CN_LANES; ++l) {
+#if CN_OPT
+#pragma HLS UNROLL
+#endif
+                    if (row_ok && xx >= 0 && xx < CN_W)
+                        partial[kx % CN_DW_ACC][l] += rows[ring][xx][cb + l]
+                                                      * weight[cb + l][ky * CN_K + kx];
+                }
             }
+            ring = (ring == CN_K - 1) ? 0 : ring + 1;
         }
 DW_REDUCE_LANES:
         for (int l = 0; l < CN_LANES; ++l) {
 #if CN_OPT
 #pragma HLS UNROLL
 #endif
-            float sum = bias[cb + l];
-            for (int s = 0; s < CN_ACC; ++s) sum += partial[s][l];
-            out[cb + l] = sum;
+            out[cb + l] = bias[cb + l] + TreeSum<CN_LANES, 0, CN_DW_ACC>::run(partial, l);
         }
     }
 }
@@ -76,38 +116,49 @@ DW_REDUCE_LANES:
 void layernorm_pixel(const float in[CN_C], const float gamma[CN_C],
                      const float beta[CN_C], float out[CN_C]) {
 #pragma HLS INLINE off
-    float mean_part[CN_ACC] = {};
+    float mean_part[CN_ACC][1] = {};
 #if CN_OPT
 #pragma HLS ARRAY_PARTITION variable=mean_part complete dim=0
 #endif
 LN_MEAN:
-    for (int c = 0; c < CN_C; ++c) {
+    for (int c0 = 0; c0 < CN_C; c0 += CN_ACC) {
 #if CN_OPT
-#pragma HLS PIPELINE II=1
-#pragma HLS DEPENDENCE variable=mean_part type=inter direction=RAW distance=8 dependent=true
+#pragma HLS PIPELINE II=8
+#pragma HLS ALLOCATION operation instances=fadd limit=1
 #endif
-        mean_part[c % CN_ACC] += in[c];
+LN_MEAN_SLOTS:
+        for (int s = 0; s < CN_ACC; ++s) {
+#if CN_OPT
+#pragma HLS UNROLL
+#endif
+            mean_part[s][0] += in[c0 + s];
+        }
     }
-    float sum = 0.0f;
-    for (int s = 0; s < CN_ACC; ++s) sum += mean_part[s];
-    const float mean = sum / (float)CN_C;
+    const float mean = TreeSum<1, 0, CN_ACC>::run(mean_part, 0) / (float)CN_C;
 
     /* Two-pass variance avoids cancellation in E[x*x] - E[x]*E[x]. */
-    float var_part[CN_ACC] = {};
+    float var_part[CN_ACC][1] = {};
 #if CN_OPT
 #pragma HLS ARRAY_PARTITION variable=var_part complete dim=0
 #endif
 LN_VARIANCE:
-    for (int c = 0; c < CN_C; ++c) {
+    for (int c0 = 0; c0 < CN_C; c0 += CN_ACC) {
 #if CN_OPT
-#pragma HLS PIPELINE II=1
-#pragma HLS DEPENDENCE variable=var_part type=inter direction=RAW distance=8 dependent=true
+#pragma HLS PIPELINE II=8
+#pragma HLS ALLOCATION operation instances=fsub limit=1
+#pragma HLS ALLOCATION operation instances=fmul limit=1
+#pragma HLS ALLOCATION operation instances=fadd limit=1
 #endif
-        const float d = in[c] - mean;
-        var_part[c % CN_ACC] += d * d;
+LN_VARIANCE_SLOTS:
+        for (int s = 0; s < CN_ACC; ++s) {
+#if CN_OPT
+#pragma HLS UNROLL
+#endif
+            const float d = in[c0 + s] - mean;
+            var_part[s][0] += d * d;
+        }
     }
-    float var_sum = 0.0f;
-    for (int s = 0; s < CN_ACC; ++s) var_sum += var_part[s];
+    const float var_sum = TreeSum<1, 0, CN_ACC>::run(var_part, 0);
 #ifdef __SYNTHESIS__
     const float inv_std = 1.0f / hls::sqrtf(var_sum / (float)CN_C + CN_EPS);
 #else
@@ -139,17 +190,25 @@ PW1_GROUP:
 #pragma HLS ARRAY_PARTITION variable=partial complete dim=0
 #endif
 PW1_INPUT:
-        for (int i = 0; i < CN_C; ++i) {
+        for (int i0 = 0; i0 < CN_C; i0 += CN_ACC) {
 #if CN_OPT
-#pragma HLS PIPELINE II=1
-#pragma HLS DEPENDENCE variable=partial type=inter direction=RAW distance=8 dependent=true
+#pragma HLS PIPELINE II=8
+#pragma HLS ALLOCATION operation instances=fmul limit=4
+#pragma HLS ALLOCATION operation instances=fadd limit=4
 #endif
-PW1_LANES:
-            for (int l = 0; l < CN_LANES; ++l) {
+PW1_SLOTS:
+            for (int s = 0; s < CN_ACC; ++s) {
 #if CN_OPT
 #pragma HLS UNROLL
 #endif
-                partial[i % CN_ACC][l] += in[i] * pw_read(w_lo, w_hi, l, base + i);
+                const float a = in[i0 + s];
+PW1_LANES:
+                for (int l = 0; l < CN_LANES; ++l) {
+#if CN_OPT
+#pragma HLS UNROLL
+#endif
+                    partial[s][l] += a * pw_read(w_lo, w_hi, l, base + i0 + s);
+                }
             }
         }
 PW1_REDUCE_LANES:
@@ -157,9 +216,7 @@ PW1_REDUCE_LANES:
 #if CN_OPT
 #pragma HLS UNROLL
 #endif
-            float sum = bias[ob + l];
-            for (int s = 0; s < CN_ACC; ++s) sum += partial[s][l];
-            out[ob + l] = sum;
+            out[ob + l] = bias[ob + l] + TreeSum<CN_LANES, 0, CN_ACC>::run(partial, l);
         }
     }
 }
@@ -222,17 +279,25 @@ PW2_GROUP:
 #pragma HLS ARRAY_PARTITION variable=partial complete dim=0
 #endif
 PW2_INPUT:
-        for (int i = 0; i < CN_E; ++i) {
+        for (int i0 = 0; i0 < CN_E; i0 += CN_ACC) {
 #if CN_OPT
-#pragma HLS PIPELINE II=1
-#pragma HLS DEPENDENCE variable=partial type=inter direction=RAW distance=8 dependent=true
+#pragma HLS PIPELINE II=8
+#pragma HLS ALLOCATION operation instances=fmul limit=4
+#pragma HLS ALLOCATION operation instances=fadd limit=4
 #endif
-PW2_LANES:
-            for (int l = 0; l < CN_LANES; ++l) {
+PW2_SLOTS:
+            for (int s = 0; s < CN_ACC; ++s) {
 #if CN_OPT
 #pragma HLS UNROLL
 #endif
-                partial[i % CN_ACC][l] += in[i] * pw_read(w_lo, w_hi, l, base + i);
+                const float a = in[i0 + s];
+PW2_LANES:
+                for (int l = 0; l < CN_LANES; ++l) {
+#if CN_OPT
+#pragma HLS UNROLL
+#endif
+                    partial[s][l] += a * pw_read(w_lo, w_hi, l, base + i0 + s);
+                }
             }
         }
 PW2_REDUCE_LANES:
@@ -240,9 +305,7 @@ PW2_REDUCE_LANES:
 #if CN_OPT
 #pragma HLS UNROLL
 #endif
-            float sum = bias[ob + l];
-            for (int s = 0; s < CN_ACC; ++s) sum += partial[s][l];
-            out[ob + l] = sum;
+            out[ob + l] = bias[ob + l] + TreeSum<CN_LANES, 0, CN_ACC>::run(partial, l);
         }
     }
 }
