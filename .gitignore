@@ -1,0 +1,8 @@
+# Local builds and temporary files; reports/ contains retained verification results.
+cpu_build/
+__pycache__/
+*.py[cod]
+*.exe
+*.o
+*.obj
+.Xil/
