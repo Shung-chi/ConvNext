@@ -1,5 +1,7 @@
 # Kết quả chạy GUI — commit 37e3fa8
 
+> **Ghi chú bổ sung:** Sau lần chạy này, `convnext.cpp` được sửa thêm hai điểm, **chưa tổng hợp lại**: `LN_VARIANCE` viết phép trừ thành phép cộng với `-mean` và dùng `fadd limit=2` (mục tiêu II=8 thay vì 16); `pw_read` và cột của depthwise được kẹp chỉ số để mọi lần đọc đều nằm trong mảng (nguồn khả nghi của HLS 214-167). Đầu ra trên CPU giống từng bit với `37e3fa8` ở cả baseline và optimized.
+
 - Commit nguồn: `37e3fa8b1f5ccd6b2efe70af93b4bc56300c1fd5` — Rewrite accumulation loops without DEPENDENCE pragmas.
 - Ngày chạy: 30/11/2026, múi giờ Asia/Saigon.
 - Repository trên máy: `D:\Shung\Vitis\ConvNext`.
@@ -17,7 +19,7 @@
 | optimized | PASS | 18.250 | 34,477,711–34,590,095 | 257 | 45 | 31,034 | 33,016 |
 | smoke | PASS | 18.250 | 45,999–46,719 | 47 | 44 | 27,851 | 27,482 |
 
-Optimized giảm latency ước lượng khoảng 16.77 lần so với baseline (so sánh worst case). Clock ước lượng đạt mục tiêu 25 ns; đây là ước lượng HLS trước place-and-route.
+Optimized giảm latency ước lượng khoảng 16.77 lần so với baseline (so sánh worst case), và khoảng 2,7 lần so với bản optimized trước (`45a8a3b`: 93.249.935 chu kỳ, 33.582 so với 90.867 chu kỳ mỗi pixel). Clock ước lượng đạt mục tiêu 25 ns; đây là ước lượng HLS trước place-and-route.
 
 Csim đầy đủ H=W=32, C=96: baseline và optimized đều vượt qua 5 ca kiểm thử đầu-cuối, cùng kiểm tra module LN/GELU. Sai số tuyệt đối lớn nhất đầu-cuối lần lượt là 1.415e-06 và 1.475e-06. Smoke H=5, W=6, C=8 vượt qua 2 ca đầu-cuối.
 

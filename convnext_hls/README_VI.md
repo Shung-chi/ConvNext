@@ -79,7 +79,7 @@ var = Σ_c (D[c] - mu)^2 / 96
 N[c] = gamma[c] * (D[c] - mu) / sqrt(var + 1e-6) + beta[c]
 ```
 
-Hàm nhận vector 96 kênh của **một pixel**, không lấy mean/variance chung trên toàn ảnh. Dùng phương sai chia cho C, không chia C−1. `epsilon` tránh chia cho 0 khi các kênh giống nhau. Code tính mean trước, sau đó phương sai từ độ lệch, giúp hạn chế mất chính xác do trừ hai số lớn gần nhau. Ở bản tối ưu, hai tổng này dùng 8 tổng con (`mean_part`, `var_part`): mỗi lượt vòng lặp xử lý 8 kênh với II mục tiêu 8, kênh `c0+s` cộng vào tổng con `s`, rồi 8 tổng con được cộng theo cây. Lần chạy nguồn commit `37e3fa8` đạt II=8 cho `LN_MEAN`, II=16 cho `LN_VARIANCE`; vòng phương sai bị giới hạn tài nguyên fadd. Xem [báo cáo mới](KET_QUA_GUI_37e3fa8.md).
+Hàm nhận vector 96 kênh của **một pixel**, không lấy mean/variance chung trên toàn ảnh. Dùng phương sai chia cho C, không chia C−1. `epsilon` tránh chia cho 0 khi các kênh giống nhau. Code tính mean trước, sau đó phương sai từ độ lệch, giúp hạn chế mất chính xác do trừ hai số lớn gần nhau. Ở bản tối ưu, hai tổng này dùng 8 tổng con (`mean_part`, `var_part`): mỗi lượt vòng lặp xử lý 8 kênh với II mục tiêu 8, kênh `c0+s` cộng vào tổng con `s`, rồi 8 tổng con được cộng theo cây. Lần chạy nguồn commit `37e3fa8` đạt II=8 cho `LN_MEAN`, II=16 cho `LN_VARIANCE`: Vitis gán `fsub` và `fadd` vào cùng khối `faddfsub`, nên 8 phép trừ và 8 phép cộng dồn chạy trên một bộ cộng. Code hiện tại tính `d = x + (-mean)` (giống từng bit với `x - mean`) và cho phép 2 bộ cộng, nhắm II=8; thay đổi này chưa được tổng hợp lại. Xem [báo cáo mới](KET_QUA_GUI_37e3fa8.md).
 
 Trong lúc C simulation, dùng `sqrtf`; khi tổng hợp, dùng `hls::sqrtf`. Vitis chọn nhánh `__SYNTHESIS__` để tạo phần cứng toán học.
 

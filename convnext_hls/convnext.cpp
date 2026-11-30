@@ -52,15 +52,21 @@ template <int W, int LO> struct TreeSum<W, LO, 1> {
 static float pw_read(const float lo[CN_LANES][CN_LO_WORDS],
                      const float hi[CN_LANES][CN_HI_WORDS], int lane, int addr) {
 #pragma HLS INLINE
-    if (CN_HI_USED == 0 || addr < CN_LO_WORDS) return lo[lane][addr];
-    return hi[lane][addr - CN_LO_WORDS];
+    /* HLS may issue both reads before the select, so each index is kept in
+     * range on its own; the unused one reads word 0. This removes the
+     * HLS 214-167 "may have out of bound array access" warning source. */
+    const bool in_lo = CN_HI_USED == 0 || addr < CN_LO_WORDS;
+    const float from_lo = lo[lane][in_lo ? addr : 0];
+    const float from_hi = hi[lane][in_lo ? 0 : addr - CN_LO_WORDS];
+    return in_lo ? from_lo : from_hi;
 }
 
 static void pw_write(float lo[CN_LANES][CN_LO_WORDS], float hi[CN_LANES][CN_HI_WORDS],
                      int lane, int addr, float value) {
 #pragma HLS INLINE
-    if (CN_HI_USED == 0 || addr < CN_LO_WORDS) lo[lane][addr] = value;
-    else hi[lane][addr - CN_LO_WORDS] = value;
+    const bool in_lo = CN_HI_USED == 0 || addr < CN_LO_WORDS;
+    if (in_lo) lo[lane][in_lo ? addr : 0] = value;
+    else hi[lane][in_lo ? 0 : addr - CN_LO_WORDS] = value;
 }
 
 /* LANES independent output channels are evaluated in parallel. */
@@ -91,13 +97,16 @@ DW_COLS:
 #pragma HLS UNROLL
 #endif
                 const int xx = x + kx - CN_PAD;
+                /* Clamped column for the address only: an unrolled read may be
+                 * scheduled before the padding test, so it must stay in range. */
+                const int xa = xx < 0 ? 0 : (xx >= CN_W ? CN_W - 1 : xx);
 DW_LANES:
                 for (int l = 0; l < CN_LANES; ++l) {
 #if CN_OPT
 #pragma HLS UNROLL
 #endif
                     if (row_ok && xx >= 0 && xx < CN_W)
-                        partial[kx % CN_DW_ACC][l] += rows[ring][xx][cb + l]
+                        partial[kx % CN_DW_ACC][l] += rows[ring][xa][cb + l]
                                                       * weight[cb + l][ky * CN_K + kx];
                 }
             }
@@ -136,7 +145,12 @@ LN_MEAN_SLOTS:
     }
     const float mean = TreeSum<1, 0, CN_ACC>::run(mean_part, 0) / (float)CN_C;
 
-    /* Two-pass variance avoids cancellation in E[x*x] - E[x]*E[x]. */
+    /* Two-pass variance avoids cancellation in E[x*x] - E[x]*E[x].
+     * x - mean is written as x + (-mean), which is bit-identical in IEEE
+     * arithmetic. Vitis binds fsub and fadd to the same faddfsub core, so the
+     * old fsub limit=1 / fadd limit=1 put 16 operations on one adder (II=16).
+     * With 8 additions for d and 8 accumulations, two adders give II=8. */
+    const float neg_mean = -mean;
     float var_part[CN_ACC][1] = {};
 #if CN_OPT
 #pragma HLS ARRAY_PARTITION variable=var_part complete dim=0
@@ -145,16 +159,15 @@ LN_VARIANCE:
     for (int c0 = 0; c0 < CN_C; c0 += CN_ACC) {
 #if CN_OPT
 #pragma HLS PIPELINE II=8
-#pragma HLS ALLOCATION operation instances=fsub limit=1
 #pragma HLS ALLOCATION operation instances=fmul limit=1
-#pragma HLS ALLOCATION operation instances=fadd limit=1
+#pragma HLS ALLOCATION operation instances=fadd limit=2
 #endif
 LN_VARIANCE_SLOTS:
         for (int s = 0; s < CN_ACC; ++s) {
 #if CN_OPT
 #pragma HLS UNROLL
 #endif
-            const float d = in[c0 + s] - mean;
+            const float d = in[c0 + s] + neg_mean;
             var_part[s][0] += d * d;
         }
     }
