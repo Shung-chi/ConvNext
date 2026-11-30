@@ -1,0 +1,457 @@
+
+
+================================================================
+== Synthesis Summary Report of 'convnext_top'
+================================================================
++ General Information: 
+    * Date:           Mon Nov 30 01:18:30 2026
+    * Version:        2021.2 (Build 3367213 on Tue Oct 19 02:48:09 MDT 2021)
+    * Project:        cn37_smoke
+    * Solution:       solution1 (Vivado IP Flow Target)
+    * Product family: zynq
+    * Target device:  xc7z020-clg400-1
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +------------------------------------------------------+------+-------+---------+-----------+----------+---------+------+----------+----------+----------+-------------+-------------+-----+
+    |                        Modules                       | Issue|       | Latency |  Latency  | Iteration|         | Trip |          |          |          |             |             |     |
+    |                        & Loops                       | Type | Slack | (cycles)|    (ns)   |  Latency | Interval| Count| Pipelined|   BRAM   |    DSP   |      FF     |     LUT     | URAM|
+    +------------------------------------------------------+------+-------+---------+-----------+----------+---------+------+----------+----------+----------+-------------+-------------+-----+
+    |+ convnext_top                                        |     -|   0.00|    46719|  1.168e+06|         -|    46720|     -|        no|  47 (16%)|  44 (20%)|  27851 (26%)|  27482 (51%)|    -|
+    | + convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_375_1   |     -|   0.00|      395|  9.875e+03|         -|      395|     -|        no|         -|         -|     57 (~0%)|    157 (~0%)|    -|
+    |  o LOAD_DW_W_VITIS_LOOP_375_1                        |     -|  18.25|      393|  9.825e+03|         3|        1|   392|       yes|         -|         -|            -|            -|    -|
+    | + convnext_top_Pipeline_LOAD_VECTOR                  |     -|   0.00|       11|    275.000|         -|       11|     -|        no|         -|         -|     50 (~0%)|     73 (~0%)|    -|
+    |  o LOAD_VECTOR                                       |     -|  18.25|        9|    225.000|         3|        1|     8|       yes|         -|         -|            -|            -|    -|
+    | + convnext_top_Pipeline_LOAD_VECTOR2                 |     -|   0.00|       11|    275.000|         -|       11|     -|        no|         -|         -|     50 (~0%)|     73 (~0%)|    -|
+    |  o LOAD_VECTOR                                       |     -|  18.25|        9|    225.000|         3|        1|     8|       yes|         -|         -|            -|            -|    -|
+    | + convnext_top_Pipeline_LOAD_VECTOR3                 |     -|   0.00|       11|    275.000|         -|       11|     -|        no|         -|         -|     50 (~0%)|     73 (~0%)|    -|
+    |  o LOAD_VECTOR                                       |     -|  18.25|        9|    225.000|         3|        1|     8|       yes|         -|         -|            -|            -|    -|
+    | + convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_386_2  |     -|   0.00|      259|  6.475e+03|         -|      259|     -|        no|         -|         -|     57 (~0%)|    154 (~0%)|    -|
+    |  o LOAD_PW1_W_VITIS_LOOP_386_2                       |     -|  18.25|      257|  6.425e+03|         3|        1|   256|       yes|         -|         -|            -|            -|    -|
+    | + convnext_top_Pipeline_LOAD_VECTOR4                 |     -|   0.00|       35|    875.000|         -|       35|     -|        no|         -|         -|     56 (~0%)|     75 (~0%)|    -|
+    |  o LOAD_VECTOR                                       |     -|  18.25|       33|    825.000|         3|        1|    32|       yes|         -|         -|            -|            -|    -|
+    | + convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_396_3  |     -|   0.00|      259|  6.475e+03|         -|      259|     -|        no|         -|         -|     57 (~0%)|    155 (~0%)|    -|
+    |  o LOAD_PW2_W_VITIS_LOOP_396_3                       |     -|  18.25|      257|  6.425e+03|         3|        1|   256|       yes|         -|         -|            -|            -|    -|
+    | + convnext_top_Pipeline_LOAD_VECTOR5                 |     -|   0.00|       11|    275.000|         -|       11|     -|        no|         -|         -|     50 (~0%)|     73 (~0%)|    -|
+    |  o LOAD_VECTOR                                       |     -|  18.25|        9|    225.000|         3|        1|     8|       yes|         -|         -|            -|            -|    -|
+    | + convnext_top_Pipeline_LOAD_VECTOR6                 |     -|   0.00|       11|    275.000|         -|       11|     -|        no|         -|         -|     50 (~0%)|     73 (~0%)|    -|
+    |  o LOAD_VECTOR                                       |     -|  18.25|        9|    225.000|         3|        1|     8|       yes|         -|         -|            -|            -|    -|
+    | o PRELOAD_ROWS_VITIS_LOOP_410_4                      |     -|  18.25|      378|  9.450e+03|        21|        -|    18|        no|         -|         -|            -|            -|    -|
+    |  + convnext_top_Pipeline_VITIS_LOOP_411_5            |     -|   0.00|       11|    275.000|         -|       11|     -|        no|         -|         -|     48 (~0%)|     73 (~0%)|    -|
+    |   o VITIS_LOOP_411_5                                 |     -|  18.25|        9|    225.000|         3|        1|     8|       yes|         -|         -|            -|            -|    -|
+    | o OUTPUT_ROWS                                        |     -|  18.25|    45255|  1.131e+06|      9051|        -|     5|        no|         -|         -|            -|            -|    -|
+    |  o VITIS_LOOP_421_6                                  |     -|  18.25|      126|  3.150e+03|        21|        -|     6|        no|         -|         -|            -|            -|    -|
+    |   + convnext_top_Pipeline_VITIS_LOOP_422_7           |     -|   0.00|       11|    275.000|         -|       11|     -|        no|         -|         -|     48 (~0%)|     73 (~0%)|    -|
+    |    o VITIS_LOOP_422_7                                |     -|  18.25|        9|    225.000|         3|        1|     8|       yes|         -|         -|            -|            -|    -|
+    |  o OUTPUT_COLS                                       |     -|  18.25|     8922|  2.230e+05|      1487|        -|     6|        no|         -|         -|            -|            -|    -|
+    |   + convnext_top_Pipeline_SKIP_COPY                  |     -|  10.85|       10|    250.000|         -|       10|     -|        no|         -|         -|     11 (~0%)|     80 (~0%)|    -|
+    |    o SKIP_COPY                                       |     -|  18.25|        8|    200.000|         2|        1|     8|       yes|         -|         -|            -|            -|    -|
+    |   + depthwise_pixel                                  |     -|   1.30|      263|  6.575e+03|         -|      263|     -|        no|         -|         -|    7453 (7%)|    4510 (8%)|    -|
+    |    o DW_GROUP                                        |     -|  18.25|      262|  6.550e+03|       131|        -|     2|        no|         -|         -|            -|            -|    -|
+    |     + depthwise_pixel_Pipeline_DW_ROWS               |     -|   1.30|       56|  1.400e+03|         -|       56|     -|        no|         -|         -|    3981 (3%)|    2932 (5%)|    -|
+    |      o DW_ROWS                                       |     -|  18.25|       54|  1.350e+03|        13|        7|     7|       yes|         -|         -|            -|            -|    -|
+    |     o DW_GROUP.1                                     |     -|  18.25|       56|  1.400e+03|         2|        -|    28|        no|         -|         -|            -|            -|    -|
+    |   + layernorm_pixel                                  |     -|   1.37|       99|  2.475e+03|         -|       99|     -|        no|         -|         -|    948 (~0%)|    1032 (1%)|    -|
+    |    + layernorm_pixel_Pipeline_LN_AFFINE              |     -|   3.55|       20|    500.000|         -|       20|     -|        no|         -|         -|    259 (~0%)|    272 (~0%)|    -|
+    |     o LN_AFFINE                                      |     -|  18.25|       18|    450.000|        12|        1|     8|       yes|         -|         -|            -|            -|    -|
+    |   + pointwise_expand                                 |     -|   2.61|      773|  1.932e+04|         -|      773|     -|        no|         -|         -|    3015 (2%)|    1605 (3%)|    -|
+    |    o PW1_GROUP                                       |     -|  18.25|      768|  1.920e+04|        96|        -|     8|        no|         -|         -|            -|            -|    -|
+    |     o PW1_GROUP.1                                    |     -|  18.25|       64|  1.600e+03|         2|        -|    32|        no|         -|         -|            -|            -|    -|
+    |   + gelu_vector                                      |     -|   0.26|       52|  1.300e+03|         -|       52|     -|        no|    8 (2%)|         -|    911 (~0%)|    1131 (2%)|    -|
+    |    o GELU_LOOP                                       |     -|  18.25|       50|  1.250e+03|        20|        1|    32|       yes|         -|         -|            -|            -|    -|
+    |   + pointwise_project                                |     -|   2.61|      245|  6.125e+03|         -|      245|     -|        no|         -|    8 (3%)|    7330 (6%)|    4719 (8%)|    -|
+    |    o PW2_GROUP                                       |     -|  18.25|      244|  6.100e+03|       122|        -|     2|        no|         -|         -|            -|            -|    -|
+    |     + pointwise_project_Pipeline_PW2_INPUT           |     -|   2.61|       39|    975.000|         -|       39|     -|        no|         -|         -|    2205 (2%)|    1221 (2%)|    -|
+    |      o PW2_INPUT                                     |     -|  18.25|       37|    925.000|        14|        8|     4|       yes|         -|         -|            -|            -|    -|
+    |     o PW2_GROUP.1                                    |     -|  18.25|       64|  1.600e+03|         2|        -|    32|        no|         -|         -|            -|            -|    -|
+    |   + residual_pixel                                   |     -|   3.55|       15|    375.000|         -|       15|     -|        no|         -|         -|    149 (~0%)|    240 (~0%)|    -|
+    |    o RESIDUAL_LOOP                                   |     -|  18.25|       13|    325.000|         7|        1|     8|       yes|         -|         -|            -|            -|    -|
+    |   + convnext_top_Pipeline_STORE_PIXEL                |     -|   0.00|       16|    400.000|         -|       16|     -|        no|         -|         -|    182 (~0%)|    140 (~0%)|    -|
+    |    o STORE_PIXEL                                     |     -|  18.25|       14|    350.000|         8|        1|     8|       yes|         -|         -|            -|            -|    -|
+    +------------------------------------------------------+------+-------+---------+-----------+----------+---------+------+----------+----------+----------+-------------+-------------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* M_AXI
++-------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| Interface   | Data Width | Address Width | Latency | Offset | Register | Max Widen | Max Read     | Max Write    | Num Read    | Num Write   | Resource Estimate |
+|             | (SW->HW)   |               |         |        |          | Bitwidth  | Burst Length | Burst Length | Outstanding | Outstanding |                   |
++-------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| m_axi_gmem0 | 32 -> 32   | 64            | 0       | slave  | 0        | 0         | 64           | 64           | 16          | 16          | BRAM=4            |
+| m_axi_gmem1 | 32 -> 32   | 64            | 0       | slave  | 0        | 0         | 64           | 16           | 16          | 16          | BRAM=4            |
++-------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+
+* S_AXILITE Interfaces
++---------------+------------+---------------+--------+----------+
+| Interface     | Data Width | Address Width | Offset | Register |
++---------------+------------+---------------+--------+----------+
+| s_axi_control | 32         | 6             | 16     | 0        |
++---------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++---------------+------------+--------+-------+--------+----------------------------------+----------------------------------------------------------+
+| Interface     | Register   | Offset | Width | Access | Description                      | Bit Fields                                               |
++---------------+------------+--------+-------+--------+----------------------------------+----------------------------------------------------------+
+| s_axi_control | CTRL       | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART |
+| s_axi_control | GIER       | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                 |
+| s_axi_control | IP_IER     | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN 5=CHAN2_INT_EN             |
+| s_axi_control | IP_ISR     | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST 5=CHAN2_INT_ST             |
+| s_axi_control | input_r_1  | 0x10   | 32    | W      | Data signal of input_r           |                                                          |
+| s_axi_control | input_r_2  | 0x14   | 32    | W      | Data signal of input_r           |                                                          |
+| s_axi_control | params_1   | 0x1c   | 32    | W      | Data signal of params            |                                                          |
+| s_axi_control | params_2   | 0x20   | 32    | W      | Data signal of params            |                                                          |
+| s_axi_control | output_r_1 | 0x28   | 32    | W      | Data signal of output_r          |                                                          |
+| s_axi_control | output_r_2 | 0x2c   | 32    | W      | Data signal of output_r          |                                                          |
++---------------+------------+--------+-------+--------+----------------------------------+----------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+---------------+
+| Argument | Direction | Datatype      |
++----------+-----------+---------------+
+| input    | inout     | float const * |
+| params   | in        | float const * |
+| output   | inout     | float*        |
++----------+-----------+---------------+
+
+* SW-to-HW Mapping
++----------+---------------+-----------+----------+------------------------------------+
+| Argument | HW Interface  | HW Type   | HW Usage | HW Info                            |
++----------+---------------+-----------+----------+------------------------------------+
+| input    | m_axi_gmem0   | interface |          |                                    |
+| input    | s_axi_control | interface | offset   |                                    |
+| params   | m_axi_gmem1   | interface |          |                                    |
+| params   | s_axi_control | register  | offset   | name=params_1 offset=0x1c range=32 |
+| params   | s_axi_control | register  | offset   | name=params_2 offset=0x20 range=32 |
+| output   | m_axi_gmem0   | interface |          |                                    |
+| output   | s_axi_control | interface | offset   |                                    |
++----------+---------------+-----------+----------+------------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+------------------+-----------+--------+-------+-------------------------------------------+
+| HW Interface | Loop             | Direction | Length | Width | Location                                  |
++--------------+------------------+-----------+--------+-------+-------------------------------------------+
+| m_axi_gmem1  | LOAD_DW_W        | read      | 392    | 32    | ConvNext/convnext_hls/convnext.cpp:374:5  |
+| m_axi_gmem1  | LOAD_VECTOR      | read      | 8      | 32    | ConvNext/convnext_hls/convnext.cpp:329:5  |
+| m_axi_gmem1  | LOAD_PW1_W       | read      | 256    | 32    | ConvNext/convnext_hls/convnext.cpp:385:5  |
+| m_axi_gmem1  | LOAD_VECTOR      | read      | 32     | 32    | ConvNext/convnext_hls/convnext.cpp:329:5  |
+| m_axi_gmem1  | LOAD_PW2_W       | read      | 256    | 32    | ConvNext/convnext_hls/convnext.cpp:395:5  |
+| m_axi_gmem0  | VITIS_LOOP_410_4 | read      | 48     | 32    | ConvNext/convnext_hls/convnext.cpp:410:27 |
+| m_axi_gmem0  | VITIS_LOOP_421_6 | read      | 48     | 32    | ConvNext/convnext_hls/convnext.cpp:421:31 |
+| m_axi_gmem0  | STORE_PIXEL      | write     | 8      | 32    | ConvNext/convnext_hls/convnext.cpp:444:13 |
++--------------+------------------+-----------+--------+-------+-------------------------------------------+
+
+* Inferred Bursts and Widening Missed
++--------------+----------+--------------+---------------------------------------------------------------------------------------------------------------------+------------+-------------------------------------------+
+| HW Interface | Variable | Loop         | Problem                                                                                                             | Resolution | Location                                  |
++--------------+----------+--------------+---------------------------------------------------------------------------------------------------------------------+------------+-------------------------------------------+
+| m_axi_gmem0  | input    | PRELOAD_ROWS | Access call is in the conditional branch                                                                            | 214-232    | ConvNext/convnext_hls/convnext.cpp:409:5  |
+| m_axi_gmem0  | input    |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | ConvNext/convnext_hls/convnext.cpp:410:27 |
+| m_axi_gmem0  | output   |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | ConvNext/convnext_hls/convnext.cpp:444:13 |
+| m_axi_gmem0  | input    |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | ConvNext/convnext_hls/convnext.cpp:421:31 |
+| m_axi_gmem1  | params   |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | ConvNext/convnext_hls/convnext.cpp:329:5  |
+| m_axi_gmem1  | params   |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | ConvNext/convnext_hls/convnext.cpp:329:5  |
+| m_axi_gmem1  | params   |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | ConvNext/convnext_hls/convnext.cpp:395:5  |
+| m_axi_gmem1  | params   |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | ConvNext/convnext_hls/convnext.cpp:329:5  |
+| m_axi_gmem1  | params   |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | ConvNext/convnext_hls/convnext.cpp:385:5  |
+| m_axi_gmem1  | params   |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | ConvNext/convnext_hls/convnext.cpp:329:5  |
+| m_axi_gmem1  | params   |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | ConvNext/convnext_hls/convnext.cpp:329:5  |
+| m_axi_gmem1  | params   |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | ConvNext/convnext_hls/convnext.cpp:329:5  |
+| m_axi_gmem1  | params   |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | ConvNext/convnext_hls/convnext.cpp:374:5  |
++--------------+----------+--------------+---------------------------------------------------------------------------------------------------------------------+------------+-------------------------------------------+
+
+    * Resolution URL: www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=XXX-YYY.html (replace XXX-YYY with column value)
+
+================================================================
+== Bind Op Report
+================================================================
++------------------------------------------------------+-----+--------+----------------+-------+---------+---------+
+| Name                                                 | DSP | Pragma | Variable       | Op    | Impl    | Latency |
++------------------------------------------------------+-----+--------+----------------+-------+---------+---------+
+| + convnext_top                                       | 44  |        |                |       |         |         |
+|   add_ln329_fu_783_p2                                | -   |        | add_ln329      | add   | fabric  | 0       |
+|   faddfsub_32ns_32ns_32_4_full_dsp_1_U380            | -   |        | add_ln329_1    | add   | fabric  | 0       |
+|   faddfsub_32ns_32ns_32_4_full_dsp_1_U382            | -   |        | add_ln329_2    | add   | fabric  | 0       |
+|   add_ln385_fu_858_p2                                | -   |        | add_ln385      | add   | fabric  | 0       |
+|   add_ln329_3_fu_883_p2                              | -   |        | add_ln329_3    | add   | fabric  | 0       |
+|   add_ln395_fu_908_p2                                | -   |        | add_ln395      | add   | fabric  | 0       |
+|   add_ln329_4_fu_933_p2                              | -   |        | add_ln329_4    | add   | fabric  | 0       |
+|   add_ln329_5_fu_948_p2                              | -   |        | add_ln329_5    | add   | fabric  | 0       |
+|   sub_ln409_fu_1013_p2                               | -   |        | sub_ln409      | sub   | fabric  | 0       |
+|   add_ln409_2_fu_1025_p2                             | -   |        | add_ln409_2    | add   | fabric  | 0       |
+|   add_ln409_fu_1034_p2                               | -   |        | add_ln409      | add   | fabric  | 0       |
+|   sub_ln415_fu_1152_p2                               | -   |        | sub_ln415      | sub   | fabric  | 0       |
+|   sub_ln409_1_fu_1092_p2                             | -   |        | sub_ln409_1    | sub   | fabric  | 0       |
+|   add_ln409_1_fu_1110_p2                             | -   |        | add_ln409_1    | add   | fabric  | 0       |
+|   add_ln415_fu_1168_p2                               | -   |        | add_ln415      | add   | fabric  | 0       |
+|   add_ln410_fu_1185_p2                               | -   |        | add_ln410      | add   | fabric  | 0       |
+|   add_ln418_fu_1212_p2                               | -   |        | add_ln418      | add   | fabric  | 0       |
+|   sub_ln435_fu_1242_p2                               | -   |        | sub_ln435      | sub   | fabric  | 0       |
+|   sub_ln431_fu_1280_p2                               | -   |        | sub_ln431      | sub   | fabric  | 0       |
+|   sub_ln419_fu_1294_p2                               | -   |        | sub_ln419      | add   | tadder  | 0       |
+|   add_ln419_fu_1300_p2                               | -   |        | add_ln419      | add   | tadder  | 0       |
+|   add_ln419_1_fu_1310_p2                             | -   |        | add_ln419_1    | add   | fabric  | 0       |
+|   add_ln419_2_fu_1315_p2                             | -   |        | add_ln419_2    | add   | fabric  | 0       |
+|   sub_ln426_fu_1351_p2                               | -   |        | sub_ln426      | sub   | fabric  | 0       |
+|   fmul_32ns_32ns_32_2_max_dsp_1_U395                 | -   |        | add_ln421      | add   | fabric  | 0       |
+|   fmul_32ns_32ns_32_2_max_dsp_1_U392                 | -   |        | add_ln426      | add   | fabric  | 0       |
+|   fmul_32ns_32ns_32_2_max_dsp_1_U395                 | -   |        | add_ln429      | add   | fabric  | 0       |
+|   add_ln435_fu_1422_p2                               | -   |        | add_ln435      | add   | fabric  | 0       |
+|   fmul_32ns_32ns_32_2_max_dsp_1_U393                 | -   |        | add_ln431      | add   | fabric  | 0       |
+|   fmul_32ns_32ns_32_2_max_dsp_1_U394                 | -   |        | add_ln431_1    | add   | fabric  | 0       |
+|  + convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_375_1  | 0   |        |                |       |         |         |
+|    add_ln374_1_fu_189_p2                             | -   |        | add_ln374_1    | add   | fabric  | 0       |
+|    add_ln374_fu_212_p2                               | -   |        | add_ln374      | add   | fabric  | 0       |
+|    add_ln379_fu_276_p2                               | -   |        | add_ln379      | add   | fabric  | 0       |
+|    add_ln375_fu_297_p2                               | -   |        | add_ln375      | add   | fabric  | 0       |
+|  + convnext_top_Pipeline_LOAD_VECTOR                 | 0   |        |                |       |         |         |
+|    add_ln329_fu_96_p2                                | -   |        | add_ln329      | add   | fabric  | 0       |
+|  + convnext_top_Pipeline_LOAD_VECTOR2                | 0   |        |                |       |         |         |
+|    add_ln329_fu_96_p2                                | -   |        | add_ln329      | add   | fabric  | 0       |
+|  + convnext_top_Pipeline_LOAD_VECTOR3                | 0   |        |                |       |         |         |
+|    add_ln329_fu_96_p2                                | -   |        | add_ln329      | add   | fabric  | 0       |
+|  + convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_386_2 | 0   |        |                |       |         |         |
+|    add_ln385_fu_211_p2                               | -   |        | add_ln385      | add   | fabric  | 0       |
+|    add_ln385_1_fu_234_p2                             | -   |        | add_ln385_1    | add   | fabric  | 0       |
+|    add_ln390_fu_288_p2                               | -   |        | add_ln390      | add   | fabric  | 0       |
+|    add_ln386_fu_309_p2                               | -   |        | add_ln386      | add   | fabric  | 0       |
+|  + convnext_top_Pipeline_LOAD_VECTOR4                | 0   |        |                |       |         |         |
+|    add_ln329_fu_96_p2                                | -   |        | add_ln329      | add   | fabric  | 0       |
+|  + convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_396_3 | 0   |        |                |       |         |         |
+|    add_ln395_fu_209_p2                               | -   |        | add_ln395      | add   | fabric  | 0       |
+|    add_ln395_1_fu_232_p2                             | -   |        | add_ln395_1    | add   | fabric  | 0       |
+|    add_ln400_fu_280_p2                               | -   |        | add_ln400      | add   | fabric  | 0       |
+|    add_ln396_fu_301_p2                               | -   |        | add_ln396      | add   | fabric  | 0       |
+|  + convnext_top_Pipeline_LOAD_VECTOR5                | 0   |        |                |       |         |         |
+|    add_ln329_fu_96_p2                                | -   |        | add_ln329      | add   | fabric  | 0       |
+|  + convnext_top_Pipeline_LOAD_VECTOR6                | 0   |        |                |       |         |         |
+|    add_ln329_fu_96_p2                                | -   |        | add_ln329      | add   | fabric  | 0       |
+|  + convnext_top_Pipeline_VITIS_LOOP_411_5            | 0   |        |                |       |         |         |
+|    add_ln411_fu_177_p2                               | -   |        | add_ln411      | add   | fabric  | 0       |
+|  + convnext_top_Pipeline_VITIS_LOOP_422_7            | 0   |        |                |       |         |         |
+|    add_ln422_fu_177_p2                               | -   |        | add_ln422      | add   | fabric  | 0       |
+|  + convnext_top_Pipeline_SKIP_COPY                   | 0   |        |                |       |         |         |
+|    add_ln431_fu_149_p2                               | -   |        | add_ln431      | add   | fabric  | 0       |
+|  + depthwise_pixel                                   | 0   |        |                |       |         |         |
+|    sub_fu_3538_p2                                    | -   |        | sub            | add   | fabric  | 0       |
+|    empty_244_fu_3550_p2                              | -   |        | empty_244      | add   | fabric  | 0       |
+|    xx_fu_3564_p2                                     | -   |        | xx             | add   | fabric  | 0       |
+|    xx_1_fu_3578_p2                                   | -   |        | xx_1           | add   | fabric  | 0       |
+|    xx_2_fu_3592_p2                                   | -   |        | xx_2           | add   | fabric  | 0       |
+|    xx_3_fu_3604_p2                                   | -   |        | xx_3           | add   | fabric  | 0       |
+|    xx_4_fu_3616_p2                                   | -   |        | xx_4           | add   | fabric  | 0       |
+|    xx_5_fu_3628_p2                                   | -   |        | xx_5           | add   | fabric  | 0       |
+|    add_ln86_fu_3640_p2                               | -   |        | add_ln86       | add   | fabric  | 0       |
+|    empty_276_fu_3808_p2                              | -   |        | empty_276      | add   | fabric  | 0       |
+|    add_ln72_fu_3857_p2                               | -   |        | add_ln72       | add   | fabric  | 0       |
+|   + depthwise_pixel_Pipeline_DW_ROWS                 | 0   |        |                |       |         |         |
+|     add_ln80_fu_1980_p2                              | -   |        | add_ln80       | add   | fabric  | 0       |
+|     add_ln86_fu_1997_p2                              | -   |        | add_ln86       | add   | fabric  | 0       |
+|     sub_ln100_fu_2026_p2                             | -   |        | sub_ln100      | sub   | fabric  | 0       |
+|     add_ln100_fu_2036_p2                             | -   |        | add_ln100      | add   | fabric  | 0       |
+|     add_ln100_1_fu_2056_p2                           | -   |        | add_ln100_1    | add   | fabric  | 0       |
+|     add_ln100_2_fu_2181_p2                           | -   |        | add_ln100_2    | add   | fabric  | 0       |
+|     add_ln100_3_fu_2200_p2                           | -   |        | add_ln100_3    | add   | fabric  | 0       |
+|     add_ln100_4_fu_2259_p2                           | -   |        | add_ln100_4    | add   | fabric  | 0       |
+|     add_ln100_5_fu_2278_p2                           | -   |        | add_ln100_5    | add   | fabric  | 0       |
+|     add_ln100_6_fu_2297_p2                           | -   |        | add_ln100_6    | add   | fabric  | 0       |
+|     empty_209_fu_2088_p2                             | -   |        | empty_209      | sub   | fabric  | 0       |
+|     add_ln101_fu_2094_p2                             | -   |        | add_ln101      | add   | fabric  | 0       |
+|     empty_210_fu_2132_p2                             | -   |        | empty_210      | add   | tadder  | 0       |
+|     add_ln101_1_fu_2138_p2                           | -   |        | add_ln101_1    | add   | tadder  | 0       |
+|     empty_211_fu_2223_p2                             | -   |        | empty_211      | add   | tadder  | 0       |
+|     add_ln101_2_fu_2228_p2                           | -   |        | add_ln101_2    | add   | tadder  | 0       |
+|     empty_212_fu_2241_p2                             | -   |        | empty_212      | add   | tadder  | 0       |
+|     add_ln101_3_fu_2246_p2                           | -   |        | add_ln101_3    | add   | tadder  | 0       |
+|     empty_213_fu_2305_p2                             | -   |        | empty_213      | add   | tadder  | 0       |
+|     add_ln101_4_fu_2310_p2                           | -   |        | add_ln101_4    | add   | tadder  | 0       |
+|     empty_214_fu_2323_p2                             | -   |        | empty_214      | add   | tadder  | 0       |
+|     add_ln101_5_fu_2328_p2                           | -   |        | add_ln101_5    | add   | tadder  | 0       |
+|     empty_215_fu_2341_p2                             | -   |        | empty_215      | add   | tadder  | 0       |
+|     add_ln101_6_fu_2346_p2                           | -   |        | add_ln101_6    | add   | tadder  | 0       |
+|     add_ln104_fu_2157_p2                             | -   |        | add_ln104      | add   | fabric  | 0       |
+|  + layernorm_pixel                                   | 0   |        |                |       |         |         |
+|    fsqrt_32ns_32ns_32_7_no_dsp_1_U200                | -   |        | tmp            | fsqrt | fabric  | 6       |
+|    fdiv_32ns_32ns_32_8_no_dsp_1_U199                 | -   |        | inv_std        | fdiv  | fabric  | 7       |
+|   + layernorm_pixel_Pipeline_LN_AFFINE               | 0   |        |                |       |         |         |
+|     add_ln168_fu_195_p2                              | -   |        | add_ln168      | add   | fabric  | 0       |
+|  + pointwise_expand                                  | 0   |        |                |       |         |         |
+|    add_ln185_fu_1494_p2                              | -   |        | add_ln185      | add   | fabric  | 0       |
+|    empty_199_fu_1506_p2                              | -   |        | empty_199      | add   | fabric  | 0       |
+|  + gelu_vector                                       | 0   |        |                |       |         |         |
+|    add_ln257_fu_249_p2                               | -   |        | add_ln257      | add   | fabric  | 0       |
+|    add_ln344_fu_398_p2                               | -   |        | add_ln344      | add   | fabric  | 0       |
+|    sub_ln1364_fu_412_p2                              | -   |        | sub_ln1364     | sub   | fabric  | 0       |
+|    result_V_2_fu_480_p2                              | -   |        | result_V_2     | sub   | fabric  | 0       |
+|    add_ln242_fu_520_p2                               | -   |        | add_ln242      | add   | fabric  | 0       |
+|  + pointwise_project                                 | 8   |        |                |       |         |         |
+|    add_ln274_fu_4593_p2                              | -   |        | add_ln274      | add   | fabric  | 0       |
+|    empty_163_fu_4709_p2                              | -   |        | empty_163      | add   | fabric  | 0       |
+|    fadd_32ns_32ns_32_4_full_dsp_1_U341               | 2   |        | add_i_i_i_3    | fadd  | fulldsp | 3       |
+|    fadd_32ns_32ns_32_4_full_dsp_1_U342               | 2   |        | add_i5_i_i_3   | fadd  | fulldsp | 3       |
+|    fadd_32ns_32ns_32_4_full_dsp_1_U343               | 2   |        | add_i_i5_i_3   | fadd  | fulldsp | 3       |
+|    fadd_32ns_32ns_32_4_full_dsp_1_U344               | 2   |        | add_i5_i10_i_3 | fadd  | fulldsp | 3       |
+|   + pointwise_project_Pipeline_PW2_INPUT             | 0   |        |                |       |         |         |
+|     empty_121_fu_1817_p2                             | -   |        | empty_121      | add   | fabric  | 0       |
+|     add_ln282_fu_1845_p2                             | -   |        | add_ln282      | add   | fabric  | 0       |
+|  + residual_pixel                                    | 0   |        |                |       |         |         |
+|    add_ln317_fu_170_p2                               | -   |        | add_ln317      | add   | fabric  | 0       |
+|  + convnext_top_Pipeline_STORE_PIXEL                 | 0   |        |                |       |         |         |
+|    add_ln444_fu_131_p2                               | -   |        | add_ln444      | add   | fabric  | 0       |
++------------------------------------------------------+-----+--------+----------------+-------+---------+---------+
+
+
+================================================================
+== Bind Storage Report
+================================================================
++-------------------------------------------+------+------+--------+------------+---------+------+---------+
+| Name                                      | BRAM | URAM | Pragma | Variable   | Storage | Impl | Latency |
++-------------------------------------------+------+------+--------+------------+---------+------+---------+
+| + convnext_top                            | 47   | 0    |        |            |         |      |         |
+|   faddfsub_32ns_32ns_32_4_full_dsp_1_U380 | -    | -    |        | norm       | ram_s2p | auto | 1       |
+|   fmul_32ns_32ns_32_2_max_dsp_1_U393      | -    | -    |        | expanded   | ram_1p  | auto | 1       |
+|   fmul_32ns_32ns_32_2_max_dsp_1_U392      | -    | -    |        | expanded_1 | ram_1p  | auto | 1       |
+|   faddfsub_32ns_32ns_32_4_full_dsp_1_U380 | -    | -    |        | expanded_2 | ram_1p  | auto | 1       |
+|   faddfsub_32ns_32ns_32_4_full_dsp_1_U381 | -    | -    |        | expanded_3 | ram_1p  | auto | 1       |
+|   fmul_32ns_32ns_32_2_max_dsp_1_U392      | 1    | -    |        | activated  | rom_np  | auto | 1       |
+|   faddfsub_32ns_32ns_32_4_full_dsp_1_U380 | -    | -    |        | skip       | ram_1p  | auto | 1       |
+|   faddfsub_32ns_32ns_32_4_full_dsp_1_U381 | -    | -    |        | result     | ram_1p  | auto | 1       |
+|   dw_w_U                                  | 1    | -    |        | dw_w       | ram_s2p | auto | 1       |
+|   dw_w_1_U                                | 1    | -    |        | dw_w_1     | ram_s2p | auto | 1       |
+|   dw_w_2_U                                | 1    | -    |        | dw_w_2     | ram_s2p | auto | 1       |
+|   dw_w_3_U                                | 1    | -    |        | dw_w_3     | ram_s2p | auto | 1       |
+|   dw_b_U                                  | -    | -    |        | dw_b       | ram_s2p | auto | 1       |
+|   ln_g_U                                  | -    | -    |        | ln_g       | ram_1p  | auto | 1       |
+|   ln_b_U                                  | -    | -    |        | ln_b       | ram_1p  | auto | 1       |
+|   pw1_lo_U                                | 2    | -    | pragma | pw1_lo     | ram_2p  | bram | 1       |
+|   pw1_lo_1_U                              | 2    | -    | pragma | pw1_lo_1   | ram_2p  | bram | 1       |
+|   pw1_lo_2_U                              | 2    | -    | pragma | pw1_lo_2   | ram_2p  | bram | 1       |
+|   pw1_lo_3_U                              | 2    | -    | pragma | pw1_lo_3   | ram_2p  | bram | 1       |
+|   pw1_b_U                                 | 1    | -    |        | pw1_b      | ram_s2p | auto | 1       |
+|   pw2_lo_U                                | 2    | -    | pragma | pw2_lo     | ram_2p  | bram | 1       |
+|   pw2_lo_1_U                              | 2    | -    | pragma | pw2_lo_1   | ram_2p  | bram | 1       |
+|   pw2_lo_2_U                              | 2    | -    | pragma | pw2_lo_2   | ram_2p  | bram | 1       |
+|   pw2_lo_3_U                              | 2    | -    | pragma | pw2_lo_3   | ram_2p  | bram | 1       |
+|   pw2_b_U                                 | -    | -    |        | pw2_b      | ram_s2p | auto | 1       |
+|   scale_U                                 | -    | -    |        | scale      | ram_1p  | auto | 1       |
+|   rows_U                                  | 1    | -    |        | rows       | ram_s2p | auto | 1       |
+|   rows_1_U                                | 1    | -    |        | rows_1     | ram_s2p | auto | 1       |
+|   rows_2_U                                | 1    | -    |        | rows_2     | ram_s2p | auto | 1       |
+|   rows_3_U                                | 1    | -    |        | rows_3     | ram_s2p | auto | 1       |
+|  + gelu_vector                            | 8    | 0    |        |            |         |      |         |
+|    table_r_U                              | 8    | -    | pragma | table_r    | rom_2p  | bram | 1       |
++-------------------------------------------+------+------+--------+------------+---------+------+---------+
+
+
+================================================================
+== User Pragma Report
+================================================================
+* Valid Pragma Syntax
++-----------------+--------------------------------------------------------------------------------------+----------------------------------------------------------------------+
+| Type            | Options                                                                              | Location                                                             |
++-----------------+--------------------------------------------------------------------------------------+----------------------------------------------------------------------+
+| inline          |                                                                                      | ConvNext/convnext_hls/convnext.cpp:38 in run                         |
+| inline          |                                                                                      | ConvNext/convnext_hls/convnext.cpp:44 in run                         |
+| inline          |                                                                                      | ConvNext/convnext_hls/convnext.cpp:54 in pw_read                     |
+| inline          |                                                                                      | ConvNext/convnext_hls/convnext.cpp:61 in pw_write                    |
+| inline          | off                                                                                  | ConvNext/convnext_hls/convnext.cpp:70 in depthwise_pixel             |
+| array_partition | variable=partial complete dim=0                                                      | ConvNext/convnext_hls/convnext.cpp:75 in depthwise_pixel, partial    |
+| pipeline        | II=7                                                                                 | ConvNext/convnext_hls/convnext.cpp:82 in depthwise_pixel             |
+| allocation      | operation instances=fmul limit=4                                                     | ConvNext/convnext_hls/convnext.cpp:83 in depthwise_pixel             |
+| allocation      | operation instances=fadd limit=4                                                     | ConvNext/convnext_hls/convnext.cpp:84 in depthwise_pixel             |
+| unroll          |                                                                                      | ConvNext/convnext_hls/convnext.cpp:91 in depthwise_pixel             |
+| unroll          |                                                                                      | ConvNext/convnext_hls/convnext.cpp:97 in depthwise_pixel             |
+| unroll          |                                                                                      | ConvNext/convnext_hls/convnext.cpp:109 in depthwise_pixel            |
+| inline          | off                                                                                  | ConvNext/convnext_hls/convnext.cpp:118 in layernorm_pixel            |
+| array_partition | variable=mean_part complete dim=0                                                    | ConvNext/convnext_hls/convnext.cpp:121 in layernorm_pixel, mean_part |
+| pipeline        | II=8                                                                                 | ConvNext/convnext_hls/convnext.cpp:126 in layernorm_pixel            |
+| allocation      | operation instances=fadd limit=1                                                     | ConvNext/convnext_hls/convnext.cpp:127 in layernorm_pixel            |
+| unroll          |                                                                                      | ConvNext/convnext_hls/convnext.cpp:132 in layernorm_pixel            |
+| array_partition | variable=var_part complete dim=0                                                     | ConvNext/convnext_hls/convnext.cpp:142 in layernorm_pixel, var_part  |
+| pipeline        | II=8                                                                                 | ConvNext/convnext_hls/convnext.cpp:147 in layernorm_pixel            |
+| allocation      | operation instances=fsub limit=1                                                     | ConvNext/convnext_hls/convnext.cpp:148 in layernorm_pixel            |
+| allocation      | operation instances=fmul limit=1                                                     | ConvNext/convnext_hls/convnext.cpp:149 in layernorm_pixel            |
+| allocation      | operation instances=fadd limit=1                                                     | ConvNext/convnext_hls/convnext.cpp:150 in layernorm_pixel            |
+| unroll          |                                                                                      | ConvNext/convnext_hls/convnext.cpp:155 in layernorm_pixel            |
+| pipeline        | II=1                                                                                 | ConvNext/convnext_hls/convnext.cpp:170 in layernorm_pixel            |
+| inline          | off                                                                                  | ConvNext/convnext_hls/convnext.cpp:181 in pointwise_expand           |
+| array_partition | variable=w_lo complete dim=1                                                         | ConvNext/convnext_hls/convnext.cpp:182 in pointwise_expand, w_lo     |
+| array_partition | variable=w_hi complete dim=1                                                         | ConvNext/convnext_hls/convnext.cpp:183 in pointwise_expand, w_hi     |
+| array_partition | variable=partial complete dim=0                                                      | ConvNext/convnext_hls/convnext.cpp:190 in pointwise_expand, partial  |
+| pipeline        | II=8                                                                                 | ConvNext/convnext_hls/convnext.cpp:195 in pointwise_expand           |
+| allocation      | operation instances=fmul limit=4                                                     | ConvNext/convnext_hls/convnext.cpp:196 in pointwise_expand           |
+| allocation      | operation instances=fadd limit=4                                                     | ConvNext/convnext_hls/convnext.cpp:197 in pointwise_expand           |
+| unroll          |                                                                                      | ConvNext/convnext_hls/convnext.cpp:202 in pointwise_expand           |
+| unroll          |                                                                                      | ConvNext/convnext_hls/convnext.cpp:208 in pointwise_expand           |
+| unroll          |                                                                                      | ConvNext/convnext_hls/convnext.cpp:217 in pointwise_expand           |
+| inline          |                                                                                      | ConvNext/convnext_hls/convnext.cpp:225 in gelu_scalar                |
+| bind_storage    | variable=table type=rom_2p impl=bram                                                 | ConvNext/convnext_hls/convnext.cpp:233 in gelu_scalar, table         |
+| inline          | off                                                                                  | ConvNext/convnext_hls/convnext.cpp:255 in gelu_vector                |
+| pipeline        | II=1                                                                                 | ConvNext/convnext_hls/convnext.cpp:259 in gelu_vector                |
+| inline          | off                                                                                  | ConvNext/convnext_hls/convnext.cpp:270 in pointwise_project          |
+| array_partition | variable=w_lo complete dim=1                                                         | ConvNext/convnext_hls/convnext.cpp:271 in pointwise_project, w_lo    |
+| array_partition | variable=w_hi complete dim=1                                                         | ConvNext/convnext_hls/convnext.cpp:272 in pointwise_project, w_hi    |
+| array_partition | variable=partial complete dim=0                                                      | ConvNext/convnext_hls/convnext.cpp:279 in pointwise_project, partial |
+| pipeline        | II=8                                                                                 | ConvNext/convnext_hls/convnext.cpp:284 in pointwise_project          |
+| allocation      | operation instances=fmul limit=4                                                     | ConvNext/convnext_hls/convnext.cpp:285 in pointwise_project          |
+| allocation      | operation instances=fadd limit=4                                                     | ConvNext/convnext_hls/convnext.cpp:286 in pointwise_project          |
+| unroll          |                                                                                      | ConvNext/convnext_hls/convnext.cpp:291 in pointwise_project          |
+| unroll          |                                                                                      | ConvNext/convnext_hls/convnext.cpp:297 in pointwise_project          |
+| unroll          |                                                                                      | ConvNext/convnext_hls/convnext.cpp:306 in pointwise_project          |
+| inline          | off                                                                                  | ConvNext/convnext_hls/convnext.cpp:315 in residual_pixel             |
+| pipeline        | II=1                                                                                 | ConvNext/convnext_hls/convnext.cpp:319 in residual_pixel             |
+| inline          |                                                                                      | ConvNext/convnext_hls/convnext.cpp:327 in load_vector                |
+| pipeline        | II=1                                                                                 | ConvNext/convnext_hls/convnext.cpp:331 in load_vector                |
+| interface       | m_axi port=input offset=slave bundle=gmem0 depth=CN_SIZE max_read_burst_length=64    | ConvNext/convnext_hls/convnext.cpp:339 in convnext_top, input        |
+| interface       | m_axi port=params offset=slave bundle=gmem1 depth=CN_PARAMS max_read_burst_length=64 | ConvNext/convnext_hls/convnext.cpp:340 in convnext_top, params       |
+| interface       | m_axi port=output offset=slave bundle=gmem0 depth=CN_SIZE max_write_burst_length=64  | ConvNext/convnext_hls/convnext.cpp:341 in convnext_top, output       |
+| interface       | s_axilite port=input bundle=control                                                  | ConvNext/convnext_hls/convnext.cpp:342 in convnext_top, input        |
+| interface       | s_axilite port=params bundle=control                                                 | ConvNext/convnext_hls/convnext.cpp:343 in convnext_top, params       |
+| interface       | s_axilite port=output bundle=control                                                 | ConvNext/convnext_hls/convnext.cpp:344 in convnext_top, output       |
+| interface       | s_axilite port=return bundle=control                                                 | ConvNext/convnext_hls/convnext.cpp:345 in convnext_top, return       |
+| array_partition | variable=dw_w cyclic factor=4 dim=1                                                  | ConvNext/convnext_hls/convnext.cpp:356 in convnext_top, dw_w         |
+| array_partition | variable=rows cyclic factor=4 dim=3                                                  | ConvNext/convnext_hls/convnext.cpp:357 in convnext_top, rows         |
+| array_partition | variable=dw cyclic factor=4 dim=1                                                    | ConvNext/convnext_hls/convnext.cpp:358 in convnext_top, dw           |
+| array_partition | variable=expanded cyclic factor=4 dim=1                                              | ConvNext/convnext_hls/convnext.cpp:359 in convnext_top, expanded     |
+| array_partition | variable=projected cyclic factor=4 dim=1                                             | ConvNext/convnext_hls/convnext.cpp:360 in convnext_top, projected    |
+| array_partition | variable=pw1_lo complete dim=1                                                       | ConvNext/convnext_hls/convnext.cpp:362 in convnext_top, pw1_lo       |
+| array_partition | variable=pw1_hi complete dim=1                                                       | ConvNext/convnext_hls/convnext.cpp:363 in convnext_top, pw1_hi       |
+| array_partition | variable=pw2_lo complete dim=1                                                       | ConvNext/convnext_hls/convnext.cpp:364 in convnext_top, pw2_lo       |
+| array_partition | variable=pw2_hi complete dim=1                                                       | ConvNext/convnext_hls/convnext.cpp:365 in convnext_top, pw2_hi       |
+| bind_storage    | variable=pw1_lo type=ram_2p impl=bram                                                | ConvNext/convnext_hls/convnext.cpp:366 in convnext_top, pw1_lo       |
+| bind_storage    | variable=pw1_hi type=ram_2p impl=bram                                                | ConvNext/convnext_hls/convnext.cpp:367 in convnext_top, pw1_hi       |
+| bind_storage    | variable=pw2_lo type=ram_2p impl=bram                                                | ConvNext/convnext_hls/convnext.cpp:368 in convnext_top, pw2_lo       |
+| bind_storage    | variable=pw2_hi type=ram_2p impl=bram                                                | ConvNext/convnext_hls/convnext.cpp:369 in convnext_top, pw2_hi       |
+| pipeline        | II=1                                                                                 | ConvNext/convnext_hls/convnext.cpp:377 in convnext_top               |
+| pipeline        | II=1                                                                                 | ConvNext/convnext_hls/convnext.cpp:388 in convnext_top               |
+| pipeline        | II=1                                                                                 | ConvNext/convnext_hls/convnext.cpp:398 in convnext_top               |
+| pipeline        | II=1                                                                                 | ConvNext/convnext_hls/convnext.cpp:413 in convnext_top               |
+| pipeline        | II=1                                                                                 | ConvNext/convnext_hls/convnext.cpp:424 in convnext_top               |
+| pipeline        | II=1                                                                                 | ConvNext/convnext_hls/convnext.cpp:433 in convnext_top               |
+| pipeline        | II=1                                                                                 | ConvNext/convnext_hls/convnext.cpp:446 in convnext_top               |
++-----------------+--------------------------------------------------------------------------------------+----------------------------------------------------------------------+
+
+

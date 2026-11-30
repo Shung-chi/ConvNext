@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<vivadoHLSLog:LogRoot xmlns:vivadoHLSLog="www.xilinx.com/vivadoHLSLog">
+  <errorLogs>
+    <logs>
+      <synLog/>
+      <simLog/>
+      <mgLog/>
+      <packageLog/>
+      <csimLog/>
+    </logs>
+  </errorLogs>
+  <warningLogs>
+    <logs>
+      <synLog>
+        <logs message="WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low." projectName="cn37_baseline" solutionName="solution1" date="2026-11-30T01:19:19.828+0700" type="Warning"/>
+        <logs message="WARNING: [SYN 201-107] Renaming port name 'convnext_top/table' to 'convnext_top/table_r' to avoid the conflict with HDL keywords or other object names." projectName="cn37_baseline" solutionName="solution1" date="2026-11-30T01:19:07.045+0700" type="Warning"/>
+      </synLog>
+      <simLog/>
+      <mgLog/>
+      <packageLog/>
+      <csimLog/>
+    </logs>
+  </warningLogs>
+</vivadoHLSLog:LogRoot>

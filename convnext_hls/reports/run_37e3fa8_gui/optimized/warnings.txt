@@ -1,0 +1,308 @@
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_422_7/m_axi_gmem0_ARUSER' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_422_7/m_axi_gmem0_ARREGION' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_422_7/m_axi_gmem0_ARQOS' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_422_7/m_axi_gmem0_ARPROT' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_422_7/m_axi_gmem0_ARCACHE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_422_7/m_axi_gmem0_ARLOCK' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_422_7/m_axi_gmem0_ARBURST' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_422_7/m_axi_gmem0_ARSIZE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_422_7/m_axi_gmem0_ARLEN' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_422_7/m_axi_gmem0_ARID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_422_7/m_axi_gmem0_ARADDR' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_422_7/m_axi_gmem0_ARVALID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_411_5/m_axi_gmem0_ARUSER' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_411_5/m_axi_gmem0_ARREGION' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_411_5/m_axi_gmem0_ARQOS' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_411_5/m_axi_gmem0_ARPROT' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_411_5/m_axi_gmem0_ARCACHE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_411_5/m_axi_gmem0_ARLOCK' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_411_5/m_axi_gmem0_ARBURST' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_411_5/m_axi_gmem0_ARSIZE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_411_5/m_axi_gmem0_ARLEN' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_411_5/m_axi_gmem0_ARID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_411_5/m_axi_gmem0_ARADDR' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_VITIS_LOOP_411_5/m_axi_gmem0_ARVALID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARUSER' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARREGION' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARQOS' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARPROT' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARCACHE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARLOCK' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARBURST' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARSIZE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARLEN' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARADDR' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR6/m_axi_gmem1_ARVALID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARUSER' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARREGION' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARQOS' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARPROT' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARCACHE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARLOCK' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARBURST' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARSIZE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARLEN' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARADDR' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR5/m_axi_gmem1_ARVALID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_396_3/m_axi_gmem1_ARUSER' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_396_3/m_axi_gmem1_ARREGION' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_396_3/m_axi_gmem1_ARQOS' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_396_3/m_axi_gmem1_ARPROT' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_396_3/m_axi_gmem1_ARCACHE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_396_3/m_axi_gmem1_ARLOCK' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_396_3/m_axi_gmem1_ARBURST' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_396_3/m_axi_gmem1_ARSIZE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_396_3/m_axi_gmem1_ARLEN' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_396_3/m_axi_gmem1_ARID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_396_3/m_axi_gmem1_ARADDR' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW2_W_VITIS_LOOP_396_3/m_axi_gmem1_ARVALID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARUSER' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARREGION' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARQOS' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARPROT' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARCACHE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARLOCK' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARBURST' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARSIZE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARLEN' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARADDR' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR4/m_axi_gmem1_ARVALID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_386_2/m_axi_gmem1_ARUSER' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_386_2/m_axi_gmem1_ARREGION' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_386_2/m_axi_gmem1_ARQOS' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_386_2/m_axi_gmem1_ARPROT' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_386_2/m_axi_gmem1_ARCACHE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_386_2/m_axi_gmem1_ARLOCK' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_386_2/m_axi_gmem1_ARBURST' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_386_2/m_axi_gmem1_ARSIZE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_386_2/m_axi_gmem1_ARLEN' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_386_2/m_axi_gmem1_ARID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_386_2/m_axi_gmem1_ARADDR' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_PW1_W_VITIS_LOOP_386_2/m_axi_gmem1_ARVALID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARUSER' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARREGION' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARQOS' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARPROT' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARCACHE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARLOCK' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARBURST' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARSIZE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARLEN' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARADDR' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR3/m_axi_gmem1_ARVALID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARUSER' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARREGION' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARQOS' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARPROT' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARCACHE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARLOCK' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARBURST' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARSIZE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARLEN' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARADDR' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR2/m_axi_gmem1_ARVALID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARUSER' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARREGION' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARQOS' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARPROT' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARCACHE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARLOCK' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARBURST' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARSIZE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARLEN' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARADDR' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_VECTOR/m_axi_gmem1_ARVALID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_375_1/m_axi_gmem1_ARUSER' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_375_1/m_axi_gmem1_ARREGION' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_375_1/m_axi_gmem1_ARQOS' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_375_1/m_axi_gmem1_ARPROT' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_375_1/m_axi_gmem1_ARCACHE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_375_1/m_axi_gmem1_ARLOCK' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_375_1/m_axi_gmem1_ARBURST' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_375_1/m_axi_gmem1_ARSIZE' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_375_1/m_axi_gmem1_ARLEN' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_375_1/m_axi_gmem1_ARID' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_375_1/m_axi_gmem1_ARADDR' to 0.
+
+WARNING: [RTGEN 206-101] Setting dangling out port 'convnext_top_Pipeline_LOAD_DW_W_VITIS_LOOP_375_1/m_axi_gmem1_ARVALID' to 0.
+
+WARNING: [HLS 200-885] The II Violation in module 'layernorm_pixel_Pipeline_LN_VARIANCE' (loop 'LN_VARIANCE'): Unable to schedule 'fadd' operation ('var_part_7', ConvNext/convnext_hls/convnext.cpp:158) due to limited resources (II = 15).
+Resolution: For help on HLS 200-885 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-885.html
+
+WARNING: [HLS 200-885] The II Violation in module 'layernorm_pixel_Pipeline_LN_VARIANCE' (loop 'LN_VARIANCE'): Unable to schedule 'fadd' operation ('var_part_6', ConvNext/convnext_hls/convnext.cpp:158) due to limited resources (II = 14).
+Resolution: For help on HLS 200-885 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-885.html
+
+WARNING: [HLS 200-885] The II Violation in module 'layernorm_pixel_Pipeline_LN_VARIANCE' (loop 'LN_VARIANCE'): Unable to schedule 'fadd' operation ('var_part_3', ConvNext/convnext_hls/convnext.cpp:158) due to limited resources (II = 11).
+Resolution: For help on HLS 200-885 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-885.html
+
+WARNING: [HLS 200-885] The II Violation in module 'layernorm_pixel_Pipeline_LN_VARIANCE' (loop 'LN_VARIANCE'): Unable to schedule 'fadd' operation ('var_part_2', ConvNext/convnext_hls/convnext.cpp:158) due to limited resources (II = 10).
+Resolution: For help on HLS 200-885 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-885.html
+
+WARNING: [HLS 200-885] The II Violation in module 'layernorm_pixel_Pipeline_LN_VARIANCE' (loop 'LN_VARIANCE'): Unable to schedule 'fadd' operation ('var_part_1', ConvNext/convnext_hls/convnext.cpp:158) due to limited resources (II = 9).
+Resolution: For help on HLS 200-885 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-885.html
+
+WARNING: [HLS 200-885] The II Violation in module 'layernorm_pixel_Pipeline_LN_VARIANCE' (loop 'LN_VARIANCE'): Unable to schedule 'fadd' operation ('var_part', ConvNext/convnext_hls/convnext.cpp:158) due to limited resources (II = 8).
+Resolution: For help on HLS 200-885 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-885.html
+
+WARNING: [SYN 201-107] Renaming port name 'convnext_top/table' to 'convnext_top/table_r' to avoid the conflict with HDL keywords or other object names.
+
+WARNING: [HLS 200-960] Cannot flatten loop 'OUTPUT_ROWS' (ConvNext/convnext_hls/convnext.cpp:418:14) in function 'convnext_top' more than one sub loop.
+Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-960.html
+
+WARNING: [HLS 200-960] Cannot flatten loop 'OUTPUT_COLS' (ConvNext/convnext_hls/convnext.cpp:429:18) in function 'convnext_top' more than one sub loop.
+Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-960.html
+
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_421_6' (ConvNext/convnext_hls/convnext.cpp:421:40) in function 'convnext_top' the outer loop is not a perfect loop because there is nontrivial logic before entering the inner loop.
+Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-960.html
+
+WARNING: [HLS 200-960] Cannot flatten loop 'VITIS_LOOP_410_4' (ConvNext/convnext_hls/convnext.cpp:410:36) in function 'convnext_top' the outer loop is not a perfect loop because there is nontrivial logic before entering the inner loop.
+Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-960.html
+
+WARNING: [HLS 200-960] Cannot flatten loop 'DW_GROUP' (ConvNext/convnext_hls/convnext.cpp:72:14) in function 'depthwise_pixel' more than one sub loop.
+Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-960.html
+
+WARNING: [HLS 200-960] Cannot flatten loop 'PW1_GROUP' (ConvNext/convnext_hls/convnext.cpp:185:14) in function 'pointwise_expand' more than one sub loop.
+Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-960.html
+
+WARNING: [HLS 200-960] Cannot flatten loop 'PW2_GROUP' (ConvNext/convnext_hls/convnext.cpp:274:14) in function 'pointwise_project' more than one sub loop.
+Resolution: For help on HLS 200-960 see www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=200-960.html
+
+WARNING: [HLS 214-167] The program may have out of bound array access

@@ -7,7 +7,8 @@ Toàn bộ dự án nằm trong thư mục [`convnext_hls`](convnext_hls/).
 - [Tóm tắt đề, thuật toán và giải thích từng khối code](convnext_hls/README_VI.md)
 - [Mã nguồn HLS](convnext_hls/convnext.cpp)
 - [Testbench và mô hình chuẩn](convnext_hls/test_convnext.cpp)
-- [Kết quả kiểm chứng và giới hạn hiện tại](convnext_hls/KET_QUA_KIEM_CHUNG.md)
+- [Kết quả chạy mới nhất — nguồn commit 37e3fa8](convnext_hls/KET_QUA_GUI_37e3fa8.md)
+- [Kết quả lưu trữ của lần chạy trước — nguồn 45a8a3b](convnext_hls/KET_QUA_KIEM_CHUNG.md)
 - [Báo cáo do công cụ tạo](convnext_hls/reports/)
 
 ## Chạy trên Windows
@@ -20,4 +21,6 @@ cd convnext_hls
 
 Các script mặc định dùng `g++` trong PATH, Vitis HLS 2021.2 tại `C:\Xilinx\Vitis_HLS\2021.2` và thư mục build `C:\convnext_hls_build` (đổi bằng biến môi trường `CONVNEXT_BUILD_ROOT` hoặc tham số `-BuildRoot`). Xem tài liệu chi tiết trong thư mục dự án.
 
-Lần tổng hợp ngày 30/11/2026 bằng Vitis HLS 2021.2: C simulation và C/RTL co-simulation cấu hình nhỏ đều PASS, bản optimized có chu kỳ ước lượng 18,25 ns với mục tiêu 25 ns. Lần đó công cụ bỏ qua năm pragma `DEPENDENCE`, nên các vòng DW, PW và LayerNorm chỉ đạt II=3. Code hiện tại đã viết lại các vòng tích lũy với chỉ số tĩnh, không cần pragma đó; bản này đã PASS toàn bộ test CPU nhưng **chưa được tổng hợp lại**, nên các báo cáo trong `reports/` vẫn là của lần chạy ngày 30/11. Chưa chạy co-simulation đầy đủ hoặc kiểm chứng trên bo Zynq thật. Xem [báo cáo kết quả](convnext_hls/KET_QUA_KIEM_CHUNG.md) và [phân tích log](convnext_hls/PHAN_TICH_HLS_20261130.md) trước khi tích hợp phần cứng.
+Nguồn commit `37e3fa8` đã được chạy lại bằng Vitis HLS 2021.2 ngày 30/11/2026: baseline và optimized đều PASS C simulation đầy đủ và hoàn tất synthesis; C/RTL co-simulation smoke (C=8, H=5, W=6) PASS cả hai giao dịch bằng Verilog/XSim. Bản optimized có chu kỳ ước lượng 18,25 ns với mục tiêu 25 ns; latency tối đa 34.590.095 chu kỳ, giảm khoảng 16,8 lần so với baseline. Tài nguyên ước lượng là 257 BRAM18, 45 DSP, 31.034 FF và 33.016 LUT.
+
+Các vòng tích lũy mới dùng chỉ số tĩnh và đã bỏ pragma `DEPENDENCE`. DW đạt II=7, PW đạt II=8 theo cách lặp chia nhóm; riêng `LN_VARIANCE` đạt II=16 so với mục tiêu 8 do giới hạn toán tử. Xem [kết quả và trạng thái co-simulation mới nhất](convnext_hls/KET_QUA_GUI_37e3fa8.md). Các báo cáo cũ ở `reports/` gốc và [phân tích pragma cũ](convnext_hls/PHAN_TICH_HLS_20261130.md) được giữ để đối chiếu; báo cáo mới nằm trong `reports/run_37e3fa8_gui/`. Chưa chạy co-simulation đầy đủ kích thước 96×32×32, implementation hoặc kiểm chứng trên bo Zynq thật.

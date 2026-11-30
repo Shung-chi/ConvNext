@@ -1,6 +1,6 @@
 # Kết quả kiểm chứng ngày 30 tháng 11 năm 2026
 
-> **Lưu ý:** tệp này và `reports/` mô tả lần tổng hợp ngày 30/11/2026. Sau đó `convnext.cpp` và `convnext.h` đã được sửa (vòng tích lũy viết lại với chỉ số tĩnh, bỏ pragma `DEPENDENCE`), nên `reports/source_sha256.txt` không còn khớp với source hiện tại. Bản sửa đã PASS 5 cấu hình test CPU trong `run_cpu.ps1`. Chạy lại Vitis HLS rồi `python collect_reports.py` để sinh lại tệp này.
+> **Báo cáo lưu trữ của nguồn commit `45a8a3b`:** số liệu dưới đây và các file trực tiếp trong `reports/` thuộc lần chạy trước khi viết lại vòng tích lũy. Nguồn commit `37e3fa8` đã được chạy lại; xem [kết quả mới](KET_QUA_GUI_37e3fa8.md) và thư mục `reports/run_37e3fa8_gui/`. `reports/source_sha256.txt` ghi hash của nguồn cũ; hash nguồn mới nằm trong `reports/run_37e3fa8_gui/summary.json`.
 
 Tệp này do `collect_reports.py` sinh từ báo cáo và log của công cụ. Mã nguồn được kiểm tra bằng Vitis HLS 2021.2. Hai bản đều dùng C=96, H=W=32, float, GELU LUT và chip xc7z020-clg400-1. Clock yêu cầu được ghi riêng trong bảng. Các số dưới đây lấy từ báo cáo tổng hợp, chưa phải số đo trên bo.
 
@@ -24,7 +24,7 @@ Cả baseline và optimized đạt toàn bộ kiểm thử trên C simulator c�
 
 Chip có 280 BRAM 18K, 220 DSP, 106400 FF và 53200 LUT theo báo cáo công cụ. Tổng hợp thành RTL không đồng nghĩa đã place-and-route thành công. Clock ước lượng cũng chưa xác nhận timing thực tế. Các vòng có yêu cầu II=1 có thể đạt II lớn hơn; xem dòng `Pipelining result` trong `reports/*_hls.log`.
 
-Bản chụp báo cáo nằm trong `reports/`. File `reports/source_sha256.txt` xác nhận các source được tổng hợp trùng với bộ mã giao kèm.
+Bản chụp báo cáo của lần chạy cũ nằm trực tiếp trong `reports/`. File `reports/source_sha256.txt` ghi hash của bộ nguồn được tổng hợp trong lần đó.
 
 ## Những bước cần ghi nhận riêng
 

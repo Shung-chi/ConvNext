@@ -1,0 +1,3 @@
+WARNING: [RTGEN 206-101] Design contains AXI ports. Reset is fixed to synchronous and active low.
+
+WARNING: [SYN 201-107] Renaming port name 'convnext_top/table' to 'convnext_top/table_r' to avoid the conflict with HDL keywords or other object names.

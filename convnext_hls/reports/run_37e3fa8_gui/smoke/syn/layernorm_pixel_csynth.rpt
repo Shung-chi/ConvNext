@@ -1,0 +1,197 @@
+
+
+================================================================
+== Vitis HLS Report for 'layernorm_pixel'
+================================================================
+* Date:           Mon Nov 30 01:18:12 2026
+
+* Version:        2021.2 (Build 3367213 on Tue Oct 19 02:48:09 MDT 2021)
+* Project:        cn37_smoke
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+-----------+------------+
+    |  Clock |  Target  | Estimated | Uncertainty|
+    +--------+----------+-----------+------------+
+    |ap_clk  |  25.00 ns|  16.877 ns|     6.75 ns|
+    +--------+----------+-----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |       99|       99|  2.475 us|  2.475 us|   99|   99|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +-----------------------------------------------+------------------------------------+---------+---------+----------+----------+-----+-----+---------+
+        |                                               |                                    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+        |                    Instance                   |               Module               |   min   |   max   |    min   |    max   | min | max |   Type  |
+        +-----------------------------------------------+------------------------------------+---------+---------+----------+----------+-----+-----+---------+
+        |grp_layernorm_pixel_Pipeline_LN_AFFINE_fu_303  |layernorm_pixel_Pipeline_LN_AFFINE  |       20|       20|  0.500 us|  0.500 us|   20|   20|       no|
+        +-----------------------------------------------+------------------------------------+---------+---------+----------+----------+-----+-----+---------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       -|      -|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    -|     259|    272|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       -|    760|    -|
+|Register         |        -|    -|     689|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|     948|   1032|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|      ~0|      1|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +-----------------------------------------------+------------------------------------+---------+----+-----+-----+-----+
+    |                    Instance                   |               Module               | BRAM_18K| DSP|  FF | LUT | URAM|
+    +-----------------------------------------------+------------------------------------+---------+----+-----+-----+-----+
+    |fdiv_32ns_32ns_32_8_no_dsp_1_U199              |fdiv_32ns_32ns_32_8_no_dsp_1        |        0|   0|    0|    0|    0|
+    |fsqrt_32ns_32ns_32_7_no_dsp_1_U200             |fsqrt_32ns_32ns_32_7_no_dsp_1       |        0|   0|    0|    0|    0|
+    |grp_layernorm_pixel_Pipeline_LN_AFFINE_fu_303  |layernorm_pixel_Pipeline_LN_AFFINE  |        0|   0|  259|  272|    0|
+    +-----------------------------------------------+------------------------------------+---------+----+-----+-----+-----+
+    |Total                                          |                                    |        0|   0|  259|  272|    0|
+    +-----------------------------------------------+------------------------------------+---------+----+-----+-----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    N/A
+
+    * Multiplexer: 
+    +-------------------+-----+-----------+-----+-----------+
+    |        Name       | LUT | Input Size| Bits| Total Bits|
+    +-------------------+-----+-----------+-----+-----------+
+    |ap_NS_fsm          |  409|         81|    1|         81|
+    |grp_fu_110_ce      |    9|          2|    1|          2|
+    |grp_fu_110_opcode  |   14|          3|    2|          6|
+    |grp_fu_110_p0      |   93|         19|   32|        608|
+    |grp_fu_110_p1      |   53|         10|   32|        320|
+    |grp_fu_232_ce      |    9|          2|    1|          2|
+    |grp_fu_232_opcode  |   14|          3|    2|          6|
+    |grp_fu_232_p0      |   53|         10|   32|        320|
+    |grp_fu_232_p1      |   14|          3|   32|         96|
+    |grp_fu_263_ce      |    9|          2|    1|          2|
+    |grp_fu_263_p0      |   37|          7|   32|        224|
+    |grp_fu_263_p1      |   37|          7|   32|        224|
+    |grp_fu_494_ce      |    9|          2|    1|          2|
+    +-------------------+-----+-----------+-----+-----------+
+    |Total              |  760|        151|  201|       1893|
+    +-------------------+-----+-----------+-----+-----------+
+
+    * Register: 
+    +------------------------------------------------------------+----+----+-----+-----------+
+    |                            Name                            | FF | LUT| Bits| Const Bits|
+    +------------------------------------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                                                   |  80|   0|   80|          0|
+    |grp_layernorm_pixel_Pipeline_LN_AFFINE_fu_303_ap_start_reg  |   1|   0|    1|          0|
+    |inv_std_reg_489                                             |  32|   0|   32|          0|
+    |mean_reg_478                                                |  32|   0|   32|          0|
+    |reg_333                                                     |  32|   0|   32|          0|
+    |reg_340                                                     |  32|   0|   32|          0|
+    |reg_345                                                     |  32|   0|   32|          0|
+    |reg_351                                                     |  32|   0|   32|          0|
+    |reg_357                                                     |  32|   0|   32|          0|
+    |reg_363                                                     |  32|   0|   32|          0|
+    |reg_368                                                     |  32|   0|   32|          0|
+    |reg_373                                                     |  32|   0|   32|          0|
+    |reg_378                                                     |  32|   0|   32|          0|
+    |reg_384                                                     |  32|   0|   32|          0|
+    |reg_390                                                     |  32|   0|   32|          0|
+    |reg_396                                                     |  32|   0|   32|          0|
+    |reg_402                                                     |  32|   0|   32|          0|
+    |reg_407                                                     |  32|   0|   32|          0|
+    |reg_412                                                     |  32|   0|   32|          0|
+    |reg_417                                                     |  32|   0|   32|          0|
+    |tmp_reg_484                                                 |  32|   0|   32|          0|
+    +------------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                       | 689|   0|  689|          0|
+    +------------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++----------------------+-----+-----+------------+-----------------+--------------+
+|       RTL Ports      | Dir | Bits|  Protocol  |  Source Object  |    C Type    |
++----------------------+-----+-----+------------+-----------------+--------------+
+|ap_clk                |   in|    1|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|ap_rst                |   in|    1|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|ap_start              |   in|    1|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|ap_done               |  out|    1|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|ap_idle               |  out|    1|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|ap_ready              |  out|    1|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|grp_fu_2064_p_din0    |  out|   32|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|grp_fu_2064_p_din1    |  out|   32|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|grp_fu_2064_p_opcode  |  out|    2|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|grp_fu_2064_p_dout0   |   in|   32|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|grp_fu_2064_p_ce      |  out|    1|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|grp_fu_2068_p_din0    |  out|   32|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|grp_fu_2068_p_din1    |  out|   32|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|grp_fu_2068_p_opcode  |  out|    2|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|grp_fu_2068_p_dout0   |   in|   32|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|grp_fu_2068_p_ce      |  out|    1|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|grp_fu_2112_p_din0    |  out|   32|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|grp_fu_2112_p_din1    |  out|   32|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|grp_fu_2112_p_dout0   |   in|   32|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|grp_fu_2112_p_ce      |  out|    1|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|grp_fu_2116_p_din0    |  out|   32|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|grp_fu_2116_p_din1    |  out|   32|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|grp_fu_2116_p_dout0   |   in|   32|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|grp_fu_2116_p_ce      |  out|    1|  ap_ctrl_hs|  layernorm_pixel|  return value|
+|p_read                |   in|   32|     ap_none|           p_read|        scalar|
+|p_read1               |   in|   32|     ap_none|          p_read1|        scalar|
+|p_read2               |   in|   32|     ap_none|          p_read2|        scalar|
+|p_read3               |   in|   32|     ap_none|          p_read3|        scalar|
+|p_read4               |   in|   32|     ap_none|          p_read4|        scalar|
+|p_read5               |   in|   32|     ap_none|          p_read5|        scalar|
+|p_read6               |   in|   32|     ap_none|          p_read6|        scalar|
+|p_read7               |   in|   32|     ap_none|          p_read7|        scalar|
+|out_r_address0        |  out|    3|   ap_memory|            out_r|         array|
+|out_r_ce0             |  out|    1|   ap_memory|            out_r|         array|
+|out_r_we0             |  out|    1|   ap_memory|            out_r|         array|
+|out_r_d0              |  out|   32|   ap_memory|            out_r|         array|
+|ln_g_address0         |  out|    3|   ap_memory|             ln_g|         array|
+|ln_g_ce0              |  out|    1|   ap_memory|             ln_g|         array|
+|ln_g_q0               |   in|   32|   ap_memory|             ln_g|         array|
+|ln_b_address0         |  out|    3|   ap_memory|             ln_b|         array|
+|ln_b_ce0              |  out|    1|   ap_memory|             ln_b|         array|
+|ln_b_q0               |   in|   32|   ap_memory|             ln_b|         array|
++----------------------+-----+-----+------------+-----------------+--------------+
+
