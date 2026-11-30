@@ -1,6 +1,6 @@
 # Kết quả kiểm chứng ngày 30 tháng 11 năm 2026
 
-> **Báo cáo lưu trữ của nguồn commit `45a8a3b`:** số liệu dưới đây và các file trực tiếp trong `reports/` thuộc lần chạy trước khi viết lại vòng tích lũy. Nguồn commit `37e3fa8` đã được chạy lại; xem [kết quả mới](KET_QUA_GUI_37e3fa8.md) và thư mục `reports/run_37e3fa8_gui/`. `reports/source_sha256.txt` ghi hash của nguồn cũ; hash nguồn mới nằm trong `reports/run_37e3fa8_gui/summary.json`.
+> **Báo cáo lưu trữ của nguồn commit `45a8a3b`:** số liệu dưới đây và các file trực tiếp trong `reports/` thuộc lần chạy trước khi viết lại vòng tích lũy. Xem [kết quả mới nhất của 9e15728](KET_QUA_HLS_9e15728.md), dữ liệu tại `reports/run_9e15728/`, và [lần chạy trung gian 37e3fa8](KET_QUA_GUI_37e3fa8.md). `reports/source_sha256.txt` ghi hash của nguồn cũ; hash nguồn 9e15728 nằm trong `reports/run_9e15728/summary.json`.
 
 Tệp này do `collect_reports.py` sinh từ báo cáo và log của công cụ. Mã nguồn được kiểm tra bằng Vitis HLS 2021.2. Hai bản đều dùng C=96, H=W=32, float, GELU LUT và chip xc7z020-clg400-1. Clock yêu cầu được ghi riêng trong bảng. Các số dưới đây lấy từ báo cáo tổng hợp, chưa phải số đo trên bo.
 

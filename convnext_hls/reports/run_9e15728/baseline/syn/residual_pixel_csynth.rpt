@@ -1,0 +1,154 @@
+
+
+================================================================
+== Vitis HLS Report for 'residual_pixel'
+================================================================
+* Date:           Mon Nov 30 12:09:38 2026
+
+* Version:        2021.2 (Build 3367213 on Tue Oct 19 02:48:09 MDT 2021)
+* Project:        project_baseline
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+-----------+------------+
+    |  Clock |  Target  | Estimated | Uncertainty|
+    +--------+----------+-----------+------------+
+    |ap_clk  |  25.00 ns|  15.637 ns|     6.75 ns|
+    +--------+----------+-----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+-----+-----+---------+
+    |  Latency (cycles) |   Latency (absolute)  |  Interval | Pipeline|
+    |   min   |   max   |    min    |    max    | min | max |   Type  |
+    +---------+---------+-----------+-----------+-----+-----+---------+
+    |      673|      673|  16.825 us|  16.825 us|  673|  673|       no|
+    +---------+---------+-----------+-----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-----------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                 |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |    Loop Name    |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-----------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- RESIDUAL_LOOP  |      672|      672|         7|          -|          -|    96|        no|
+        +-----------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|     24|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    -|       -|      -|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       -|     57|    -|
+|Register         |        -|    -|      54|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|      54|     81|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|      ~0|     ~0|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +----------------------+----------+----+---+----+------------+------------+
+    |     Variable Name    | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +----------------------+----------+----+---+----+------------+------------+
+    |add_ln330_fu_114_p2   |         +|   0|  0|  14|           7|           1|
+    |icmp_ln330_fu_108_p2  |      icmp|   0|  0|  10|           7|           7|
+    +----------------------+----------+----+---+----+------------+------------+
+    |Total                 |          |   0|  0|  24|          14|           8|
+    +----------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-----------+----+-----------+-----+-----------+
+    |    Name   | LUT| Input Size| Bits| Total Bits|
+    +-----------+----+-----------+-----+-----------+
+    |ap_NS_fsm  |  48|          9|    1|          9|
+    |c_fu_26    |   9|          2|    7|         14|
+    +-----------+----+-----------+-----+-----------+
+    |Total      |  57|         11|    8|         23|
+    +-----------+----+-----------+-----+-----------+
+
+    * Register: 
+    +--------------------+----+----+-----+-----------+
+    |        Name        | FF | LUT| Bits| Const Bits|
+    +--------------------+----+----+-----+-----------+
+    |ap_CS_fsm           |   8|   0|    8|          0|
+    |c_fu_26             |   7|   0|    7|          0|
+    |mul_reg_166         |  32|   0|   32|          0|
+    |zext_ln330_reg_132  |   7|   0|   64|         57|
+    +--------------------+----+----+-----+-----------+
+    |Total               |  54|   0|  111|         57|
+    +--------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++----------------------+-----+-----+------------+----------------+--------------+
+|       RTL Ports      | Dir | Bits|  Protocol  |  Source Object |    C Type    |
++----------------------+-----+-----+------------+----------------+--------------+
+|ap_clk                |   in|    1|  ap_ctrl_hs|  residual_pixel|  return value|
+|ap_rst                |   in|    1|  ap_ctrl_hs|  residual_pixel|  return value|
+|ap_start              |   in|    1|  ap_ctrl_hs|  residual_pixel|  return value|
+|ap_done               |  out|    1|  ap_ctrl_hs|  residual_pixel|  return value|
+|ap_idle               |  out|    1|  ap_ctrl_hs|  residual_pixel|  return value|
+|ap_ready              |  out|    1|  ap_ctrl_hs|  residual_pixel|  return value|
+|grp_fu_2859_p_din0    |  out|   32|  ap_ctrl_hs|  residual_pixel|  return value|
+|grp_fu_2859_p_din1    |  out|   32|  ap_ctrl_hs|  residual_pixel|  return value|
+|grp_fu_2859_p_opcode  |  out|    1|  ap_ctrl_hs|  residual_pixel|  return value|
+|grp_fu_2859_p_dout0   |   in|   32|  ap_ctrl_hs|  residual_pixel|  return value|
+|grp_fu_2859_p_ce      |  out|    1|  ap_ctrl_hs|  residual_pixel|  return value|
+|grp_fu_2863_p_din0    |  out|   32|  ap_ctrl_hs|  residual_pixel|  return value|
+|grp_fu_2863_p_din1    |  out|   32|  ap_ctrl_hs|  residual_pixel|  return value|
+|grp_fu_2863_p_dout0   |   in|   32|  ap_ctrl_hs|  residual_pixel|  return value|
+|grp_fu_2863_p_ce      |  out|    1|  ap_ctrl_hs|  residual_pixel|  return value|
+|branch_address0       |  out|    7|   ap_memory|          branch|         array|
+|branch_ce0            |  out|    1|   ap_memory|          branch|         array|
+|branch_q0             |   in|   32|   ap_memory|          branch|         array|
+|skip_address0         |  out|    7|   ap_memory|            skip|         array|
+|skip_ce0              |  out|    1|   ap_memory|            skip|         array|
+|skip_q0               |   in|   32|   ap_memory|            skip|         array|
+|out_r_address0        |  out|    7|   ap_memory|           out_r|         array|
+|out_r_ce0             |  out|    1|   ap_memory|           out_r|         array|
+|out_r_we0             |  out|    1|   ap_memory|           out_r|         array|
+|out_r_d0              |  out|   32|   ap_memory|           out_r|         array|
+|scale_address0        |  out|    7|   ap_memory|           scale|         array|
+|scale_ce0             |  out|    1|   ap_memory|           scale|         array|
+|scale_q0              |   in|   32|   ap_memory|           scale|         array|
++----------------------+-----+-----+------------+----------------+--------------+
+

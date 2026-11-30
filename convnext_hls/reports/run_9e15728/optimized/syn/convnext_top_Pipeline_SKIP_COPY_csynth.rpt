@@ -1,0 +1,160 @@
+
+
+================================================================
+== Vitis HLS Report for 'convnext_top_Pipeline_SKIP_COPY'
+================================================================
+* Date:           Mon Nov 30 12:10:56 2026
+
+* Version:        2021.2 (Build 3367213 on Tue Oct 19 02:48:09 MDT 2021)
+* Project:        project_optimized
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  25.00 ns|  8.335 ns|     6.75 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |       98|       98|  2.450 us|  2.450 us|   98|   98|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------+---------+---------+----------+-----------+-----------+------+----------+
+        |             |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |  Loop Name  |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- SKIP_COPY  |       96|       96|         2|          1|          1|    96|       yes|
+        +-------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|     40|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    -|       0|     20|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       -|     36|    -|
+|Register         |        -|    -|      17|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|      17|     96|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|      ~0|     ~0|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +-------------------+---------------+---------+----+---+----+-----+
+    |      Instance     |     Module    | BRAM_18K| DSP| FF| LUT| URAM|
+    +-------------------+---------------+---------+----+---+----+-----+
+    |mux_42_32_1_1_U61  |mux_42_32_1_1  |        0|   0|  0|  20|    0|
+    +-------------------+---------------+---------+----+---+----+-----+
+    |Total              |               |        0|   0|  0|  20|    0|
+    +-------------------+---------------+---------+----+---+----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +----------------------+----------+----+---+----+------------+------------+
+    |     Variable Name    | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +----------------------+----------+----+---+----+------------+------------+
+    |add_ln444_fu_135_p2   |         +|   0|  0|  14|           7|           1|
+    |add_ln448_fu_155_p2   |         +|   0|  0|  14|          13|          13|
+    |icmp_ln444_fu_129_p2  |      icmp|   0|  0|  10|           7|           7|
+    |ap_enable_pp0         |       xor|   0|  0|   2|           1|           2|
+    +----------------------+----------+----+---+----+------------+------------+
+    |Total                 |          |   0|  0|  40|          28|          23|
+    +----------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------+----+-----------+-----+-----------+
+    |           Name          | LUT| Input Size| Bits| Total Bits|
+    +-------------------------+----+-----------+-----+-----------+
+    |ap_done_int              |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1  |   9|          2|    1|          2|
+    |ap_sig_allocacmp_c       |   9|          2|    7|         14|
+    |c_3_fu_46                |   9|          2|    7|         14|
+    +-------------------------+----+-----------+-----+-----------+
+    |Total                    |  36|          8|   16|         32|
+    +-------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------------------+---+----+-----+-----------+
+    |           Name          | FF| LUT| Bits| Const Bits|
+    +-------------------------+---+----+-----+-----------+
+    |ap_CS_fsm                |  1|   0|    1|          0|
+    |ap_done_reg              |  1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1  |  1|   0|    1|          0|
+    |c_3_fu_46                |  7|   0|    7|          0|
+    |c_reg_203                |  7|   0|    7|          0|
+    +-------------------------+---+----+-----+-----------+
+    |Total                    | 17|   0|   17|          0|
+    +-------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------+-----+-----+------------+---------------------------------+--------------+
+|    RTL Ports    | Dir | Bits|  Protocol  |          Source Object          |    C Type    |
++-----------------+-----+-----+------------+---------------------------------+--------------+
+|ap_clk           |   in|    1|  ap_ctrl_hs|  convnext_top_Pipeline_SKIP_COPY|  return value|
+|ap_rst           |   in|    1|  ap_ctrl_hs|  convnext_top_Pipeline_SKIP_COPY|  return value|
+|ap_start         |   in|    1|  ap_ctrl_hs|  convnext_top_Pipeline_SKIP_COPY|  return value|
+|ap_done          |  out|    1|  ap_ctrl_hs|  convnext_top_Pipeline_SKIP_COPY|  return value|
+|ap_idle          |  out|    1|  ap_ctrl_hs|  convnext_top_Pipeline_SKIP_COPY|  return value|
+|ap_ready         |  out|    1|  ap_ctrl_hs|  convnext_top_Pipeline_SKIP_COPY|  return value|
+|sub_ln448        |   in|   13|     ap_none|                        sub_ln448|        scalar|
+|skip_address0    |  out|    7|   ap_memory|                             skip|         array|
+|skip_ce0         |  out|    1|   ap_memory|                             skip|         array|
+|skip_we0         |  out|    1|   ap_memory|                             skip|         array|
+|skip_d0          |  out|   32|   ap_memory|                             skip|         array|
+|rows_address0    |  out|   13|   ap_memory|                             rows|         array|
+|rows_ce0         |  out|    1|   ap_memory|                             rows|         array|
+|rows_q0          |   in|   32|   ap_memory|                             rows|         array|
+|rows_1_address0  |  out|   13|   ap_memory|                           rows_1|         array|
+|rows_1_ce0       |  out|    1|   ap_memory|                           rows_1|         array|
+|rows_1_q0        |   in|   32|   ap_memory|                           rows_1|         array|
+|rows_2_address0  |  out|   13|   ap_memory|                           rows_2|         array|
+|rows_2_ce0       |  out|    1|   ap_memory|                           rows_2|         array|
+|rows_2_q0        |   in|   32|   ap_memory|                           rows_2|         array|
+|rows_3_address0  |  out|   13|   ap_memory|                           rows_3|         array|
+|rows_3_ce0       |  out|    1|   ap_memory|                           rows_3|         array|
+|rows_3_q0        |   in|   32|   ap_memory|                           rows_3|         array|
++-----------------+-----+-----+------------+---------------------------------+--------------+
+

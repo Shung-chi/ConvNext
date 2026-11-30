@@ -1,0 +1,367 @@
+
+
+================================================================
+== Synthesis Summary Report of 'convnext_top'
+================================================================
++ General Information: 
+    * Date:           Mon Nov 30 12:09:42 2026
+    * Version:        2021.2 (Build 3367213 on Tue Oct 19 02:48:09 MDT 2021)
+    * Project:        project_baseline
+    * Solution:       solution1 (Vivado IP Flow Target)
+    * Product family: zynq
+    * Target device:  xc7z020-clg400-1
+    
+
++ Performance & Resource Estimates: 
+    
+    PS: '+' for module; 'o' for loop; '*' for dataflow
+    +------------------------+------+-------+-----------+-----------+----------+-----------+------+----------+-----------+---------+-----------+------------+-----+
+    |         Modules        | Issue|       |  Latency  |  Latency  | Iteration|           | Trip |          |           |         |           |            |     |
+    |         & Loops        | Type | Slack |  (cycles) |    (ns)   |  Latency |  Interval | Count| Pipelined|   BRAM    |   DSP   |     FF    |     LUT    | URAM|
+    +------------------------+------+-------+-----------+-----------+----------+-----------+------+----------+-----------+---------+-----------+------------+-----+
+    |+ convnext_top          |     -|   0.00|  580239347|  1.451e+10|         -|  580239348|     -|        no|  253 (90%)|   7 (3%)|  5370 (5%)|  9529 (17%)|    -|
+    | o LOAD_DW_W            |     -|  18.25|      14304|  3.576e+05|       149|          -|    96|        no|          -|        -|          -|           -|    -|
+    |  o VITIS_LOOP_388_1    |     -|  18.25|        147|  3.675e+03|         3|          -|    49|        no|          -|        -|          -|           -|    -|
+    | o LOAD_VECTOR          |     -|  18.25|        288|  7.200e+03|         3|          -|    96|        no|          -|        -|          -|           -|    -|
+    | o LOAD_VECTOR          |     -|  18.25|        288|  7.200e+03|         3|          -|    96|        no|          -|        -|          -|           -|    -|
+    | o LOAD_VECTOR          |     -|  18.25|        288|  7.200e+03|         3|          -|    96|        no|          -|        -|          -|           -|    -|
+    | o LOAD_PW1_W           |     -|  18.25|     111360|  2.784e+06|       290|          -|   384|        no|          -|        -|          -|           -|    -|
+    |  o VITIS_LOOP_399_2    |     -|  18.25|        288|  7.200e+03|         3|          -|    96|        no|          -|        -|          -|           -|    -|
+    | o LOAD_VECTOR          |     -|  18.25|       1152|  2.880e+04|         3|          -|   384|        no|          -|        -|          -|           -|    -|
+    | o LOAD_PW2_W           |     -|  18.25|     110784|  2.770e+06|      1154|          -|    96|        no|          -|        -|          -|           -|    -|
+    |  o VITIS_LOOP_409_3    |     -|  18.25|       1152|  2.880e+04|         3|          -|   384|        no|          -|        -|          -|           -|    -|
+    | o LOAD_VECTOR          |     -|  18.25|        288|  7.200e+03|         3|          -|    96|        no|          -|        -|          -|           -|    -|
+    | o LOAD_VECTOR          |     -|  18.25|        288|  7.200e+03|         3|          -|    96|        no|          -|        -|          -|           -|    -|
+    | o PRELOAD_ROWS         |     -|  18.25|      28521|  7.130e+05|      9507|          -|     3|        no|          -|        -|          -|           -|    -|
+    |  o VITIS_LOOP_423_4    |     -|  18.25|       9505|  2.376e+05|       297|          -|    32|        no|          -|        -|          -|           -|    -|
+    |   o VITIS_LOOP_424_5   |     -|  18.25|        288|  7.200e+03|         3|          -|    96|        no|          -|        -|          -|           -|    -|
+    | o OUTPUT_ROWS          |     -|  18.25|  579971712|  1.450e+10|  18124116|          -|    32|        no|          -|        -|          -|           -|    -|
+    |  o VITIS_LOOP_434_6    |     -|  18.25|       9504|  2.376e+05|       297|          -|    32|        no|          -|        -|          -|           -|    -|
+    |   o VITIS_LOOP_435_7   |     -|  18.25|        288|  7.200e+03|         3|          -|    96|        no|          -|        -|          -|           -|    -|
+    |  o OUTPUT_COLS         |     -|  18.25|   18114592|  4.529e+08|    566081|          -|    32|        no|          -|        -|          -|           -|    -|
+    |   + depthwise_pixel    |     -|   2.61|      34858|  8.714e+05|         -|      34858|     -|        no|          -|        -|  383 (~0%)|    690 (1%)|    -|
+    |    o DW_GROUP          |     -|  18.25|      34848|  8.712e+05|       363|          -|    96|        no|          -|        -|          -|           -|    -|
+    |     o DW_ROWS          |     -|  18.25|        357|  8.925e+03|        51|          -|     7|        no|          -|        -|          -|           -|    -|
+    |      o DW_COLS         |     -|  18.25|         49|  1.225e+03|         7|          -|     7|        no|          -|        -|          -|           -|    -|
+    |   + layernorm_pixel    |     -|   1.37|       2820|  7.050e+04|         -|       2820|     -|        no|          -|        -|  315 (~0%)|    554 (1%)|    -|
+    |    o LN_MEAN           |     -|  18.25|        480|  1.200e+04|         5|          -|    96|        no|          -|        -|          -|           -|    -|
+    |    o LN_VARIANCE       |     -|  18.25|       1056|  2.640e+04|        11|          -|    96|        no|          -|        -|          -|           -|    -|
+    |    o LN_AFFINE         |     -|  18.25|       1248|  3.120e+04|        13|          -|    96|        no|          -|        -|          -|           -|    -|
+    |   + pointwise_expand   |     -|   1.91|     260353|  6.509e+06|         -|     260353|     -|        no|          -|        -|  148 (~0%)|   316 (~0%)|    -|
+    |    o PW1_GROUP         |     -|  18.25|     260352|  6.509e+06|       678|          -|   384|        no|          -|        -|          -|           -|    -|
+    |     o PW1_INPUT        |     -|  18.25|        672|  1.680e+04|         7|          -|    96|        no|          -|        -|          -|           -|    -|
+    |   + gelu_vector        |     -|   0.26|       7681|  1.920e+05|         -|       7681|     -|        no|     8 (2%)|  2 (~0%)|  506 (~0%)|   1411 (2%)|    -|
+    |    o GELU_LOOP         |     -|  18.25|       7680|  1.920e+05|        20|          -|   384|        no|          -|        -|          -|           -|    -|
+    |   + pointwise_project  |     -|   1.91|     258625|  6.466e+06|         -|     258625|     -|        no|          -|        -|  140 (~0%)|   316 (~0%)|    -|
+    |    o PW2_GROUP         |     -|  18.25|     258624|  6.466e+06|      2694|          -|    96|        no|          -|        -|          -|           -|    -|
+    |     o PW2_INPUT        |     -|  18.25|       2688|  6.720e+04|         7|          -|   384|        no|          -|        -|          -|           -|    -|
+    |   + residual_pixel     |     -|   2.61|        673|  1.682e+04|         -|        673|     -|        no|          -|        -|   54 (~0%)|    81 (~0%)|    -|
+    |    o RESIDUAL_LOOP     |     -|  18.25|        672|  1.680e+04|         7|          -|    96|        no|          -|        -|          -|           -|    -|
+    |   o SKIP_COPY          |     -|  18.25|        192|  4.800e+03|         2|          -|    96|        no|          -|        -|          -|           -|    -|
+    |   o STORE_PIXEL        |     -|  18.25|        865|  2.162e+04|         9|          -|    96|        no|          -|        -|          -|           -|    -|
+    +------------------------+------+-------+-----------+-----------+----------+-----------+------+----------+-----------+---------+-----------+------------+-----+
+
+
+================================================================
+== HW Interfaces
+================================================================
+* M_AXI
++-------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| Interface   | Data Width | Address Width | Latency | Offset | Register | Max Widen | Max Read     | Max Write    | Num Read    | Num Write   | Resource Estimate |
+|             | (SW->HW)   |               |         |        |          | Bitwidth  | Burst Length | Burst Length | Outstanding | Outstanding |                   |
++-------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+| m_axi_gmem0 | 32 -> 32   | 64            | 0       | slave  | 0        | 0         | 64           | 64           | 16          | 16          | BRAM=4            |
+| m_axi_gmem1 | 32 -> 32   | 64            | 0       | slave  | 0        | 0         | 64           | 16           | 16          | 16          | BRAM=4            |
++-------------+------------+---------------+---------+--------+----------+-----------+--------------+--------------+-------------+-------------+-------------------+
+
+* S_AXILITE Interfaces
++---------------+------------+---------------+--------+----------+
+| Interface     | Data Width | Address Width | Offset | Register |
++---------------+------------+---------------+--------+----------+
+| s_axi_control | 32         | 6             | 16     | 0        |
++---------------+------------+---------------+--------+----------+
+
+* S_AXILITE Registers
++---------------+------------+--------+-------+--------+----------------------------------+----------------------------------------------------------+
+| Interface     | Register   | Offset | Width | Access | Description                      | Bit Fields                                               |
++---------------+------------+--------+-------+--------+----------------------------------+----------------------------------------------------------+
+| s_axi_control | CTRL       | 0x00   | 32    | RW     | Control signals                  | 0=AP_START 1=AP_DONE 2=AP_IDLE 3=AP_READY 7=AUTO_RESTART |
+| s_axi_control | GIER       | 0x04   | 32    | RW     | Global Interrupt Enable Register | 0=Enable                                                 |
+| s_axi_control | IP_IER     | 0x08   | 32    | RW     | IP Interrupt Enable Register     | 0=CHAN0_INT_EN 1=CHAN1_INT_EN 5=CHAN2_INT_EN             |
+| s_axi_control | IP_ISR     | 0x0c   | 32    | RW     | IP Interrupt Status Register     | 0=CHAN0_INT_ST 1=CHAN1_INT_ST 5=CHAN2_INT_ST             |
+| s_axi_control | input_r_1  | 0x10   | 32    | W      | Data signal of input_r           |                                                          |
+| s_axi_control | input_r_2  | 0x14   | 32    | W      | Data signal of input_r           |                                                          |
+| s_axi_control | params_1   | 0x1c   | 32    | W      | Data signal of params            |                                                          |
+| s_axi_control | params_2   | 0x20   | 32    | W      | Data signal of params            |                                                          |
+| s_axi_control | output_r_1 | 0x28   | 32    | W      | Data signal of output_r          |                                                          |
+| s_axi_control | output_r_2 | 0x2c   | 32    | W      | Data signal of output_r          |                                                          |
++---------------+------------+--------+-------+--------+----------------------------------+----------------------------------------------------------+
+
+* TOP LEVEL CONTROL
++-----------+------------+-----------+
+| Interface | Type       | Ports     |
++-----------+------------+-----------+
+| ap_clk    | clock      | ap_clk    |
+| ap_rst_n  | reset      | ap_rst_n  |
+| interrupt | interrupt  | interrupt |
+| ap_ctrl   | ap_ctrl_hs |           |
++-----------+------------+-----------+
+
+
+================================================================
+== SW I/O Information
+================================================================
+* Top Function Arguments
++----------+-----------+---------------+
+| Argument | Direction | Datatype      |
++----------+-----------+---------------+
+| input    | inout     | float const * |
+| params   | in        | float const * |
+| output   | inout     | float*        |
++----------+-----------+---------------+
+
+* SW-to-HW Mapping
++----------+---------------+-----------+----------+------------------------------------+
+| Argument | HW Interface  | HW Type   | HW Usage | HW Info                            |
++----------+---------------+-----------+----------+------------------------------------+
+| input    | m_axi_gmem0   | interface |          |                                    |
+| input    | s_axi_control | interface | offset   |                                    |
+| params   | m_axi_gmem1   | interface |          |                                    |
+| params   | s_axi_control | register  | offset   | name=params_1 offset=0x1c range=32 |
+| params   | s_axi_control | register  | offset   | name=params_2 offset=0x20 range=32 |
+| output   | m_axi_gmem0   | interface |          |                                    |
+| output   | s_axi_control | interface | offset   |                                    |
++----------+---------------+-----------+----------+------------------------------------+
+
+
+================================================================
+== M_AXI Burst Information
+================================================================
+ Note: All burst requests might be further partitioned into multiple requests during RTL generation based on max_read_burst_length or max_write_burst_length settings.
+
+* Inferred Burst Summary
++--------------+------------------+-----------+--------+-------+---------------------+
+| HW Interface | Loop             | Direction | Length | Width | Location            |
++--------------+------------------+-----------+--------+-------+---------------------+
+| m_axi_gmem1  | LOAD_DW_W        | read      | 4704   | 32    | convnext.cpp:387:5  |
+| m_axi_gmem1  | LOAD_VECTOR      | read      | 96     | 32    | convnext.cpp:342:5  |
+| m_axi_gmem1  | LOAD_PW1_W       | read      | 36864  | 32    | convnext.cpp:398:5  |
+| m_axi_gmem1  | LOAD_VECTOR      | read      | 384    | 32    | convnext.cpp:342:5  |
+| m_axi_gmem1  | LOAD_PW2_W       | read      | 36864  | 32    | convnext.cpp:408:5  |
+| m_axi_gmem0  | VITIS_LOOP_423_4 | read      | 3072   | 32    | convnext.cpp:423:27 |
+| m_axi_gmem0  | VITIS_LOOP_434_6 | read      | 3072   | 32    | convnext.cpp:434:31 |
+| m_axi_gmem0  | STORE_PIXEL      | write     | 96     | 32    | convnext.cpp:457:13 |
++--------------+------------------+-----------+--------+-------+---------------------+
+
+* Inferred Bursts and Widening Missed
++--------------+----------+--------------+---------------------------------------------------------------------------------------------------------------------+------------+---------------------+
+| HW Interface | Variable | Loop         | Problem                                                                                                             | Resolution | Location            |
++--------------+----------+--------------+---------------------------------------------------------------------------------------------------------------------+------------+---------------------+
+| m_axi_gmem0  | input    | PRELOAD_ROWS | Access call is in the conditional branch                                                                            | 214-232    | convnext.cpp:422:5  |
+| m_axi_gmem0  | input    |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | convnext.cpp:423:27 |
+| m_axi_gmem0  | output   |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | convnext.cpp:457:13 |
+| m_axi_gmem0  | input    |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | convnext.cpp:434:31 |
+| m_axi_gmem1  | params   |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | convnext.cpp:342:5  |
+| m_axi_gmem1  | params   |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | convnext.cpp:342:5  |
+| m_axi_gmem1  | params   |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | convnext.cpp:408:5  |
+| m_axi_gmem1  | params   |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | convnext.cpp:342:5  |
+| m_axi_gmem1  | params   |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | convnext.cpp:398:5  |
+| m_axi_gmem1  | params   |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | convnext.cpp:342:5  |
+| m_axi_gmem1  | params   |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | convnext.cpp:342:5  |
+| m_axi_gmem1  | params   |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | convnext.cpp:342:5  |
+| m_axi_gmem1  | params   |              | Could not widen since the size of type 'float' is greater than or equal to the max_widen_bitwidth threshold of '0'. |            | convnext.cpp:387:5  |
++--------------+----------+--------------+---------------------------------------------------------------------------------------------------------------------+------------+---------------------+
+
+    * Resolution URL: www.xilinx.com/cgi-bin/docs/rdoc?v=2021.2;t=hls+guidance;d=XXX-YYY.html (replace XXX-YYY with column value)
+
+================================================================
+== Bind Op Report
+================================================================
++------------------------------------------+-----+--------+--------------+-------+---------+---------+
+| Name                                     | DSP | Pragma | Variable     | Op    | Impl    | Latency |
++------------------------------------------+-----+--------+--------------+-------+---------+---------+
+| + convnext_top                           | 7   |        |              |       |         |         |
+|   fmul_32ns_32ns_32_2_max_dsp_1_U56      | -   |        | add_ln387_1  | add   | fabric  | 0       |
+|   add_ln387_fu_1005_p2                   | -   |        | add_ln387    | add   | fabric  | 0       |
+|   faddfsub_32ns_32ns_32_4_full_dsp_1_U55 | -   |        | add_ln392    | add   | fabric  | 0       |
+|   fmul_32ns_32ns_32_2_max_dsp_1_U56      | -   |        | add_ln388    | add   | fabric  | 0       |
+|   add_ln342_fu_1011_p2                   | -   |        | add_ln342    | add   | fabric  | 0       |
+|   add_ln342_2_fu_1092_p2                 | -   |        | add_ln342_2  | add   | fabric  | 0       |
+|   add_ln342_1_fu_1103_p2                 | -   |        | add_ln342_1  | add   | fabric  | 0       |
+|   add_ln342_4_fu_1150_p2                 | -   |        | add_ln342_4  | add   | fabric  | 0       |
+|   add_ln342_3_fu_1161_p2                 | -   |        | add_ln342_3  | add   | fabric  | 0       |
+|   add_ln342_5_fu_1208_p2                 | -   |        | add_ln342_5  | add   | fabric  | 0       |
+|   add_ln398_fu_1219_p2                   | -   |        | add_ln398    | add   | fabric  | 0       |
+|   add_ln398_1_fu_1262_p2                 | -   |        | add_ln398_1  | add   | fabric  | 0       |
+|   empty_83_fu_1292_p2                    | -   |        | empty_83     | sub   | fabric  | 0       |
+|   add_ln399_fu_1342_p2                   | -   |        | add_ln399    | add   | fabric  | 0       |
+|   add_ln403_fu_1352_p2                   | -   |        | add_ln403    | add   | fabric  | 0       |
+|   add_ln404_fu_1357_p2                   | -   |        | add_ln404    | add   | fabric  | 0       |
+|   add_ln342_6_fu_1302_p2                 | -   |        | add_ln342_6  | add   | fabric  | 0       |
+|   add_ln342_7_fu_1408_p2                 | -   |        | add_ln342_7  | add   | fabric  | 0       |
+|   add_ln408_fu_1419_p2                   | -   |        | add_ln408    | add   | fabric  | 0       |
+|   add_ln408_1_fu_1462_p2                 | -   |        | add_ln408_1  | add   | fabric  | 0       |
+|   empty_89_fu_1492_p2                    | -   |        | empty_89     | sub   | fabric  | 0       |
+|   add_ln409_fu_1542_p2                   | -   |        | add_ln409    | add   | fabric  | 0       |
+|   add_ln413_fu_1552_p2                   | -   |        | add_ln413    | add   | fabric  | 0       |
+|   add_ln414_fu_1557_p2                   | -   |        | add_ln414    | add   | fabric  | 0       |
+|   add_ln342_8_fu_1502_p2                 | -   |        | add_ln342_8  | add   | fabric  | 0       |
+|   add_ln342_10_fu_1607_p2                | -   |        | add_ln342_10 | add   | fabric  | 0       |
+|   add_ln342_9_fu_1618_p2                 | -   |        | add_ln342_9  | add   | fabric  | 0       |
+|   add_ln342_11_fu_1665_p2                | -   |        | add_ln342_11 | add   | fabric  | 0       |
+|   sub_ln422_fu_1724_p2                   | -   |        | sub_ln422    | sub   | fabric  | 0       |
+|   add_ln422_fu_1734_p2                   | -   |        | add_ln422    | add   | fabric  | 0       |
+|   add_ln422_1_fu_1745_p2                 | -   |        | add_ln422_1  | add   | fabric  | 0       |
+|   add_ln428_fu_1780_p2                   | -   |        | add_ln428    | add   | fabric  | 0       |
+|   sub_ln428_fu_1815_p2                   | -   |        | sub_ln428    | sub   | fabric  | 0       |
+|   add_ln423_fu_1791_p2                   | -   |        | add_ln423    | add   | fabric  | 0       |
+|   add_ln428_1_fu_1829_p2                 | -   |        | add_ln428_1  | add   | fabric  | 0       |
+|   add_ln424_fu_1845_p2                   | -   |        | add_ln424    | add   | fabric  | 0       |
+|   add_ln431_fu_1864_p2                   | -   |        | add_ln431    | add   | fabric  | 0       |
+|   sub_ln444_fu_1902_p2                   | -   |        | sub_ln444    | sub   | fabric  | 0       |
+|   sub_ln432_fu_1920_p2                   | -   |        | sub_ln432    | sub   | fabric  | 0       |
+|   add_ln432_fu_1930_p2                   | -   |        | add_ln432    | add   | fabric  | 0       |
+|   add_ln432_1_fu_1940_p2                 | -   |        | add_ln432_1  | add   | fabric  | 0       |
+|   add_ln432_2_fu_1949_p2                 | -   |        | add_ln432_2  | add   | fabric  | 0       |
+|   grp_fu_1969_p0                         | -   |        | empty_100    | add   | fabric  | 0       |
+|   add_ln439_fu_2011_p2                   | -   |        | add_ln439    | add   | fabric  | 0       |
+|   sub_ln439_fu_2040_p2                   | -   |        | sub_ln439    | sub   | fabric  | 0       |
+|   add_ln434_fu_2052_p2                   | -   |        | add_ln434    | add   | fabric  | 0       |
+|   add_ln439_1_fu_2067_p2                 | -   |        | add_ln439_1  | add   | fabric  | 0       |
+|   add_ln435_fu_2083_p2                   | -   |        | add_ln435    | add   | fabric  | 0       |
+|   add_ln448_fu_2109_p2                   | -   |        | add_ln448    | add   | fabric  | 0       |
+|   sub_ln448_fu_2138_p2                   | -   |        | sub_ln448    | sub   | fabric  | 0       |
+|   add_ln442_fu_2150_p2                   | -   |        | add_ln442    | add   | fabric  | 0       |
+|   add_ln448_1_fu_2168_p2                 | -   |        | add_ln448_1  | add   | fabric  | 0       |
+|   add_ln444_2_fu_2184_p2                 | -   |        | add_ln444_2  | add   | fabric  | 0       |
+|   sub_ln444_1_fu_2219_p2                 | -   |        | sub_ln444_1  | sub   | fabric  | 0       |
+|   add_ln444_fu_2229_p2                   | -   |        | add_ln444    | add   | fabric  | 0       |
+|   add_ln444_1_fu_2246_p2                 | -   |        | add_ln444_1  | add   | fabric  | 0       |
+|   add_ln457_fu_2282_p2                   | -   |        | add_ln457    | add   | fabric  | 0       |
+|  + depthwise_pixel                       | 0   |        |              |       |         |         |
+|    grp_fu_238_p0                         | -   |        | sub          | add   | fabric  | 0       |
+|    add_ln92_fu_266_p2                    | -   |        | add_ln92     | add   | fabric  | 0       |
+|    add_ln99_fu_275_p2                    | -   |        | add_ln99     | add   | fabric  | 0       |
+|    add_ln78_1_fu_291_p2                  | -   |        | add_ln78_1   | add   | fabric  | 0       |
+|    add_ln78_fu_311_p2                    | -   |        | add_ln78     | add   | fabric  | 0       |
+|    add_ln86_fu_327_p2                    | -   |        | add_ln86     | add   | fabric  | 0       |
+|    add_ln92_1_fu_333_p2                  | -   |        | add_ln92_1   | add   | fabric  | 0       |
+|    empty_69_fu_362_p2                    | -   |        | empty_69     | sub   | fabric  | 0       |
+|    add_ln95_fu_416_p2                    | -   |        | add_ln95     | add   | fabric  | 0       |
+|    add_ln99_1_fu_422_p2                  | -   |        | add_ln99_1   | add   | fabric  | 0       |
+|    add_ln102_1_fu_451_p2                 | -   |        | add_ln102_1  | add   | fabric  | 0       |
+|    add_ln102_fu_461_p2                   | -   |        | add_ln102    | add   | fabric  | 0       |
+|    add_ln102_2_fu_488_p2                 | -   |        | add_ln102_2  | add   | fabric  | 0       |
+|    add_ln109_fu_512_p2                   | -   |        | add_ln109    | add   | fabric  | 0       |
+|    sub_ln109_fu_541_p2                   | -   |        | sub_ln109    | add   | tadder  | 0       |
+|    add_ln109_1_fu_547_p2                 | -   |        | add_ln109_1  | add   | tadder  | 0       |
+|    empty_72_fu_557_p2                    | -   |        | empty_72     | add   | fabric  | 0       |
+|    add_ln110_fu_566_p2                   | -   |        | add_ln110    | add   | fabric  | 0       |
+|    add_ln113_fu_582_p2                   | -   |        | add_ln113    | add   | fabric  | 0       |
+|  + layernorm_pixel                       | 0   |        |              |       |         |         |
+|    add_ln133_fu_225_p2                   | -   |        | add_ln133    | add   | fabric  | 0       |
+|    fdiv_32ns_32ns_32_8_no_dsp_1_U13      | -   |        | mean         | fdiv  | fabric  | 7       |
+|    add_ln159_fu_265_p2                   | -   |        | add_ln159    | add   | fabric  | 0       |
+|    fdiv_32ns_32ns_32_8_no_dsp_1_U13      | -   |        | div          | fdiv  | fabric  | 7       |
+|    fsqrt_32ns_32ns_32_7_no_dsp_1_U14     | -   |        | tmp          | fsqrt | fabric  | 6       |
+|    fdiv_32ns_32ns_32_8_no_dsp_1_U13      | -   |        | inv_std      | fdiv  | fabric  | 7       |
+|    add_ln181_fu_300_p2                   | -   |        | add_ln181    | add   | fabric  | 0       |
+|  + pointwise_expand                      | 0   |        |              |       |         |         |
+|    add_ln198_fu_189_p2                   | -   |        | add_ln198    | add   | fabric  | 0       |
+|    sub_ln200_fu_219_p2                   | -   |        | sub_ln200    | sub   | fabric  | 0       |
+|    add_ln206_fu_248_p2                   | -   |        | add_ln206    | add   | fabric  | 0       |
+|    empty_63_fu_258_p2                    | -   |        | empty_63     | add   | fabric  | 0       |
+|    empty_64_fu_283_p2                    | -   |        | empty_64     | add   | fabric  | 0       |
+|    p_cast_fu_288_p2                      | -   |        | p_cast       | add   | fabric  | 0       |
+|  + gelu_vector                           | 2   |        |              |       |         |         |
+|    add_ln270_fu_197_p2                   | -   |        | add_ln270    | add   | fabric  | 0       |
+|    add_ln344_fu_311_p2                   | -   |        | add_ln344    | add   | fabric  | 0       |
+|    sub_ln1364_fu_325_p2                  | -   |        | sub_ln1364   | sub   | fabric  | 0       |
+|    result_V_2_fu_393_p2                  | -   |        | result_V_2   | sub   | fabric  | 0       |
+|    add_ln255_fu_433_p2                   | -   |        | add_ln255    | add   | fabric  | 0       |
+|    fsub_32ns_32ns_32_4_full_dsp_1_U29    | 2   |        | sub9_i       | fsub  | fulldsp | 3       |
+|  + pointwise_project                     | 0   |        |              |       |         |         |
+|    add_ln287_fu_187_p2                   | -   |        | add_ln287    | add   | fabric  | 0       |
+|    sub_ln289_fu_217_p2                   | -   |        | sub_ln289    | sub   | fabric  | 0       |
+|    add_ln295_fu_246_p2                   | -   |        | add_ln295    | add   | fabric  | 0       |
+|    empty_57_fu_256_p2                    | -   |        | empty_57     | add   | fabric  | 0       |
+|    empty_58_fu_281_p2                    | -   |        | empty_58     | add   | fabric  | 0       |
+|    p_cast_fu_286_p2                      | -   |        | p_cast       | add   | fabric  | 0       |
+|  + residual_pixel                        | 0   |        |              |       |         |         |
+|    add_ln330_fu_114_p2                   | -   |        | add_ln330    | add   | fabric  | 0       |
++------------------------------------------+-----+--------+--------------+-------+---------+---------+
+
+
+================================================================
+== Bind Storage Report
+================================================================
++----------------+------+------+--------+-----------+---------+------+---------+
+| Name           | BRAM | URAM | Pragma | Variable  | Storage | Impl | Latency |
++----------------+------+------+--------+-----------+---------+------+---------+
+| + convnext_top | 253  | 0    |        |           |         |      |         |
+|   dw_U         | 1    | -    |        | dw        | ram_1p  | auto | 1       |
+|   norm_U       | 1    | -    |        | norm      | ram_1p  | auto | 1       |
+|   expanded_U   | 1    | -    |        | expanded  | ram_1p  | auto | 1       |
+|   activated_U  | 1    | -    |        | activated | ram_1p  | auto | 1       |
+|   projected_U  | 1    | -    |        | projected | ram_1p  | auto | 1       |
+|   skip_U       | 1    | -    |        | skip      | ram_1p  | auto | 1       |
+|   result_U     | 1    | -    |        | result    | ram_1p  | auto | 1       |
+|   dw_w_U       | 16   | -    |        | dw_w      | ram_1p  | auto | 1       |
+|   dw_b_U       | 1    | -    |        | dw_b      | ram_1p  | auto | 1       |
+|   ln_g_U       | 1    | -    |        | ln_g      | ram_1p  | auto | 1       |
+|   ln_b_U       | 1    | -    |        | ln_b      | ram_1p  | auto | 1       |
+|   pw1_lo_U     | 64   | -    | pragma | pw1_lo    | ram_2p  | bram | 1       |
+|   pw1_hi_U     | 8    | -    | pragma | pw1_hi    | ram_2p  | bram | 1       |
+|   pw1_b_U      | 1    | -    |        | pw1_b     | ram_1p  | auto | 1       |
+|   pw2_lo_U     | 64   | -    | pragma | pw2_lo    | ram_2p  | bram | 1       |
+|   pw2_hi_U     | 8    | -    | pragma | pw2_hi    | ram_2p  | bram | 1       |
+|   pw2_b_U      | 1    | -    |        | pw2_b     | ram_1p  | auto | 1       |
+|   scale_U      | 1    | -    |        | scale     | ram_1p  | auto | 1       |
+|   rows_U       | 64   | -    |        | rows      | ram_1p  | auto | 1       |
+|  + gelu_vector | 8    | 0    |        |           |         |      |         |
+|    table_r_U   | 8    | -    | pragma | table_r   | rom_2p  | bram | 1       |
++----------------+------+------+--------+-----------+---------+------+---------+
+
+
+================================================================
+== User Pragma Report
+================================================================
+* Valid Pragma Syntax
++-----------------+--------------------------------------------------------------------------------------+---------------------------------------------+
+| Type            | Options                                                                              | Location                                    |
++-----------------+--------------------------------------------------------------------------------------+---------------------------------------------+
+| inline          |                                                                                      | convnext.cpp:38 in run                      |
+| inline          |                                                                                      | convnext.cpp:44 in run                      |
+| inline          |                                                                                      | convnext.cpp:54 in pw_read                  |
+| inline          |                                                                                      | convnext.cpp:66 in pw_write                 |
+| inline          | off                                                                                  | convnext.cpp:76 in depthwise_pixel          |
+| inline          | off                                                                                  | convnext.cpp:127 in layernorm_pixel         |
+| inline          | off                                                                                  | convnext.cpp:194 in pointwise_expand        |
+| array_partition | variable=w_lo complete dim=1                                                         | convnext.cpp:195 in pointwise_expand, w_lo  |
+| array_partition | variable=w_hi complete dim=1                                                         | convnext.cpp:196 in pointwise_expand, w_hi  |
+| inline          |                                                                                      | convnext.cpp:238 in gelu_scalar             |
+| bind_storage    | variable=table type=rom_2p impl=bram                                                 | convnext.cpp:246 in gelu_scalar, table      |
+| inline          | off                                                                                  | convnext.cpp:268 in gelu_vector             |
+| inline          | off                                                                                  | convnext.cpp:283 in pointwise_project       |
+| array_partition | variable=w_lo complete dim=1                                                         | convnext.cpp:284 in pointwise_project, w_lo |
+| array_partition | variable=w_hi complete dim=1                                                         | convnext.cpp:285 in pointwise_project, w_hi |
+| inline          | off                                                                                  | convnext.cpp:328 in residual_pixel          |
+| inline          |                                                                                      | convnext.cpp:340 in load_vector             |
+| interface       | m_axi port=input offset=slave bundle=gmem0 depth=CN_SIZE max_read_burst_length=64    | convnext.cpp:352 in convnext_top, input     |
+| interface       | m_axi port=params offset=slave bundle=gmem1 depth=CN_PARAMS max_read_burst_length=64 | convnext.cpp:353 in convnext_top, params    |
+| interface       | m_axi port=output offset=slave bundle=gmem0 depth=CN_SIZE max_write_burst_length=64  | convnext.cpp:354 in convnext_top, output    |
+| interface       | s_axilite port=input bundle=control                                                  | convnext.cpp:355 in convnext_top, input     |
+| interface       | s_axilite port=params bundle=control                                                 | convnext.cpp:356 in convnext_top, params    |
+| interface       | s_axilite port=output bundle=control                                                 | convnext.cpp:357 in convnext_top, output    |
+| interface       | s_axilite port=return bundle=control                                                 | convnext.cpp:358 in convnext_top, return    |
+| array_partition | variable=pw1_lo complete dim=1                                                       | convnext.cpp:375 in convnext_top, pw1_lo    |
+| array_partition | variable=pw1_hi complete dim=1                                                       | convnext.cpp:376 in convnext_top, pw1_hi    |
+| array_partition | variable=pw2_lo complete dim=1                                                       | convnext.cpp:377 in convnext_top, pw2_lo    |
+| array_partition | variable=pw2_hi complete dim=1                                                       | convnext.cpp:378 in convnext_top, pw2_hi    |
+| bind_storage    | variable=pw1_lo type=ram_2p impl=bram                                                | convnext.cpp:379 in convnext_top, pw1_lo    |
+| bind_storage    | variable=pw1_hi type=ram_2p impl=bram                                                | convnext.cpp:380 in convnext_top, pw1_hi    |
+| bind_storage    | variable=pw2_lo type=ram_2p impl=bram                                                | convnext.cpp:381 in convnext_top, pw2_lo    |
+| bind_storage    | variable=pw2_hi type=ram_2p impl=bram                                                | convnext.cpp:382 in convnext_top, pw2_hi    |
++-----------------+--------------------------------------------------------------------------------------+---------------------------------------------+
+
+

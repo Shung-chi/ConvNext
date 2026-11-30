@@ -1,0 +1,4 @@
+Isolated copy only, CN_OPT=1, default full shape.
+- return in_lo ? from_lo : from_hi;
++ return in_lo ? from_hi : from_lo;
+Expected nonzero test exit; repository source unchanged.

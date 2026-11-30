@@ -1,0 +1,21 @@
+module LN and GELU       PASS
+GELU versus erf: max_abs=1.753e-06 (40001 sample points)
+Shape H=32 W=32 C=96, params=79296, optimized=1
+  mismatch[0]: actual=0.269586682 expected=0.380418565406
+  mismatch[1]: actual=-0.315867096 expected=-0.332833927374
+  mismatch[2]: actual=-0.74658066 expected=-0.743444198139
+random frame 1           FAIL  max_abs=4.762e-01  RMSE=6.659e-02  mismatches=98142
+  mismatch[0]: actual=0.0260921475 expected=0.224697059185
+  mismatch[1]: actual=-0.0110883657 expected=-0.0223677597313
+  mismatch[2]: actual=-0.000986575149 expected=-0.00384992141513
+zero input with biases   FAIL  max_abs=2.004e-01  RMSE=6.306e-02  mismatches=98304
+  mismatch[0]: actual=0.567800462 expected=0.40200648159
+  mismatch[1]: actual=0.485720724 expected=0.491304664692
+  mismatch[2]: actual=0.516612768 expected=0.4931116081
+corner impulses          FAIL  max_abs=3.786e-01  RMSE=1.820e-02  mismatches=98299
+  mismatch[0]: actual=-0.37426573 expected=-0.343772036364
+  mismatch[1]: actual=-0.137364164 expected=-0.28413615812
+  mismatch[2]: actual=-0.700854778 expected=-0.825211193043
+random frame 2           FAIL  max_abs=7.920e-01  RMSE=8.129e-02  mismatches=98190
+zero scale => identity   PASS  max_abs=0.000e+00  RMSE=0.000e+00  mismatches=0
+TEST FAILED

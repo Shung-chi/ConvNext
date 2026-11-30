@@ -1,6 +1,6 @@
 # Kết quả chạy GUI — commit 37e3fa8
 
-> **Ghi chú bổ sung:** Sau lần chạy này, `convnext.cpp` được sửa thêm hai điểm, **chưa tổng hợp lại**: `LN_VARIANCE` viết phép trừ thành phép cộng với `-mean` và dùng `fadd limit=2` (mục tiêu II=8 thay vì 16); `pw_read` và cột của depthwise được kẹp chỉ số để mọi lần đọc đều nằm trong mảng (nguồn khả nghi của HLS 214-167). Đầu ra trên CPU giống từng bit với `37e3fa8` ở cả baseline và optimized.
+> **Báo cáo lưu trữ của nguồn `37e3fa8`:** bản sửa tiếp theo `9e15728` đã được chạy lại bằng Vitis HLS. `LN_VARIANCE` đạt II=8, không còn HLS 200-885; HLS 214-167 vẫn còn ở optimized và smoke. Đầu ra của cả 5 tensor kiểm thử giống từng bit với `37e3fa8` ở baseline và optimized. Xem [kết quả mới, số liệu và log cảnh báo](KET_QUA_HLS_9e15728.md). Các log của lần `37e3fa8` dưới đây được giữ nguyên.
 
 - Commit nguồn: `37e3fa8b1f5ccd6b2efe70af93b4bc56300c1fd5` — Rewrite accumulation loops without DEPENDENCE pragmas.
 - Ngày chạy: 30/11/2026, múi giờ Asia/Saigon.

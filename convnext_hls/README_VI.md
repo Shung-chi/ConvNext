@@ -79,7 +79,7 @@ var = Σ_c (D[c] - mu)^2 / 96
 N[c] = gamma[c] * (D[c] - mu) / sqrt(var + 1e-6) + beta[c]
 ```
 
-Hàm nhận vector 96 kênh của **một pixel**, không lấy mean/variance chung trên toàn ảnh. Dùng phương sai chia cho C, không chia C−1. `epsilon` tránh chia cho 0 khi các kênh giống nhau. Code tính mean trước, sau đó phương sai từ độ lệch, giúp hạn chế mất chính xác do trừ hai số lớn gần nhau. Ở bản tối ưu, hai tổng này dùng 8 tổng con (`mean_part`, `var_part`): mỗi lượt vòng lặp xử lý 8 kênh với II mục tiêu 8, kênh `c0+s` cộng vào tổng con `s`, rồi 8 tổng con được cộng theo cây. Lần chạy nguồn commit `37e3fa8` đạt II=8 cho `LN_MEAN`, II=16 cho `LN_VARIANCE`: Vitis gán `fsub` và `fadd` vào cùng khối `faddfsub`, nên 8 phép trừ và 8 phép cộng dồn chạy trên một bộ cộng. Code hiện tại tính `d = x + (-mean)` (giống từng bit với `x - mean`) và cho phép 2 bộ cộng, nhắm II=8; thay đổi này chưa được tổng hợp lại. Xem [báo cáo mới](KET_QUA_GUI_37e3fa8.md).
+Hàm nhận vector 96 kênh của **một pixel**, không lấy mean/variance chung trên toàn ảnh. Dùng phương sai chia cho C, không chia C−1. `epsilon` tránh chia cho 0 khi các kênh giống nhau. Code tính mean trước, sau đó phương sai từ độ lệch, giúp hạn chế mất chính xác do trừ hai số lớn gần nhau. Ở bản tối ưu, hai tổng này dùng 8 tổng con (`mean_part`, `var_part`): mỗi lượt vòng lặp xử lý 8 kênh với II mục tiêu 8, kênh `c0+s` cộng vào tổng con `s`, rồi 8 tổng con được cộng theo cây. Nguồn `37e3fa8` đạt II=16 cho `LN_VARIANCE` vì các phép trừ và cộng dùng chung khối `faddfsub` bị giới hạn. Nguồn `9e15728` dùng `d = x + (-mean)` và `fadd limit=2`; lần tổng hợp mới xác nhận `LN_MEAN` và `LN_VARIANCE` đều đạt II=8, không còn HLS 200-885. So sánh từng bit trên cả 5 tensor kiểm thử của baseline và optimized khớp với `37e3fa8`. Xem [báo cáo mới](KET_QUA_HLS_9e15728.md).
 
 Trong lúc C simulation, dùng `sqrtf`; khi tổng hợp, dùng `hls::sqrtf`. Vitis chọn nhánh `__SYNTHESIS__` để tạo phần cứng toán học.
 
@@ -173,7 +173,7 @@ Script chạy năm cấu hình: `CN_OPT=0` và `CN_OPT=1` ở kích thước đ�
 
 ## 6. Chạy Vitis HLS 2021.2
 
-Chip mặc định là **xc7z020clg400-1**, ràng buộc HLS **25 ns tương ứng mục tiêu 40 MHz**. Đây là lựa chọn cấu hình để thử tổng hợp, không phải thông tin bo được đề xác định. Đổi `-Part` theo chip thật trên bo của bạn. Kết quả tổng hợp mới nhất ước lượng bản optimized đạt chu kỳ 18,25 ns, nhưng đây chưa phải kết quả timing sau implementation. Xem [kết quả nguồn commit 37e3fa8](KET_QUA_GUI_37e3fa8.md); `KET_QUA_KIEM_CHUNG.md` và `PHAN_TICH_HLS_20261130.md` lưu số liệu của lần chạy trước.
+Chip mặc định là **xc7z020clg400-1**, ràng buộc HLS **25 ns tương ứng mục tiêu 40 MHz**. Đây là lựa chọn cấu hình để thử tổng hợp, không phải thông tin bo được đề xác định. Đổi `-Part` theo chip thật trên bo của bạn. Kết quả tổng hợp mới nhất ước lượng bản optimized đạt chu kỳ 18,25 ns, nhưng đây chưa phải kết quả timing sau implementation. Xem [kết quả nguồn commit 9e15728](KET_QUA_HLS_9e15728.md); các báo cáo `KET_QUA_GUI_37e3fa8.md`, `KET_QUA_KIEM_CHUNG.md` và `PHAN_TICH_HLS_20261130.md` lưu số liệu của các lần trước.
 
 Tham số `-ClockNs` đổi chu kỳ yêu cầu. Ví dụ `-ClockNs 20` tổng hợp cho mục tiêu 50 MHz; sau đó cần cấu hình clock phần cứng tương ứng và kiểm tra timing implementation. Clock yêu cầu là ràng buộc đầu vào, không phải kết quả bảo đảm đạt được.
 
@@ -265,7 +265,7 @@ Thời gian in trên UART bao gồm đọc DDR và nạp trọng số trong IP, 
 
 Đối chiếu `baseline` và `optimized`: part, clock yêu cầu, clock ước lượng, latency min/max, II của các vòng chính, BRAM, DSP, LUT, FF và sai số. Dùng `latency_cycles * clock_period_ns` để ước lượng thời gian từ báo cáo; ghi rõ nếu dùng clock yêu cầu. Chỉ dùng clock thực tế đạt được sau implementation để kết luận timing phần cứng.
 
-Sau Vivado implementation của toàn hệ thống, bổ sung utilization, WNS, clock thực đạt và thời gian đo trên bo. Nếu WNS âm tại clock đã đặt, không được báo thiết kế đạt tần số đó. Xem [kết quả mới nhất](KET_QUA_GUI_37e3fa8.md) để biết chính xác những bước đã thực sự chạy; không tự điền số đo cho các bước chưa chạy.
+Sau Vivado implementation của toàn hệ thống, bổ sung utilization, WNS, clock thực đạt và thời gian đo trên bo. Nếu WNS âm tại clock đã đặt, không được báo thiết kế đạt tần số đó. Xem [kết quả mới nhất](KET_QUA_HLS_9e15728.md) để biết chính xác những bước đã thực sự chạy; không tự điền số đo cho các bước chưa chạy.
 
 ## 10. Tài liệu đối chiếu
 

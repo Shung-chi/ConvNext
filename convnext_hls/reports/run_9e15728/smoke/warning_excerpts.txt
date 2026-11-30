@@ -1,0 +1,7 @@
+253: INFO: [HLS 214-178] Inlining function 'int generic_cast_IEEE754<int, (ap_q_mode)6, float>(float, bool, hls::enable_if<std::numeric_limits<int>::is_signed, bool>::type)' into 'int generic_cast_IEEE754<int, float>(float, bool)' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/include/FloatingPoint\hls_case_IEEE754.h:116:0)
+254: INFO: [HLS 214-178] Inlining function 'int generic_cast_IEEE754<int, float>(float, bool)' into '__hls_fptosi_float_i32' (r:/builds/2021.2/rdi_builds/continuous/2021_10_19_3367213/src/shared/hls/clib/hlsmath/src/lib_floatconversion.cpp:51:0)
+255: INFO: [HLS 214-178] Inlining function '__hls_fptosi_float_i32' into 'gelu_vector' (convnext.cpp:267:0)
+256: WARNING: [HLS 214-167] The program may have out of bound array access
+257: INFO: [HLS 214-248] Applying array_partition to '_ZZ12convnext_topE6pw2_hi': Complete partitioning on dimension 1. (convnext.cpp:363:0)
+258: INFO: [HLS 214-248] Applying array_partition to '_ZZ12convnext_topE6pw2_lo': Complete partitioning on dimension 1. (convnext.cpp:363:0)
+259: INFO: [HLS 214-248] Applying array_partition to '_ZZ12convnext_topE6pw1_hi': Complete partitioning on dimension 1. (convnext.cpp:362:0)

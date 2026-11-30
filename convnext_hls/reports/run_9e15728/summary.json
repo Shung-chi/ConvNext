@@ -1,0 +1,169 @@
+{
+  "source_commit": "9e157287ff60bb74a6a2d732104f58bde48ef348",
+  "collected_at": "2026-11-30T12:18:15.603953+07:00",
+  "tool": "Vitis HLS 2021.2",
+  "execution": "repository run_cpu.ps1; run_hls.ps1 synth baseline, synth optimized, smoke optimized; separate stage and log for each flow",
+  "source_sha256_lf": {
+    "convnext.cpp": "2a4541ef520915e882ccfa0e8e3628123953b4f6c3062d4a109b0dbb9ad08eb0",
+    "convnext.h": "23ed9f792092cfc6c23a2983d25530fd24a1f07e66943f1bcadb7f8fc94dd7bf",
+    "test_convnext.cpp": "ce33431528c2c7b038d8be02e2e813a702ceb84327e2bc90feed377f7da82094",
+    "gelu_lut.inc": "ec588c1b4150b36ea619ef1fae1ff0ee6feea3534a6c03da9d90f44cbbd7828c"
+  },
+  "variants": {
+    "baseline": {
+      "stage": "D:\\Shung\\Vitis\\convnext_9e15728_20261130\\baseline",
+      "part": "xc7z020-clg400-1",
+      "clock_target_ns": 25.0,
+      "clock_estimated_ns": 18.25,
+      "latency_min_cycles": 579541235,
+      "latency_max_cycles": 580239347,
+      "resources": {
+        "BRAM_18K": 253,
+        "DSP": 7,
+        "FF": 5370,
+        "LUT": 9529,
+        "URAM": 0
+      },
+      "warning_counts": {
+        "SYN 201-107": 1,
+        "RTGEN 206-101": 1
+      },
+      "csim": "PASS"
+    },
+    "optimized": {
+      "stage": "D:\\Shung\\Vitis\\convnext_9e15728_20261130\\optimized",
+      "part": "xc7z020-clg400-1",
+      "clock_target_ns": 25.0,
+      "clock_estimated_ns": 18.25,
+      "latency_min_cycles": 34387599,
+      "latency_max_cycles": 34499983,
+      "resources": {
+        "BRAM_18K": 257,
+        "DSP": 45,
+        "FF": 31046,
+        "LUT": 33604,
+        "URAM": 0
+      },
+      "warning_counts": {
+        "HLS 214-167": 1,
+        "HLS 200-960": 7,
+        "SYN 201-107": 1,
+        "RTGEN 206-101": 133
+      },
+      "csim": "PASS"
+    },
+    "smoke": {
+      "stage": "D:\\Shung\\Vitis\\convnext_9e15728_20261130\\optimized_smoke",
+      "part": "xc7z020-clg400-1",
+      "clock_target_ns": 25.0,
+      "clock_estimated_ns": 18.25,
+      "latency_min_cycles": 45789,
+      "latency_max_cycles": 46509,
+      "resources": {
+        "BRAM_18K": 47,
+        "DSP": 44,
+        "FF": 27739,
+        "LUT": 27621,
+        "URAM": 0
+      },
+      "warning_counts": {
+        "HLS 214-167": 1,
+        "HLS 200-960": 6,
+        "SYN 201-107": 1,
+        "RTGEN 206-101": 133,
+        "IP_Flow 19-4832": 7
+      },
+      "csim": "PASS"
+    }
+  },
+  "cpu_configurations": 5,
+  "cpu_probes": {
+    "compiler": "C:\\Strawberry\\c\\bin\\g++.exe",
+    "flags": [
+      "-std=c++11",
+      "-O2"
+    ],
+    "shape": {
+      "C": 96,
+      "H": 32,
+      "W": 32
+    },
+    "frames_per_variant": 5,
+    "bitwise": {
+      "37e3fa8_opt0": {
+        "sha256": "fc5427263c25c33142c057a9be90e4dfc19b0d1d118b6eaf088e694a22d8cc18",
+        "bytes": 1966080
+      },
+      "37e3fa8_opt1": {
+        "sha256": "a6a6c4a9566b91b6d811f7c436e2474cf8a420e33f3c2c8e1dcf677c3cd566fc",
+        "bytes": 1966080
+      },
+      "9e15728_opt0": {
+        "sha256": "fc5427263c25c33142c057a9be90e4dfc19b0d1d118b6eaf088e694a22d8cc18",
+        "bytes": 1966080
+      },
+      "9e15728_opt1": {
+        "sha256": "a6a6c4a9566b91b6d811f7c436e2474cf8a420e33f3c2c8e1dcf677c3cd566fc",
+        "bytes": 1966080
+      },
+      "status": "PASS: byte-for-byte equality for all five full output tensors in both variants"
+    },
+    "mutation": {
+      "status": "EXPECTED_FAIL",
+      "exit_code": 1,
+      "max_mismatches": 98304,
+      "before": "return in_lo ? from_lo : from_hi;",
+      "after": "return in_lo ? from_hi : from_lo;",
+      "scope": "isolated copy; repository source unchanged"
+    }
+  },
+  "optimized_loops": {
+    "DW_ROWS": {
+      "target": 7,
+      "actual": 7,
+      "depth": 14
+    },
+    "LN_MEAN": {
+      "target": 8,
+      "actual": 8,
+      "depth": 12
+    },
+    "LN_VARIANCE": {
+      "target": 8,
+      "actual": 8,
+      "depth": 20
+    },
+    "PW1_INPUT": {
+      "target": 8,
+      "actual": 8,
+      "depth": 14
+    },
+    "GELU_LOOP": {
+      "target": 1,
+      "actual": 1,
+      "depth": 20
+    },
+    "PW2_INPUT": {
+      "target": 8,
+      "actual": 8,
+      "depth": 14
+    }
+  },
+  "smoke_cosim": "PASS",
+  "checks": {
+    "LN_VARIANCE_II8": true,
+    "no_200_885_optimized": true,
+    "no_214_167_optimized": false,
+    "other_loop_IIs": true
+  },
+  "comparison_37e3fa8": {
+    "optimized_latency_max_cycles": 34590095,
+    "optimized_resources": {
+      "BRAM_18K": 257,
+      "DSP": 45,
+      "FF": 31034,
+      "LUT": 33016,
+      "URAM": 0
+    }
+  }
+}
